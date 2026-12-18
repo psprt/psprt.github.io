@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d1017" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CX CAS" />
+  <title>TI-Nspire CX CAS</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --chassis: #181c24;
+      --chassis-hi: #232936;
+      --chassis-border: rgba(255, 255, 255, 0.08);
+      --bezel: #0d1016;
+      --text: #eef2f8;
+      --muted: #8b96a8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --key-bg: #272d3a;
+      --key-hi: #323949;
+      --key-dark: #1d222c;
+      --key-num: #363e4f;
+      --key-alpha: #1f242f;
+      --key-enter: #1e3a5f;
+      --key-on: #193246;
+      --key-active: #38bdf8;
+      --sub-hint: #66c7e6;
+      --radius-chassis: 20px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 15%, #161c28 0%, var(--bg) 72%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: manipulation;
+    }
+
+    .app-shell {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+    }
+
+    /* Calculator Hardware Frame */
+    .calc-unit {
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(165deg, var(--chassis-hi) 0%, var(--chassis) 48%, #12161d 100%);
+      border: 1px solid var(--chassis-border);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      width: 100%;
+      max-width: 440px;
+      height: 100%;
+      max-height: 920px;
+      padding: 8px 10px 10px;
+      gap: 8px;
+      overflow: hidden;
+    }
+
+    /* Desktop / Wide Landscape Layout */
+    @media (min-width: 820px) and (min-aspect-ratio: 11/10) {
+      .app-shell {
+        padding: 18px;
+      }
+      .calc-unit {
+        flex-direction: row;
+        align-items: stretch;
+        max-width: 1060px;
+        width: min(96vw, 1040px);
+        height: min(90dvh, 640px);
+        max-height: 640px;
+        border-radius: var(--radius-chassis);
+        padding: 14px;
+        gap: 16px;
+      }
+      .screen-panel {
+        flex: 1.28;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 8px;
+      }
+      .keypad-panel {
+        flex: 1;
+        min-width: 340px;
+        max-width: 420px;
+        justify-content: space-between;
+      }
+    }
+
+    /* Top Minimal Bar */
+    .top-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 24px;
+      flex-shrink: 0;
+      padding: 0 2px;
+    }
+
+    .model-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #f59e0b;
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.7);
+      transition: background 0.25s, box-shadow 0.25s;
+    }
+    .status-dot.ready {
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.045);
+      color: var(--muted);
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      line-height: 1.3;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+    .pill-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+    }
+    .pill-btn.active {
+      background: var(--accent-soft);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+    }
+    .pill-btn:disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    /* Screen Bezel & LCD */
+    .screen-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .lcd-bezel {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: var(--bezel);
+      border-radius: 10px;
+      padding: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
+    }
+
+    #lcd {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 6px;
+      background: #05070b;
+      image-rendering: auto;
+    }
+
+    .boot-overlay {
+      position: absolute;
+      inset: 4px;
+      border-radius: 6px;
+      background: rgba(7, 10, 16, 0.92);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 18px;
+      transition: opacity 0.25s ease;
+      z-index: 4;
+    }
+    .boot-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .boot-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: 0.03em;
+    }
+
+    .boot-bar-track {
+      width: min(240px, 78%);
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .boot-bar-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #34d399);
+      border-radius: 999px;
+      transition: width 0.14s linear;
+    }
+
+    .boot-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+    }
+
+    /* Keypad Layout */
+    .keypad-panel {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      touch-action: none;
+    }
+
+    /* Top Nav + Touchpad Area */
+    .nav-area {
+      display: grid;
+      grid-template-columns: 1fr 1.65fr 1fr;
+      gap: 6px;
+      align-items: stretch;
+      flex: 1.05;
+      min-height: 0;
+    }
+
+    .nav-col {
+      display: grid;
+      grid-template-rows: repeat(3, 1fr);
+      gap: 4px;
+    }
+
+    /* Touchpad */
+    .touchpad-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+    }
+
+    .touchpad {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-height: 112px;
+      border-radius: 16px;
+      background: radial-gradient(circle at 50% 35%, #2b3241 0%, #1a1f29 85%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        inset 0 2px 6px rgba(255, 255, 255, 0.05),
+        0 3px 8px rgba(0, 0, 0, 0.45);
+      touch-action: none;
+      cursor: crosshair;
+      overflow: hidden;
+    }
+
+    .touchpad.pressed {
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow:
+        inset 0 0 14px rgba(56, 189, 248, 0.22),
+        0 1px 4px rgba(0, 0, 0, 0.6);
+    }
+
+    .tp-center {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 24%;
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.03);
+      pointer-events: none;
+    }
+
+    .tp-arrow {
+      position: absolute;
+      color: rgba(255, 255, 255, 0.34);
+      font-size: 9px;
+      font-weight: 700;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .tp-up { top: 6px; left: 50%; transform: translateX(-50%); }
+    .tp-dn { bottom: 6px; left: 50%; transform: translateX(-50%); }
+    .tp-lt { left: 8px; top: 50%; transform: translateY(-50%); }
+    .tp-rt { right: 8px; top: 50%; transform: translateY(-50%); }
+
+    /* Main Scientific + Numpad Block: 5 columns x 5 rows */
+    .main-pad {
+      display: grid;
+      grid-template-columns: 1.08fr 1fr 1fr 1fr 1.08fr;
+      grid-template-rows: repeat(5, 1fr);
+      gap: 4px;
+      flex: 2.25;
+      min-height: 0;
+    }
+
+    /* Alpha Block: 3 rows of 9 + bottom row */
+    .alpha-pad {
+      display: flex;
+      flex-direction: column;
+      gap: 3.5px;
+      flex: 1.45;
+      min-height: 0;
+    }
+
+    .alpha-row {
+      display: grid;
+      grid-template-columns: 0.92fr repeat(7, 1fr) 0.92fr;
+      gap: 3px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .alpha-row-bottom {
+      display: grid;
+      grid-template-columns: 0.92fr repeat(5, 1fr) 1.85fr 0.92fr;
+      gap: 3px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    /* Key Base Styles */
+    .k {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom-color: rgba(0, 0, 0, 0.55);
+      border-radius: 6px;
+      background: linear-gradient(180deg, var(--key-hi) 0%, var(--key-bg) 100%);
+      color: var(--text);
+      font-size: clamp(10px, 2.7vw, 12.5px);
+      font-weight: 600;
+      padding: 1px 2px;
+      cursor: pointer;
+      touch-action: none;
+      box-shadow: 0 2px 3px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.04s ease, filter 0.06s ease, box-shadow 0.06s ease;
+      line-height: 1.05;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .k.num {
+      background: linear-gradient(180deg, #434d61 0%, var(--key-num) 100%);
+      font-size: clamp(12px, 3.4vw, 15px);
+      font-weight: 700;
+      border-radius: 7px;
+    }
+
+    .k.dark {
+      background: linear-gradient(180deg, #272d3a 0%, var(--key-dark) 100%);
+      font-size: clamp(9.5px, 2.4vw, 11.5px);
+    }
+
+    .k.alpha {
+      background: linear-gradient(180deg, #252b38 0%, var(--key-alpha) 100%);
+      font-size: clamp(9.5px, 2.5vw, 11.5px);
+      border-radius: 5px;
+    }
+
+    .k.alpha-fn {
+      background: linear-gradient(180deg, #1d222c 0%, #151922 100%);
+      font-size: clamp(8.5px, 2.1vw, 10.5px);
+      color: #c2ccd9;
+    }
+
+    .k.ctrl {
+      background: linear-gradient(180deg, #1d4ed8 0%, #1e40af 100%);
+      border-color: rgba(147, 197, 253, 0.35);
+    }
+
+    .k.enter {
+      background: linear-gradient(180deg, #254876 0%, var(--key-enter) 100%);
+      border-color: rgba(125, 211, 252, 0.25);
+    }
+
+    .k.on {
+      background: linear-gradient(180deg, #1d3d56 0%, var(--key-on) 100%);
+      border-color: rgba(56, 189, 248, 0.28);
+    }
+
+    .k.pressed, .k.sticky {
+      transform: translateY(1px) scale(0.97);
+      box-shadow: inset 0 0 0 1.5px var(--key-active), 0 0 10px rgba(56, 189, 248, 0.35);
+      filter: brightness(1.25);
+    }
+
+    .k-sub {
+      font-size: clamp(6.8px, 1.75vw, 8.2px);
+      font-weight: 600;
+      color: var(--sub-hint);
+      line-height: 1;
+      margin-bottom: 1px;
+      opacity: 0.92;
+      white-space: nowrap;
+    }
+
+    .k-lbl {
+      white-space: nowrap;
+      line-height: 1.05;
+    }
+
+    /* Split Dual Keys */
+    .dual-k {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      min-height: 0;
+    }
+
+    .dual-k .k {
+      border-radius: 5px;
+      font-size: clamp(9px, 2.35vw, 11.2px);
+    }
+
+    sup {
+      font-size: 0.72em;
+      line-height: 0;
+    }
+
+    @media (min-width: 820px) and (min-aspect-ratio: 11/10) {
+      .k { font-size: 11.5px; }
+      .k.num { font-size: 14px; }
+      .k.alpha { font-size: 11px; }
+      .k.alpha-fn { font-size: 10px; }
+      .k-sub { font-size: 8px; }
+      .dual-k .k { font-size: 10.5px; }
+      .touchpad { max-height: 104px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <section class="calc-unit" aria-label="TI-Nspire CX CAS">
+      <div class="screen-panel">
+        <div class="top-strip">
+          <div class="model-badge">
+            <span class="status-dot" id="statusDot"></span>
+            <span>TI-Nspire CX CAS</span>
+            <span id="statusText" style="font-weight:500;color:#6f7b8f;"></span>
+          </div>
+          <div class="controls-row">
+            <button class="pill-btn" id="turboBtn" type="button" disabled title="切换全速/原速">1×</button>
+            <button class="pill-btn" id="resetBtn" type="button" disabled title="快速重启到主界面">重启</button>
+            <button class="pill-btn" id="coldBtn" type="button" disabled title="从 Boot1+Flash 冷启动">冷启</button>
+            <button class="pill-btn" id="shotBtn" type="button" disabled title="保存屏幕截图">截图</button>
+          </div>
+        </div>
+
+        <div class="lcd-bezel">
+          <canvas id="lcd" width="320" height="240"></canvas>
+          <div class="boot-overlay" id="bootOverlay">
+            <div class="boot-title" id="bootTitle">正在初始化计算器系统</div>
+            <div class="boot-bar-track">
+              <div class="boot-bar-fill" id="bootBar"></div>
+            </div>
+            <div class="boot-sub" id="bootSub">准备加载系统镜像…</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="keypad-panel" id="keypadPanel">
+        <!-- Row 0: Navigation + Touchpad -->
+        <div class="nav-area">
+          <div class="nav-col">
+            <button class="k dark" data-k="73"><span class="k-lbl">esc</span></button>
+            <button class="k dark" data-k="65"><span class="k-sub">save</span><span class="k-lbl">scratchpad</span></button>
+            <button class="k dark" data-k="75"><span class="k-lbl">tab</span></button>
+          </div>
+
+          <div class="touchpad-wrap">
+            <div class="touchpad" id="touchpad" role="application" aria-label="Touchpad">
+              <span class="tp-arrow tp-up">▲</span>
+              <span class="tp-arrow tp-dn">▼</span>
+              <span class="tp-arrow tp-lt">◀</span>
+              <span class="tp-arrow tp-rt">▶</span>
+              <div class="tp-center"></div>
+            </div>
+          </div>
+
+          <div class="nav-col">
+            <button class="k on" data-k="9"><span class="k-lbl">⌂ on</span></button>
+            <button class="k dark" data-k="69"><span class="k-sub">+page</span><span class="k-lbl">doc</span></button>
+            <button class="k dark" data-k="71"><span class="k-lbl">menu</span></button>
+          </div>
+        </div>
+
+        <!-- Main Scientific + Numpad 5x5 Grid -->
+        <div class="main-pad">
+          <!-- Row 1 -->
+          <button class="k ctrl" data-k="86" data-mod="ctrl"><span class="k-lbl">ctrl</span></button>
+          <button class="k dark" data-k="85" data-mod="shift"><span class="k-sub">CAPS</span><span class="k-lbl">shift</span></button>
+          <button class="k dark" data-k="56"><span class="k-sub">sto→</span><span class="k-lbl">var</span></button>
+          <button class="k dark" data-k="64"><span class="k-sub">clear</span><span class="k-lbl">del</span></button>
+          <div class="dual-k">
+            <button class="k dark" data-k="63"><span class="k-sub">:=</span><span class="k-lbl">⊞</span></button>
+            <button class="k dark" data-k="62"><span class="k-sub">∞β°</span><span class="k-lbl">📖</span></button>
+          </div>
+
+          <!-- Row 2 -->
+          <div class="dual-k">
+            <button class="k dark" data-k="51"><span class="k-sub">| ≠ ≥</span><span class="k-lbl">=</span></button>
+            <button class="k dark" data-k="20"><span class="k-lbl">trig</span></button>
+          </div>
+          <button class="k num" data-k="40"><span class="k-lbl">7</span></button>
+          <button class="k num" data-k="72"><span class="k-lbl">8</span></button>
+          <button class="k num" data-k="36"><span class="k-lbl">9</span></button>
+          <div class="dual-k">
+            <button class="k dark" data-k="52"><span class="k-sub">"□"</span><span class="k-lbl">×</span></button>
+            <button class="k dark" data-k="41"><span class="k-sub">÷</span><span class="k-lbl">÷</span></button>
+          </div>
+
+          <!-- Row 3 -->
+          <div class="dual-k">
+            <button class="k dark" data-k="53"><span class="k-sub">ⁿ√x</span><span class="k-lbl">^</span></button>
+            <button class="k dark" data-k="31"><span class="k-sub">√</span><span class="k-lbl">x<sup>2</sup></span></button>
+          </div>
+          <button class="k num" data-k="29"><span class="k-lbl">4</span></button>
+          <button class="k num" data-k="61"><span class="k-lbl">5</span></button>
+          <button class="k num" data-k="25"><span class="k-lbl">6</span></button>
+          <div class="dual-k">
+            <button class="k dark" data-k="68"><span class="k-lbl">+</span></button>
+            <button class="k dark" data-k="57"><span class="k-lbl">−</span></button>
+          </div>
+
+          <!-- Row 4 -->
+          <div class="dual-k">
+            <button class="k dark" data-k="42"><span class="k-sub">ln</span><span class="k-lbl">e<sup>x</sup></span></button>
+            <button class="k dark" data-k="21"><span class="k-sub">log</span><span class="k-lbl">10<sup>x</sup></span></button>
+          </div>
+          <button class="k num" data-k="18"><span class="k-lbl">1</span></button>
+          <button class="k num" data-k="70"><span class="k-lbl">2</span></button>
+          <button class="k num" data-k="14"><span class="k-lbl">3</span></button>
+          <button class="k enter" data-k="1" style="grid-row: span 2;"><span class="k-sub">≈</span><span class="k-lbl">enter</span></button>
+
+          <!-- Row 5 -->
+          <div class="dual-k">
+            <button class="k dark" data-k="60"><span class="k-sub">[ ]</span><span class="k-lbl">(</span></button>
+            <button class="k dark" data-k="58"><span class="k-sub">{ }</span><span class="k-lbl">)</span></button>
+          </div>
+          <button class="k num" data-k="7"><span class="k-lbl">0</span></button>
+          <button class="k num" data-k="59"><span class="k-sub">cap</span><span class="k-lbl">.</span></button>
+          <button class="k num" data-k="3"><span class="k-sub">ans</span><span class="k-lbl">(-)</span></button>
+        </div>
+
+        <!-- Alpha Keyboard -->
+        <div class="alpha-pad">
+          <div class="alpha-row">
+            <button class="k alpha-fn" data-k="30">EE</button>
+            <button class="k alpha" data-k="50">A</button>
+            <button class="k alpha" data-k="49">B</button>
+            <button class="k alpha" data-k="48">C</button>
+            <button class="k alpha" data-k="46">D</button>
+            <button class="k alpha" data-k="45">E</button>
+            <button class="k alpha" data-k="44">F</button>
+            <button class="k alpha" data-k="39">G</button>
+            <button class="k alpha-fn" data-k="8">?!</button>
+          </div>
+          <div class="alpha-row">
+            <button class="k alpha-fn" data-k="19">π</button>
+            <button class="k alpha" data-k="38">H</button>
+            <button class="k alpha" data-k="37">I</button>
+            <button class="k alpha" data-k="35">J</button>
+            <button class="k alpha" data-k="34">K</button>
+            <button class="k alpha" data-k="33">L</button>
+            <button class="k alpha" data-k="28">M</button>
+            <button class="k alpha" data-k="27">N</button>
+            <button class="k alpha-fn" data-k="66">⚑</button>
+          </div>
+          <div class="alpha-row">
+            <button class="k alpha-fn" data-k="87">,</button>
+            <button class="k alpha" data-k="26">O</button>
+            <button class="k alpha" data-k="24">P</button>
+            <button class="k alpha" data-k="23">Q</button>
+            <button class="k alpha" data-k="22">R</button>
+            <button class="k alpha" data-k="17">S</button>
+            <button class="k alpha" data-k="16">T</button>
+            <button class="k alpha" data-k="15">U</button>
+            <button class="k alpha-fn" data-k="0">↵</button>
+          </div>
+          <div class="alpha-row-bottom">
+            <div style="pointer-events:none;"></div>
+            <button class="k alpha" data-k="13">V</button>
+            <button class="k alpha" data-k="12">W</button>
+            <button class="k alpha" data-k="11">X</button>
+            <button class="k alpha" data-k="6">Y</button>
+            <button class="k alpha" data-k="5">Z</button>
+            <button class="k alpha" data-k="4">space</button>
+            <div style="pointer-events:none;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./firebird-core.js"></script>
+  <script>
+    (() => {
+      'use strict';
+
+      const CACHE_NAME = 'firebird-roms-v2';
+      const ROM_BOOT1_URL = './roms/Boot1.img.gz';
+      const ROM_FLASH_URL = './roms/Flash.bin.gz';
+      const ROM_SNAP_URL = './roms/Boot.snap';
+
+      const EXPECTED_BOOT1_SIZE = 524288;
+      const EXPECTED_FLASH_SIZE = 132 * 1024 * 1024; // 138412032
+
+      const canvas = document.getElementById('lcd');
+      const ctx = canvas.getContext('2d', { alpha: false });
+      const imgData = ctx.createImageData(320, 240);
+
+      const bootOverlay = document.getElementById('bootOverlay');
+      const bootTitle = document.getElementById('bootTitle');
+      const bootBar = document.getElementById('bootBar');
+      const bootSub = document.getElementById('bootSub');
+      const statusDot = document.getElementById('statusDot');
+      const statusText = document.getElementById('statusText');
+
+      const turboBtn = document.getElementById('turboBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const coldBtn = document.getElementById('coldBtn');
+      const shotBtn = document.getElementById('shotBtn');
+
+      let M = null;
+      let running = false;
+      let turboEnabled = false;
+      let lastFrameTime = 0;
+      let virtAccumMs = 0;
+      let stickyMods = { 86: false, 85: false }; // ctrl (86), shift (85)
+
+      function setBootUI(title, pct, sub) {
+        if (title) bootTitle.textContent = title;
+        if (typeof pct === 'number') bootBar.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+        if (sub) bootSub.textContent = sub;
+      }
+
+      async function openCacheSafe() {
+        try {
+          if ('caches' in window) return await caches.open(CACHE_NAME);
+        } catch (_) {}
+        return null;
+      }
+
+      async function fetchCachedResponse(cache, url) {
+        if (cache) {
+          try {
+            const hit = await cache.match(url);
+            if (hit && hit.ok) return hit;
+          } catch (_) {}
+        }
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status} loading ${url}`);
+        if (cache) {
+          try {
+            cache.put(url, res.clone()).catch(() => {});
+          } catch (_) {}
+        }
+        return res;
+      }
+
+      async function readGzipIntoWasm(res, expectedSize, allocFn, onBytes) {
+        const ptr = allocFn(expectedSize);
+        if (!ptr) throw new Error('WASM memory allocation failed');
+
+        const ds = new DecompressionStream('gzip');
+        const reader = res.body.pipeThrough(ds).getReader();
+        let offset = 0;
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          if (offset + value.byteLength > expectedSize) {
+            throw new Error(`ROM larger than expected (${offset + value.byteLength} > ${expectedSize})`);
+          }
+          M.HEAPU8.set(value, ptr + offset);
+          offset += value.byteLength;
+          if (onBytes) onBytes(offset, expectedSize);
+        }
+
+        if (offset !== expectedSize) {
+          throw new Error(`ROM size mismatch (${offset} != ${expectedSize})`);
+        }
+        return offset;
+      }
+
+      async function fetchOptionalSnapshot(cache) {
+        try {
+          const res = await fetchCachedResponse(cache, ROM_SNAP_URL);
+          const buf = await res.arrayBuffer();
+          return new Uint8Array(buf);
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function paintFrame() {
+        const ptr = M._fb_paint_lcd();
+        const bytes = new Uint8ClampedArray(M.HEAPU8.buffer, ptr, 320 * 240 * 4);
+        imgData.data.set(bytes);
+        ctx.putImageData(imgData, 0, 0);
+      }
+
+      function tickLoop(now) {
+        if (!running) return;
+        requestAnimationFrame(tickLoop);
+
+        if (!lastFrameTime) lastFrameTime = now;
+        const dt = Math.min(80, Math.max(0, now - lastFrameTime));
+        lastFrameTime = now;
+
+        if (turboEnabled) {
+          M._fb_step(13.0, 0);
+        } else {
+          virtAccumMs += dt;
+          let steps = Math.floor(virtAccumMs / 10);
+          if (steps > 4) steps = 4;
+          if (steps > 0) {
+            virtAccumMs -= steps * 10;
+            M._fb_step(12.0, steps);
+          }
+        }
+        paintFrame();
+      }
+
+      function finishBootUI(label) {
+        bootOverlay.classList.add('hidden');
+        statusDot.classList.add('ready');
+        statusText.textContent = label || '';
+        turboBtn.disabled = false;
+        resetBtn.disabled = false;
+        coldBtn.disabled = false;
+        shotBtn.disabled = false;
+        running = true;
+        lastFrameTime = 0;
+        virtAccumMs = 0;
+        requestAnimationFrame(tickLoop);
+      }
+
+      function setTurbo(on) {
+        turboEnabled = !!on;
+        if (M) M._fb_set_turbo(turboEnabled ? 1 : 0);
+        turboBtn.classList.toggle('active', turboEnabled);
+        turboBtn.textContent = turboEnabled ? '⚡全速' : '1×';
+      }
+
+      async function quickRestart(forceCold) {
+        if (!M) return;
+        running = false;
+        statusDot.classList.remove('ready');
+        bootOverlay.classList.remove('hidden');
+        setBootUI(forceCold ? '正在冷启动计算器…' : '正在恢复计算器状态…', 35, '');
+
+        if (!forceCold) {
+          const cache = await openCacheSafe();
+          const snap = await fetchOptionalSnapshot(cache);
+          if (snap && snap.byteLength > 0) {
+            M.FS.writeFile('/boot.snap', snap);
+            const ok = M._fb_boot_snapshot();
+            try { M.FS.unlink('/boot.snap'); } catch (_) {}
+            if (ok) {
+              setTurbo(false);
+              paintFrame();
+              finishBootUI('就绪');
+              return;
+            }
+          }
+        }
+
+        // Cold boot from Boot1 + Flash
+        const ok = M._fb_reset();
+        if (!ok) {
+          setBootUI('启动失败', 0, '无法初始化硬件内核');
+          return;
+        }
+        setTurbo(true);
+        paintFrame();
+        finishBootUI('冷启动中…');
+        waitColdBootSettle();
+      }
+
+      function waitColdBootSettle() {
+        let frames = 0;
+        const probe = setInterval(() => {
+          if (!running) {
+            clearInterval(probe);
+            return;
+          }
+          frames++;
+          const ptr = M._fb_paint_lcd();
+          const px = new Uint32Array(M.HEAPU8.buffer, ptr, 320 * 240);
+          const colors = new Set();
+          for (let i = 0; i < px.length && colors.size < 20; i += 4) {
+            colors.add(px[i] >>> 0);
+          }
+          if (colors.size > 16 || frames > 240) {
+            clearInterval(probe);
+            setTurbo(false);
+            statusText.textContent = '就绪';
+          }
+        }, 250);
+      }
+
+      /* Keypad & Modifier Handling */
+      const keyButtonsById = new Map();
+      document.querySelectorAll('[data-k]').forEach((btn) => {
+        const kid = Number(btn.dataset.k);
+        if (!keyButtonsById.has(kid)) keyButtonsById.set(kid, []);
+        keyButtonsById.get(kid).push(btn);
+      });
+
+      function setCalcKey(kid, down) {
+        if (!M) return;
+        M._fb_set_key(kid, down ? 1 : 0);
+        const btns = keyButtonsById.get(kid);
+        if (btns) {
+          btns.forEach((b) => b.classList.toggle('pressed', !!down));
+        }
+      }
+
+      function clearStickyMod(kid) {
+        if (stickyMods[kid]) {
+          stickyMods[kid] = false;
+          setCalcKey(kid, false);
+          const btns = keyButtonsById.get(kid);
+          if (btns) btns.forEach((b) => b.classList.remove('sticky'));
+        }
+      }
+
+      const activePointers = new Map();
+      document.querySelectorAll('[data-k]').forEach((btn) => {
+        const kid = Number(btn.dataset.k);
+        const isMod = btn.dataset.mod === 'ctrl' || btn.dataset.mod === 'shift';
+
+        btn.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          if (btn.setPointerCapture) {
+            try { btn.setPointerCapture(e.pointerId); } catch (_) {}
+          }
+          activePointers.set(e.pointerId, { kid, isMod, time: performance.now(), chorded: false });
+
+          // If another non-mod key is pressed while a mod pointer is held, mark it chorded
+          for (const [, info] of activePointers) {
+            if (info.isMod && info.kid !== kid) info.chorded = true;
+          }
+
+          if (isMod && stickyMods[kid]) {
+            clearStickyMod(kid);
+            activePointers.get(e.pointerId).toggledOff = true;
+            return;
+          }
+          setCalcKey(kid, true);
+        });
+
+        const release = (e) => {
+          const info = activePointers.get(e.pointerId);
+          if (!info) return;
+          activePointers.delete(e.pointerId);
+          if (info.toggledOff) return;
+
+          if (info.isMod && !info.chorded && (performance.now() - info.time) < 320 && e.type === 'pointerup') {
+            stickyMods[kid] = true;
+            btn.classList.add('sticky');
+            return;
+          }
+
+          setCalcKey(kid, false);
+
+          if (!info.isMod) {
+            clearStickyMod(86);
+            clearStickyMod(85);
+          }
+        };
+
+        btn.addEventListener('pointerup', release);
+        btn.addEventListener('pointercancel', release);
+      });
+
+      /* Touchpad Interaction */
+      const touchpad = document.getElementById('touchpad');
+      let tpPointer = null;
+      let tpStartTime = 0;
+      let tpMoved = false;
+      let tpStartX = 0;
+      let tpStartY = 0;
+      let tpHoldTimer = null;
+      let tpDown = false;
+
+      function getTouchpadNorm(e) {
+        const r = touchpad.getBoundingClientRect();
+        const x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+        const y = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+        return { x, y };
+      }
+
+      touchpad.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        if (tpPointer !== null || !M) return;
+        tpPointer = e.pointerId;
+        try { touchpad.setPointerCapture(e.pointerId); } catch (_) {}
+        const { x, y } = getTouchpadNorm(e);
+        tpStartTime = performance.now();
+        tpStartX = e.clientX;
+        tpStartY = e.clientY;
+        tpMoved = false;
+        tpDown = false;
+        touchpad.classList.add('pressed');
+        M._fb_set_touchpad(x, y, 1, 0);
+
+        tpHoldTimer = setTimeout(() => {
+          if (tpPointer !== null && !tpMoved) {
+            tpDown = true;
+            const cur = getTouchpadNorm(e);
+            M._fb_set_touchpad(cur.x, cur.y, 1, 1);
+          }
+        }, 200);
+      });
+
+      touchpad.addEventListener('pointermove', (e) => {
+        if (e.pointerId !== tpPointer || !M) return;
+        if (Math.hypot(e.clientX - tpStartX, e.clientY - tpStartY) > 6) {
+          tpMoved = true;
+          if (tpHoldTimer) {
+            clearTimeout(tpHoldTimer);
+            tpHoldTimer = null;
+          }
+        }
+        const { x, y } = getTouchpadNorm(e);
+        M._fb_set_touchpad(x, y, 1, tpDown ? 1 : 0);
+      });
+
+      function endTouchpad(e) {
+        if (e.pointerId !== tpPointer || !M) return;
+        tpPointer = null;
+        if (tpHoldTimer) {
+          clearTimeout(tpHoldTimer);
+          tpHoldTimer = null;
+        }
+        touchpad.classList.remove('pressed');
+        const { x, y } = getTouchpadNorm(e);
+        const dt = performance.now() - tpStartTime;
+        if (!tpMoved && !tpDown && dt < 240) {
+          M._fb_set_touchpad(x, y, 1, 1);
+          setTimeout(() => {
+            if (M) M._fb_set_touchpad(x, y, 0, 0);
+          }, 95);
+        } else {
+          M._fb_set_touchpad(x, y, 0, 0);
+        }
+        tpDown = false;
+      }
+
+      touchpad.addEventListener('pointerup', endTouchpad);
+      touchpad.addEventListener('pointercancel', endTouchpad);
+
+      /* Physical Keyboard Bindings */
+      const KEY_ALPHA = {
+        KeyA: 50, KeyB: 49, KeyC: 48, KeyD: 46, KeyE: 45, KeyF: 44, KeyG: 39,
+        KeyH: 38, KeyI: 37, KeyJ: 35, KeyK: 34, KeyL: 33, KeyM: 28, KeyN: 27,
+        KeyO: 26, KeyP: 24, KeyQ: 23, KeyR: 22, KeyS: 17, KeyT: 16, KeyU: 15,
+        KeyV: 13, KeyW: 12, KeyX: 11, KeyY: 6, KeyZ: 5
+      };
+
+      const DIGIT_MAP = {
+        '0': 7, '1': 18, '2': 70, '3': 14, '4': 29,
+        '5': 61, '6': 25, '7': 40, '8': 72, '9': 36
+      };
+
+      const ALT_MAP = {
+        Escape: 9, KeyD: 69, KeyM: 71, KeyV: 56, KeyE: 30,
+        KeyW: 8, KeyF: 66, KeyQ: 51, KeyT: 20, KeyP: 53,
+        Digit2: 31, KeyX: 42, Digit1: 21, KeyO: 63, KeyC: 62,
+        KeyA: 52, Minus: 3, Equal: 68, Enter: 0
+      };
+
+      const DIR_KEYS = {
+        ArrowUp: [0.5, 0.05],
+        ArrowDown: [0.5, 0.95],
+        ArrowLeft: [0.05, 0.5],
+        ArrowRight: [0.95, 0.5]
+      };
+
+      const heldPhysKeys = new Map();
+
+      function resolvePhysKey(e) {
+        if (e.altKey && ALT_MAP[e.code] !== undefined) return ALT_MAP[e.code];
+        if (KEY_ALPHA[e.code] !== undefined) return KEY_ALPHA[e.code];
+        if (e.key >= '0' && e.key <= '9') return DIGIT_MAP[e.key];
+
+        switch (e.key) {
+          case 'Enter': return 1;
+          case 'Backspace':
+          case 'Delete': return 64;
+          case 'Escape': return 73;
+          case 'Tab': return 75;
+          case 'Home': return 9;
+          case 'PageUp': return 69;
+          case 'PageDown': return 71;
+          case 'End': return 65;
+          case 'Insert': return 56;
+          case 'Control': return 86;
+          case 'Shift': return 85;
+          case ' ': return 4;
+          case '+': return 68;
+          case '-': return 57;
+          case '*': return 52;
+          case '/': return 41;
+          case '=': return 51;
+          case '.': return 59;
+          case ',': return 87;
+          case '(': return 60;
+          case ')': return 58;
+          case '^': return 53;
+          case '`': return 3;
+          case '\\': return 20;
+          case '[': return 42;
+          case ']': return 21;
+          case ';': return 63;
+          case "'": return 62;
+          case '<': return 30;
+          case '|': return 19;
+          case '?': return 8;
+          case '>': return 66;
+        }
+        return null;
+      }
+
+      window.addEventListener('keydown', (e) => {
+        if (!M || !running) return;
+        if (e.metaKey) return;
+        if (DIR_KEYS[e.key]) {
+          e.preventDefault();
+          if (!e.repeat) {
+            const [x, y] = DIR_KEYS[e.key];
+            M._fb_set_touchpad(x, y, 1, 1);
+            touchpad.classList.add('pressed');
+          }
+          return;
+        }
+        const kid = resolvePhysKey(e);
+        if (kid === null) return;
+        if (e.key === 'Tab' || e.key === ' ' || e.key === 'Backspace' || e.key === 'Escape' || e.altKey) {
+          e.preventDefault();
+        }
+        if (e.repeat || heldPhysKeys.has(e.code)) return;
+        heldPhysKeys.set(e.code, kid);
+        setCalcKey(kid, true);
+      });
+
+      window.addEventListener('keyup', (e) => {
+        if (!M) return;
+        if (DIR_KEYS[e.key]) {
+          e.preventDefault();
+          const [x, y] = DIR_KEYS[e.key];
+          M._fb_set_touchpad(x, y, 0, 0);
+          touchpad.classList.remove('pressed');
+          return;
+        }
+        const kid = heldPhysKeys.get(e.code);
+        if (kid !== undefined) {
+          heldPhysKeys.delete(e.code);
+          setCalcKey(kid, false);
+        }
+      });
+
+      window.addEventListener('blur', () => {
+        for (const [, kid] of heldPhysKeys) setCalcKey(kid, false);
+        heldPhysKeys.clear();
+        clearStickyMod(86);
+        clearStickyMod(85);
+      });
+
+      /* Toolbar Controls */
+      turboBtn.addEventListener('click', () => setTurbo(!turboEnabled));
+      resetBtn.addEventListener('click', () => quickRestart(false));
+      coldBtn.addEventListener('click', () => quickRestart(true));
+      shotBtn.addEventListener('click', () => {
+        const a = document.createElement('a');
+        a.download = `ti-nspire-${Date.now()}.png`;
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+      });
+
+      /* Bootstrap */
+      async function boot() {
+        try {
+          setBootUI('正在初始化 WebAssembly 核心…', 6, '载入轻量计算内核');
+          M = await createFirebirdModule({ locateFile: (p) => `./${p}` });
+
+          const cache = await openCacheSafe();
+          setBootUI('正在载入系统 ROM 与闪存…', 15, '读取 Boot1 与 Flash 镜像');
+
+          const [boot1Res, flashRes, snapPromise] = await Promise.all([
+            fetchCachedResponse(cache, ROM_BOOT1_URL),
+            fetchCachedResponse(cache, ROM_FLASH_URL),
+            fetchOptionalSnapshot(cache)
+          ]);
+
+          setBootUI('正在解压系统镜像到内存…', 25, 'Boot1 (512 KB)');
+          await readGzipIntoWasm(boot1Res, EXPECTED_BOOT1_SIZE, (sz) => M._fb_alloc_boot1(sz));
+
+          await readGzipIntoWasm(flashRes, EXPECTED_FLASH_SIZE, (sz) => M._fb_alloc_flash(sz), (cur, total) => {
+            const pct = 28 + Math.round((cur / total) * 62);
+            const mb = (cur / 1048576).toFixed(0);
+            setBootUI('正在装载闪存空间…', pct, `${mb} MB / 132 MB`);
+          });
+
+          const snapBytes = snapPromise;
+          if (snapBytes && snapBytes.byteLength > 0) {
+            setBootUI('正在开启计算器…', 95, '秒开进入系统桌面');
+            M.FS.writeFile('/boot.snap', snapBytes);
+            const ok = M._fb_boot_snapshot();
+            try { M.FS.unlink('/boot.snap'); } catch (_) {}
+            if (ok) {
+              setTurbo(false);
+              paintFrame();
+              finishBootUI('就绪');
+              return;
+            }
+          }
+
+          setBootUI('正在冷启动系统…', 96, '首次引导 TI-Nspire OS');
+          if (!M._fb_init()) throw new Error('fb_init returned 0');
+          setTurbo(true);
+          paintFrame();
+          finishBootUI('引导中…');
+          waitColdBootSettle();
+        } catch (err) {
+          console.error(err);
+          setBootUI('加载失败', 0, String(err && err.message ? err.message : err));
+        }
+      }
+
+      boot();
+    })();
+  </script>
+</body>
+</html>
