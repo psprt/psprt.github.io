@@ -1,0 +1,2183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#12161f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CX CAS" />
+  <title>TI-Nspire CX CAS</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="preload" href="./firebird-core.wasm" as="fetch" crossorigin />
+  <link rel="preload" href="./roms/Boot1.img.gz" as="fetch" crossorigin />
+  <link rel="preload" href="./roms/Boot.snap" as="fetch" crossorigin />
+  <style>
+    :root {
+      --app-vh: 100dvh;
+      --bg: #07090e;
+      --chassis-top: #1f2430;
+      --chassis-mid: #161a23;
+      --chassis-bot: #10131b;
+      --bezel: #06080d;
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --muted: #7f8b9f;
+      --cyan: #5cc4ea;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --key-fn-top: #2c3242;
+      --key-fn-bot: #1e232f;
+      --key-dark-top: #242937;
+      --key-dark-bot: #181c26;
+      --key-num-top: #f2f5fa;
+      --key-num-bot: #d4dce8;
+      --key-num-fg: #111827;
+      --key-alpha-top: #1d222e;
+      --key-alpha-bot: #141822;
+      --key-ctrl-top: #2563eb;
+      --key-ctrl-bot: #1d4ed8;
+      --key-enter-top: #254a76;
+      --key-enter-bot: #193456;
+      --key-on-top: #1f415d;
+      --key-on-bot: #152d42;
+      --radius-chassis: 22px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: var(--app-vh, 100dvh);
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 0%, #151c29 0%, transparent 65%),
+        linear-gradient(180deg, #0b0e14 0%, #06080c 100%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: manipulation;
+    }
+
+    .app-shell {
+      width: 100%;
+      height: var(--app-vh, 100dvh);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .calc-unit {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, var(--chassis-top) 0%, var(--chassis-mid) 36%, var(--chassis-bot) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.085);
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.72),
+        0 0 0 1px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      width: 100%;
+      max-width: 480px;
+      height: 100%;
+      padding:
+        max(6px, env(safe-area-inset-top))
+        max(9px, env(safe-area-inset-right))
+        0
+        max(9px, env(safe-area-inset-left));
+      gap: 6px;
+      overflow: hidden;
+    }
+
+    /* Top Minimal Control Strip */
+    .top-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 24px;
+      flex-shrink: 0;
+      padding: 0 2px;
+    }
+
+    .model-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #9ba7bb;
+      white-space: nowrap;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .status-dot {
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 50%;
+      background: #f59e0b;
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.7);
+      transition: background 0.25s, box-shadow 0.25s;
+      flex-shrink: 0;
+    }
+    .status-dot.ready {
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.65);
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.045);
+      color: #9aa6ba;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      line-height: 1.3;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.1s;
+      white-space: nowrap;
+    }
+    .pill-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+    }
+    .pill-btn:active {
+      transform: scale(0.96);
+    }
+    .pill-btn.active {
+      background: var(--accent-soft);
+      border-color: rgba(56, 189, 248, 0.48);
+      color: #7dd3fc;
+    }
+    .pill-btn:disabled {
+      opacity: 0.38;
+      pointer-events: none;
+    }
+
+    /* Screen Bezel */
+    .screen-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .lcd-stage {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lcd-stage.is-resized {
+      container-type: size;
+    }
+    .lcd-stage.is-resized .lcd-bezel {
+      width: min(100cqw, calc(100cqh * 4 / 3));
+      height: min(100cqh, calc(100cqw * 3 / 4));
+    }
+
+    .lcd-bezel {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: var(--bezel);
+      border-radius: 12px;
+      padding: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow:
+        inset 0 2px 10px rgba(0, 0, 0, 0.88),
+        0 2px 8px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+    }
+
+    #lcd {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 7px;
+      background: #04060a;
+      image-rendering: auto;
+    }
+
+    .boot-overlay {
+      position: absolute;
+      inset: 4px;
+      border-radius: 7px;
+      background: rgba(7, 10, 16, 0.93);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 18px;
+      transition: opacity 0.25s ease;
+      z-index: 4;
+    }
+    .boot-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .boot-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: 0.03em;
+      text-align: center;
+    }
+
+    .boot-bar-track {
+      width: min(240px, 78%);
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .boot-bar-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #34d399);
+      border-radius: 999px;
+      transition: width 0.14s linear;
+    }
+
+    .boot-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+    }
+
+    /* Proportional Split Handle & Live Percentage Badge */
+    .split-handle {
+      position: relative;
+      height: 12px;
+      width: 100%;
+      flex-shrink: 0;
+      cursor: row-resize;
+      touch-action: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: -3px 0;
+      z-index: 3;
+    }
+    .split-grip {
+      width: 38px;
+      height: 3.5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
+      pointer-events: none;
+    }
+    .split-handle:hover .split-grip,
+    .split-handle.dragging .split-grip {
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.55);
+      transform: scaleX(1.18);
+    }
+    .split-badge {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.96);
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(11, 15, 24, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #e0f2fe;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+      z-index: 20;
+      white-space: nowrap;
+    }
+    .split-badge.visible {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* Matte Faceplate Keypad Bed */
+    .keypad-panel {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 7px 7px 8px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(13, 16, 24, 0.95) 0%, rgba(16, 20, 29, 0.98) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.055);
+      box-shadow:
+        inset 0 2px 8px rgba(0, 0, 0, 0.62),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.035);
+      touch-action: none;
+    }
+
+    /* Unified Secondary Legend Typography */
+    .face-lbl {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      font-size: 8.5px;
+      font-weight: 600;
+      color: var(--cyan);
+      letter-spacing: 0.015em;
+      line-height: 1;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.92;
+      pointer-events: none;
+    }
+    .face-lbl sup {
+      font-size: 6.5px;
+      line-height: 0;
+      vertical-align: 0.25em;
+      margin-right: 0.5px;
+    }
+    .face-dual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      min-height: 0;
+      align-items: end;
+    }
+
+    /* Row 0: Uniform Flex Nav Columns + Capacitive Touchpad */
+    .nav-area {
+      display: grid;
+      grid-template-columns: 1fr 1.48fr 1fr;
+      gap: 8px;
+      align-items: stretch;
+      flex: 1.24;
+      min-height: 0;
+    }
+
+    .nav-col {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-height: 0;
+    }
+
+    .nav-col .face-lbl {
+      flex: 0 0 10px;
+      padding-bottom: 1px;
+    }
+
+    .nav-col > .k {
+      flex: 1;
+      min-height: 0;
+    }
+
+    /* Capacitive Touchpad */
+    .touchpad-wrap {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      padding: 2px 0;
+      min-height: 0;
+    }
+
+    .touchpad {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 17px;
+      background:
+        radial-gradient(circle at 50% 35%, #2a3140 0%, #191e29 72%, #131720 100%);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.12),
+        inset 0 -6px 14px rgba(0, 0, 0, 0.55),
+        0 4px 10px rgba(0, 0, 0, 0.52);
+      touch-action: none;
+      cursor: crosshair;
+      overflow: hidden;
+      transition: border-color 0.12s ease, box-shadow 0.12s ease, transform 0.08s ease;
+    }
+
+    .touchpad.pressed {
+      border-color: rgba(88, 196, 235, 0.58);
+      box-shadow:
+        inset 0 0 16px rgba(56, 189, 248, 0.22),
+        inset 0 2px 6px rgba(0, 0, 0, 0.65),
+        0 1px 4px rgba(0, 0, 0, 0.65);
+    }
+    .touchpad.clicking {
+      transform: scale(0.985);
+    }
+
+    .tp-center {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 26%;
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: radial-gradient(circle at 40% 35%, rgba(255, 255, 255, 0.07), rgba(0, 0, 0, 0.22));
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.08), 0 1px 4px rgba(0, 0, 0, 0.4);
+      pointer-events: none;
+    }
+
+    .tp-arrow {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(203, 213, 225, 0.42);
+      pointer-events: none;
+    }
+    .tp-arrow svg { width: 8px; height: 8px; display: block; }
+    .tp-up { top: 6px; left: 50%; transform: translateX(-50%); }
+    .tp-dn { bottom: 6px; left: 50%; transform: translateX(-50%); }
+    .tp-lt { left: 7px; top: 50%; transform: translateY(-50%); }
+    .tp-rt { right: 7px; top: 50%; transform: translateY(-50%); }
+
+    .tp-dot {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      margin: -9px 0 0 -9px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(125, 211, 252, 0.92) 0%, rgba(56, 189, 248, 0.35) 55%, transparent 75%);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.55);
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity 0.14s ease, transform 0.14s ease;
+    }
+    .touchpad.pressed .tp-dot {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .touchpad.clicking .tp-dot {
+      transform: scale(1.28);
+    }
+
+    /* Main Scientific + Number Island: Explicit 10-track Swiss Grid for 100% Identical Key Sizes */
+    .main-pad {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      grid-template-rows: 11px 1fr 11px 1fr 11px 1fr 11px 1fr 11px 1fr;
+      column-gap: 5px;
+      row-gap: 2px;
+      flex: 2.75;
+      min-height: 0;
+    }
+
+    .dual-k {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      min-height: 0;
+      min-width: 0;
+      border-radius: 8px;
+      padding: 1px;
+      background: rgba(0, 0, 0, 0.36);
+    }
+
+    .enter-key {
+      grid-column: 5;
+      grid-row: 8 / 11;
+    }
+
+    /* Bottom Alpha Chiclet Well */
+    .alpha-pad {
+      display: flex;
+      flex-direction: column;
+      gap: 3.5px;
+      flex: 1.48;
+      min-height: 0;
+      padding: 5px 4px 4px;
+      border-radius: 11px;
+      background: rgba(7, 9, 14, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.045);
+    }
+
+    .alpha-row {
+      display: grid;
+      grid-template-columns: 0.94fr repeat(7, 1fr) 0.94fr;
+      gap: 3.5px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .alpha-row-bottom {
+      display: grid;
+      grid-template-columns: 0.94fr repeat(5, 1fr) 1.88fr 0.94fr;
+      gap: 3.5px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    /* Sculpted Keycaps & Unified Primary Typography */
+    .k {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-bottom: 1.5px solid rgba(0, 0, 0, 0.72);
+      border-radius: 8px;
+      background: linear-gradient(180deg, var(--key-fn-top) 0%, var(--key-fn-bot) 100%);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 3px;
+      cursor: pointer;
+      touch-action: none;
+      box-shadow:
+        0 2px 3.5px rgba(0, 0, 0, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: transform 0.045s ease, filter 0.06s ease, box-shadow 0.06s ease;
+      line-height: 1.05;
+      min-height: 0;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .k svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .k.dark {
+      background: linear-gradient(180deg, var(--key-dark-top) 0%, var(--key-dark-bot) 100%);
+      color: #e2e8f0;
+    }
+
+    /* Pearl Contrast Numeric Island */
+    .k.num {
+      background: linear-gradient(180deg, var(--key-num-top) 0%, var(--key-num-bot) 100%);
+      border-color: rgba(255, 255, 255, 0.8);
+      border-bottom-color: #8f9bb0;
+      color: var(--key-num-fg);
+      font-size: 14.5px;
+      font-weight: 700;
+      border-radius: 8.5px;
+      box-shadow:
+        0 2px 4px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.94);
+    }
+
+    .k.alpha {
+      background: linear-gradient(180deg, var(--key-alpha-top) 0%, var(--key-alpha-bot) 100%);
+      border-color: rgba(255, 255, 255, 0.065);
+      font-size: 10.5px;
+      border-radius: 6px;
+      color: #e6ecf5;
+    }
+
+    .k.alpha-fn {
+      background: linear-gradient(180deg, #171b24 0%, #10131b 100%);
+      border-color: rgba(255, 255, 255, 0.055);
+      font-size: 10px;
+      border-radius: 6px;
+      color: #b4c0d2;
+    }
+
+    .k.ctrl {
+      background: linear-gradient(180deg, var(--key-ctrl-top) 0%, var(--key-ctrl-bot) 100%);
+      border-color: rgba(147, 197, 253, 0.42);
+      border-bottom-color: #15348f;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .k.enter {
+      background: linear-gradient(180deg, var(--key-enter-top) 0%, var(--key-enter-bot) 100%);
+      border-color: rgba(125, 211, 252, 0.28);
+      border-bottom-color: #0f2138;
+      color: #f8fafc;
+      font-weight: 700;
+      border-radius: 8.5px;
+    }
+
+    .k.on {
+      background: linear-gradient(180deg, var(--key-on-top) 0%, var(--key-on-bot) 100%);
+      border-color: rgba(56, 189, 248, 0.34);
+      border-bottom-color: #0d1d2b;
+      color: #e0f2fe;
+    }
+
+    .dual-k .k {
+      border-radius: 6.5px;
+      font-size: 10.5px;
+      box-shadow: 0 1.5px 2px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .k.pressed, .k.sticky {
+      transform: translateY(1.2px) scale(0.975);
+      box-shadow:
+        inset 0 0 0 1.5px var(--accent),
+        0 0 12px rgba(56, 189, 248, 0.42);
+      filter: brightness(1.18);
+    }
+    .k.num.pressed {
+      background: linear-gradient(180deg, #dbeafe 0%, #bfdbfe 100%);
+      filter: none;
+    }
+
+    .k-lbl {
+      white-space: nowrap;
+      line-height: 1.05;
+    }
+
+    sup {
+      font-size: 0.72em;
+      line-height: 0;
+    }
+
+    @media (min-width: 820px) and (min-aspect-ratio: 11/10) {
+      .app-shell {
+        padding: 14px 20px;
+      }
+      .calc-unit {
+        flex-direction: row;
+        align-items: stretch;
+        width: min(96vw, 1480px);
+        height: min(calc(var(--app-vh, 100dvh) - 28px), 880px);
+        max-width: none;
+        max-height: none;
+        border-radius: var(--radius-chassis);
+        padding: 16px 20px;
+        gap: 20px;
+      }
+      .screen-panel {
+        flex: 1;
+        min-width: 0;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .lcd-stage {
+        flex: 1;
+        min-width: 0;
+        min-height: 0;
+        container-type: size;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(180deg, rgba(6, 8, 13, 0.85) 0%, rgba(10, 13, 20, 0.92) 100%);
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        box-shadow: inset 0 3px 16px rgba(0, 0, 0, 0.78);
+        padding: 10px;
+      }
+      .lcd-bezel {
+        width: min(100cqw, calc(100cqh * 4 / 3));
+        height: min(100cqh, calc(100cqw * 3 / 4));
+        aspect-ratio: 4 / 3;
+        padding: 4px;
+        border-radius: 10px;
+      }
+      .split-handle {
+        width: 14px;
+        height: auto;
+        margin: 0 -10px;
+        cursor: col-resize;
+      }
+      .split-grip {
+        width: 3.5px;
+        height: 44px;
+      }
+      .split-handle:hover .split-grip,
+      .split-handle.dragging .split-grip {
+        transform: scaleY(1.18);
+      }
+      .keypad-panel {
+        flex: 0 0 clamp(326px, 27vw, 396px);
+        height: min(100%, 660px);
+        align-self: center;
+        padding: 10px 10px 9px;
+        gap: 7px;
+        border-radius: 16px;
+        container-type: inline-size;
+      }
+      .k { font-size: clamp(9.5px, 3.1cqw, 12.5px); }
+      .k.num { font-size: clamp(12px, 4.1cqw, 16.5px); }
+      .k.alpha { font-size: clamp(9px, 2.95cqw, 12px); }
+      .k.alpha-fn { font-size: clamp(8.5px, 2.75cqw, 11px); }
+      .dual-k .k { font-size: clamp(9px, 2.9cqw, 11.8px); }
+      .face-lbl { font-size: clamp(7.5px, 2.4cqw, 9.5px); }
+      .face-lbl sup { font-size: clamp(6px, 1.9cqw, 7.5px); }
+      .main-pad { grid-template-rows: 12px 1fr 12px 1fr 12px 1fr 12px 1fr 12px 1fr; }
+    }
+
+    @media (max-width: 819px), (max-aspect-ratio: 11/10) {
+      html, body {
+        background: linear-gradient(180deg, var(--chassis-mid) 0%, var(--chassis-bot) 100%);
+      }
+      .calc-unit {
+        max-width: 100%;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        background: linear-gradient(180deg, var(--chassis-top) 0%, var(--chassis-mid) 32%, #11141c 100%);
+      }
+      .keypad-panel {
+        border-bottom: none;
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+        padding-bottom: max(12px, env(safe-area-inset-bottom));
+      }
+    }
+
+    @media (display-mode: standalone) and (max-width: 819px) {
+      .keypad-panel {
+        padding-bottom: max(22px, calc(env(safe-area-inset-bottom) + 8px));
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <section class="calc-unit" aria-label="TI-Nspire CX CAS">
+      <div class="screen-panel">
+        <div class="top-strip">
+          <div class="model-badge">
+            <span class="status-dot" id="statusDot"></span>
+            <span>TI-Nspire CX CAS</span>
+            <span id="statusText" style="font-weight:500;color:#6f7b8f;text-transform:none;letter-spacing:0;"></span>
+          </div>
+          <div class="controls-row">
+            <button class="pill-btn" id="turboBtn" type="button" disabled>1×</button>
+            <button class="pill-btn" id="resetBtn" type="button" disabled>重启</button>
+            <button class="pill-btn" id="coldBtn" type="button" disabled>冷启</button>
+            <button class="pill-btn" id="shotBtn" type="button" disabled>截图</button>
+            <button class="pill-btn" id="langBtn" type="button">EN</button>
+          </div>
+        </div>
+
+        <div class="lcd-stage">
+          <div class="lcd-bezel">
+            <canvas id="lcd" width="320" height="240"></canvas>
+            <div class="boot-overlay" id="bootOverlay">
+              <div class="boot-title" id="bootTitle">正在初始化计算器系统</div>
+              <div class="boot-bar-track">
+                <div class="boot-bar-fill" id="bootBar"></div>
+              </div>
+              <div class="boot-sub" id="bootSub">准备加载系统镜像…</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="split-handle" id="splitHandle" role="separator" tabindex="-1"><span class="split-grip"></span></div>
+
+      <div class="keypad-panel" id="keypadPanel">
+        <!-- Row 0: Uniform Nav Columns + Capacitive Touchpad -->
+        <div class="nav-area">
+          <div class="nav-col">
+            <button class="k dark" data-k="73"><span class="k-lbl">esc</span></button>
+            <span class="face-lbl">save</span>
+            <button class="k dark" data-k="65" title="Scratchpad">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.2" y="2.2" width="11.6" height="11.6" rx="2"/><path d="M8 2.2v11.6M4.2 6h2M5.2 5v2M9.5 10.5c.8-2.4 2.1-2.4 2.7 0"/></svg>
+            </button>
+            <button class="k dark" data-k="75"><span class="k-lbl">tab</span></button>
+          </div>
+
+          <div class="touchpad-wrap">
+            <div class="touchpad" id="touchpad" role="application" aria-label="Touchpad">
+              <span class="tp-arrow tp-up"><svg viewBox="0 0 10 10" fill="currentColor"><path d="M5 2L9 8H1z"/></svg></span>
+              <span class="tp-arrow tp-dn"><svg viewBox="0 0 10 10" fill="currentColor"><path d="M5 8L1 2h8z"/></svg></span>
+              <span class="tp-arrow tp-lt"><svg viewBox="0 0 10 10" fill="currentColor"><path d="M2 5l6-4v8z"/></svg></span>
+              <span class="tp-arrow tp-rt"><svg viewBox="0 0 10 10" fill="currentColor"><path d="M8 5L2 9V1z"/></svg></span>
+              <div class="tp-center"></div>
+              <div class="tp-dot" id="tpDot"></div>
+            </div>
+          </div>
+
+          <div class="nav-col">
+            <button class="k on" data-k="9" title="Home / On">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5L8 2.7l5.5 4.8"/><path d="M4.2 6.5v6.8h7.6V6.5"/></svg>
+              <span class="k-lbl">on</span>
+            </button>
+            <span class="face-lbl">+page</span>
+            <button class="k dark" data-k="69"><span class="k-lbl">doc</span></button>
+            <button class="k dark" data-k="71"><span class="k-lbl">menu</span></button>
+          </div>
+        </div>
+
+        <!-- Main Scientific + Pearl Number Island (10-track Swiss Grid: 5 legend tracks + 5 uniform 1fr key tracks) -->
+        <div class="main-pad">
+          <!-- Row 1 Legends -->
+          <span class="face-lbl"></span>
+          <span class="face-lbl">CAPS</span>
+          <span class="face-lbl">sto→</span>
+          <span class="face-lbl">clear</span>
+          <div class="face-dual"><span class="face-lbl">:=</span><span class="face-lbl">∞ β °</span></div>
+
+          <!-- Row 1 Keys -->
+          <button class="k ctrl" data-k="86" data-mod="ctrl"><span class="k-lbl">ctrl</span></button>
+          <button class="k dark" data-k="85" data-mod="shift"><span class="k-lbl">shift</span></button>
+          <button class="k dark" data-k="56"><span class="k-lbl">var</span></button>
+          <button class="k dark" data-k="64"><span class="k-lbl">del</span></button>
+          <div class="dual-k">
+            <button class="k dark" data-k="63" title="Math Templates">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1"/><rect x="9" y="9" width="4.5" height="4.5" rx="1"/></svg>
+            </button>
+            <button class="k dark" data-k="62" title="Catalog">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.2C6.4 3.2 4 3 2.5 3.6v9c1.5-.6 3.9-.4 5.5.6 1.6-1 4-1.2 5.5-.6v-9C12 3 9.6 3.2 8 4.2z"/><path d="M8 4.2v9"/></svg>
+            </button>
+          </div>
+
+          <!-- Row 2 Legends -->
+          <div class="face-dual"><span class="face-lbl">≠ ≥</span><span class="face-lbl"></span></div>
+          <span class="face-lbl"></span>
+          <span class="face-lbl"></span>
+          <span class="face-lbl"></span>
+          <div class="face-dual"><span class="face-lbl">"□"</span><span class="face-lbl"></span></div>
+
+          <!-- Row 2 Keys -->
+          <div class="dual-k">
+            <button class="k dark" data-k="51"><span class="k-lbl">=</span></button>
+            <button class="k dark" data-k="20"><span class="k-lbl">trig</span></button>
+          </div>
+          <button class="k num" data-k="40"><span class="k-lbl">7</span></button>
+          <button class="k num" data-k="72"><span class="k-lbl">8</span></button>
+          <button class="k num" data-k="36"><span class="k-lbl">9</span></button>
+          <div class="dual-k">
+            <button class="k dark" data-k="52"><span class="k-lbl">×</span></button>
+            <button class="k dark" data-k="41"><span class="k-lbl">÷</span></button>
+          </div>
+
+          <!-- Row 3 Legends -->
+          <div class="face-dual"><span class="face-lbl"><sup>n</sup>√x</span><span class="face-lbl">√</span></div>
+          <span class="face-lbl"></span>
+          <span class="face-lbl"></span>
+          <span class="face-lbl"></span>
+          <span class="face-lbl"></span>
+
+          <!-- Row 3 Keys -->
+          <div class="dual-k">
+            <button class="k dark" data-k="53"><span class="k-lbl">^</span></button>
+            <button class="k dark" data-k="31"><span class="k-lbl">x<sup>2</sup></span></button>
+          </div>
+          <button class="k num" data-k="29"><span class="k-lbl">4</span></button>
+          <button class="k num" data-k="61"><span class="k-lbl">5</span></button>
+          <button class="k num" data-k="25"><span class="k-lbl">6</span></button>
+          <div class="dual-k">
+            <button class="k dark" data-k="68"><span class="k-lbl">+</span></button>
+            <button class="k dark" data-k="57"><span class="k-lbl">−</span></button>
+          </div>
+
+          <!-- Row 4 Legends -->
+          <div class="face-dual"><span class="face-lbl">ln</span><span class="face-lbl">log</span></div>
+          <span class="face-lbl"></span>
+          <span class="face-lbl"></span>
+          <span class="face-lbl"></span>
+          <span class="face-lbl">≈</span>
+
+          <!-- Row 4 Keys -->
+          <div class="dual-k">
+            <button class="k dark" data-k="42"><span class="k-lbl">e<sup>x</sup></span></button>
+            <button class="k dark" data-k="21"><span class="k-lbl">10<sup>x</sup></span></button>
+          </div>
+          <button class="k num" data-k="18"><span class="k-lbl">1</span></button>
+          <button class="k num" data-k="70"><span class="k-lbl">2</span></button>
+          <button class="k num" data-k="14"><span class="k-lbl">3</span></button>
+          <button class="k enter enter-key" data-k="1"><span class="k-lbl">enter</span></button>
+
+          <!-- Row 5 Legends -->
+          <div class="face-dual"><span class="face-lbl">[ ]</span><span class="face-lbl">{ }</span></div>
+          <span class="face-lbl"></span>
+          <span class="face-lbl">cap</span>
+          <span class="face-lbl">ans</span>
+
+          <!-- Row 5 Keys -->
+          <div class="dual-k">
+            <button class="k dark" data-k="60"><span class="k-lbl">(</span></button>
+            <button class="k dark" data-k="58"><span class="k-lbl">)</span></button>
+          </div>
+          <button class="k num" data-k="7"><span class="k-lbl">0</span></button>
+          <button class="k num" data-k="59"><span class="k-lbl">.</span></button>
+          <button class="k num" data-k="3"><span class="k-lbl">(-)</span></button>
+        </div>
+
+        <!-- Recessed Alpha Keyboard -->
+        <div class="alpha-pad">
+          <div class="alpha-row">
+            <button class="k alpha-fn" data-k="30">EE</button>
+            <button class="k alpha" data-k="50">A</button>
+            <button class="k alpha" data-k="49">B</button>
+            <button class="k alpha" data-k="48">C</button>
+            <button class="k alpha" data-k="46">D</button>
+            <button class="k alpha" data-k="45">E</button>
+            <button class="k alpha" data-k="44">F</button>
+            <button class="k alpha" data-k="39">G</button>
+            <button class="k alpha-fn" data-k="8">?!</button>
+          </div>
+          <div class="alpha-row">
+            <button class="k alpha-fn" data-k="19">π</button>
+            <button class="k alpha" data-k="38">H</button>
+            <button class="k alpha" data-k="37">I</button>
+            <button class="k alpha" data-k="35">J</button>
+            <button class="k alpha" data-k="34">K</button>
+            <button class="k alpha" data-k="33">L</button>
+            <button class="k alpha" data-k="28">M</button>
+            <button class="k alpha" data-k="27">N</button>
+            <button class="k alpha-fn" data-k="66" title="Symbols / Units">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 13.5V2.8M3.5 3.3h7.2l-1.4 2.4 1.4 2.4H3.5"/></svg>
+            </button>
+          </div>
+          <div class="alpha-row">
+            <button class="k alpha-fn" data-k="87">,</button>
+            <button class="k alpha" data-k="26">O</button>
+            <button class="k alpha" data-k="24">P</button>
+            <button class="k alpha" data-k="23">Q</button>
+            <button class="k alpha" data-k="22">R</button>
+            <button class="k alpha" data-k="17">S</button>
+            <button class="k alpha" data-k="16">T</button>
+            <button class="k alpha" data-k="15">U</button>
+            <button class="k alpha-fn" data-k="0">↵</button>
+          </div>
+          <div class="alpha-row-bottom">
+            <div style="pointer-events:none;"></div>
+            <button class="k alpha" data-k="13">V</button>
+            <button class="k alpha" data-k="12">W</button>
+            <button class="k alpha" data-k="11">X</button>
+            <button class="k alpha" data-k="6">Y</button>
+            <button class="k alpha" data-k="5">Z</button>
+            <button class="k alpha" data-k="4">space</button>
+            <div style="pointer-events:none;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="split-badge" id="splitBadge" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <script src="./firebird-core.js"></script>
+  <script>
+    (() => {
+      'use strict';
+
+      /* Proportional Screen / Keypad Split State */
+      const SPLIT_DESK_KEY = 'nspire_emu_split_desk';
+      const SPLIT_MOB_KEY = 'nspire_emu_split_mob';
+      const KP_DESK_ASPECT = 0.59; // desktop keypad width / height ratio
+
+      let deskSplitRatio = null;
+      let mobSplitRatio = null;
+      try {
+        const dRaw = parseFloat(localStorage.getItem(SPLIT_DESK_KEY));
+        if (Number.isFinite(dRaw) && dRaw >= 0.18 && dRaw <= 0.52) deskSplitRatio = dRaw;
+        const mRaw = parseFloat(localStorage.getItem(SPLIT_MOB_KEY));
+        if (Number.isFinite(mRaw) && mRaw >= 0.18 && mRaw <= 0.56) mobSplitRatio = mRaw;
+      } catch (_) {}
+
+      let applySplitLayout = () => {};
+
+      /* Viewport Height Sync (iOS Safari + Standalone PWA Safe Area) */
+      function syncViewportHeight() {
+        const isStandalone = window.navigator.standalone === true ||
+          (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+        const vvH = window.visualViewport ? window.visualViewport.height : 0;
+        const winH = window.innerHeight || document.documentElement.clientHeight || 0;
+        const vh = Math.round(isStandalone ? Math.max(winH, vvH) : (vvH || winH));
+        if (vh > 0) document.documentElement.style.setProperty('--app-vh', `${vh}px`);
+        applySplitLayout();
+      }
+      syncViewportHeight();
+      window.addEventListener('resize', syncViewportHeight, { passive: true });
+      window.addEventListener('orientationchange', () => setTimeout(syncViewportHeight, 120), { passive: true });
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', syncViewportHeight, { passive: true });
+      }
+
+      /* Bilingual UI Dictionary (Zero emoji on Turbo button) */
+      const LANG_KEY = 'nspire_emu_lang';
+      const I18N = {
+        zh: {
+          turboOff: '1×',
+          turboOn: '全速',
+          turboTip: '1× 原机实速（光标/动画自然） / 全速（大型符号或 3D 绘图加速）',
+          reset: '重启',
+          resetTip: '快速恢复到主界面',
+          cold: '冷启',
+          coldTip: '从 Boot1+Flash 完整冷启动',
+          shot: '截图',
+          shotTip: '保存屏幕截图',
+          langBtn: 'EN',
+          langTip: 'Switch to English UI',
+          splitTip: '拖动调整屏幕与键盘占比（双击还原）',
+          splitBadge: (lcdPct, padPct) => `屏幕 ${lcdPct}% · 键盘 ${padPct}%`,
+          splitReset: '已还原默认比例',
+          statusReady: '就绪',
+          statusBooting: '引导中…',
+          statusColdBooting: '冷启动中…',
+          bootInitTitle: '正在初始化计算器系统',
+          bootInitSub: '准备加载系统镜像…',
+          bootWasmTitle: '正在初始化 WebAssembly 核心…',
+          bootWasmSub: '载入轻量计算内核',
+          bootRomTitle: '正在极速载入运行镜像…',
+          bootRomSub: '并行读取 Boot1 与系统快照',
+          bootUnpackBoot1Title: '正在装载启动固件…',
+          bootUnpackBoot1Sub: 'Boot1 (512 KB)',
+          bootFlashTitle: '正在装载闪存空间…',
+          bootSnapTitle: '正在唤醒计算器…',
+          bootSnapSub: '秒开进入系统桌面',
+          bootColdTitle: '正在冷启动系统…',
+          bootColdSub: '首次引导 TI-Nspire OS',
+          restartSnapTitle: '正在恢复计算器状态…',
+          restartColdTitle: '正在冷启动计算器…',
+          bootFailTitle: '启动失败',
+          bootFailCore: '无法初始化硬件内核'
+        },
+        en: {
+          turboOff: '1×',
+          turboOn: 'Turbo',
+          turboTip: '1× Real-time clock / Turbo max-speed CPU for heavy CAS or 3D plots',
+          reset: 'Reset',
+          resetTip: 'Quick restart to Home screen',
+          cold: 'Cold',
+          coldTip: 'Full cold boot from Boot1 + Flash',
+          shot: 'Shot',
+          shotTip: 'Save LCD PNG screenshot',
+          langBtn: '中文',
+          langTip: '切换为中文界面',
+          splitTip: 'Drag to resize LCD & keypad share (double-click to reset)',
+          splitBadge: (lcdPct, padPct) => `LCD ${lcdPct}% · Pad ${padPct}%`,
+          splitReset: 'Default ratio restored',
+          statusReady: 'Ready',
+          statusBooting: 'Booting…',
+          statusColdBooting: 'Cold booting…',
+          bootInitTitle: 'Initializing Calculator',
+          bootInitSub: 'Preparing system images…',
+          bootWasmTitle: 'Loading WebAssembly Core…',
+          bootWasmSub: 'Starting lightweight CPU engine',
+          bootRomTitle: 'Streaming Calculator Core…',
+          bootRomSub: 'Fetching Boot1 & instant snapshot in parallel',
+          bootUnpackBoot1Title: 'Loading Boot Firmware…',
+          bootUnpackBoot1Sub: 'Boot1 (512 KB)',
+          bootFlashTitle: 'Mounting Flash Memory…',
+          bootSnapTitle: 'Waking Calculator…',
+          bootSnapSub: 'Instant resume to Home screen',
+          bootColdTitle: 'Cold Booting OS…',
+          bootColdSub: 'Starting TI-Nspire OS',
+          restartSnapTitle: 'Restoring Calculator…',
+          restartColdTitle: 'Cold Booting Calculator…',
+          bootFailTitle: 'Boot Failed',
+          bootFailCore: 'Unable to initialize hardware core'
+        }
+      };
+
+      let lang = 'zh';
+      try {
+        const savedLang = localStorage.getItem(LANG_KEY);
+        if (savedLang === 'zh' || savedLang === 'en') {
+          lang = savedLang;
+        } else if (navigator.language && !navigator.language.toLowerCase().startsWith('zh')) {
+          lang = 'en';
+        }
+      } catch (_) {}
+
+      const L = (k) => (I18N[lang] && I18N[lang][k]) || I18N.zh[k] || k;
+
+      const CACHE_NAME = 'firebird-roms-v4';
+      const ROM_BOOT1_URL = './roms/Boot1.img.gz';
+      const ROM_FLASH_URL = './roms/Flash.bin.gz';
+      const ROM_SNAP_URL = './roms/Boot.snap';
+
+      const EXPECTED_BOOT1_SIZE = 524288;
+      const EXPECTED_FLASH_SIZE = 132 * 1024 * 1024; // 138412032
+      const EXPECTED_SNAP_RAW_SIZE = 69526374;
+      const NAND_BLOCK_SIZE = 135168; // 0x840 * 64
+      const NAND_NUM_BLOCKS = 1024;
+
+      // Exact NAND Block 0 (MANUF header + partition table from Flash.bin.gz, 257 bytes gzipped)
+      const MANUF_BLOCK0_GZ_B64 =
+        'H4sIAAAAAAACA+3QLxJBcQAE4P29GdkbIzmDJAsO8LKgaIKga64gKqLwkpM4iwOYYVQj+JOM74s7sxt2fFytrwDAX2rbw8fdbpLHbDvfN50kTZJJOadOSTJKUiUZ3tNU9TS9TbnkSf9dg3Iqy9L/fggAeNluMXMCAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/LgbHHLoZAAQAgA=';
+
+      const calcUnit = document.querySelector('.calc-unit');
+      const topStrip = document.querySelector('.top-strip');
+      const lcdStage = document.querySelector('.lcd-stage');
+      const keypadPanel = document.getElementById('keypadPanel');
+      const splitHandle = document.getElementById('splitHandle');
+      const splitBadge = document.getElementById('splitBadge');
+
+      const canvas = document.getElementById('lcd');
+      const ctx = canvas.getContext('2d', { alpha: false });
+      const imgData = ctx.createImageData(320, 240);
+
+      const bootOverlay = document.getElementById('bootOverlay');
+      const bootTitle = document.getElementById('bootTitle');
+      const bootBar = document.getElementById('bootBar');
+      const bootSub = document.getElementById('bootSub');
+      const statusDot = document.getElementById('statusDot');
+      const statusText = document.getElementById('statusText');
+
+      const turboBtn = document.getElementById('turboBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const coldBtn = document.getElementById('coldBtn');
+      const shotBtn = document.getElementById('shotBtn');
+      const langBtn = document.getElementById('langBtn');
+
+      let M = null;
+      let running = false;
+      let turboEnabled = false;
+      let lastFrameTime = 0;
+      let virtAccumMs = 0;
+      let statusStateKey = '';
+      let bootTitleKey = 'bootInitTitle';
+      let bootSubKey = 'bootInitSub';
+      let bootSubLiteral = null;
+      let stickyMods = { 86: false, 85: false }; // ctrl (86), shift (85)
+      let flashHydrated = false;
+      let flashHydratePromise = null;
+      let manufBlock0Cache = null;
+      let bootGen = 0;
+      let splitBadgeTimer = null;
+
+      function applyLang() {
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+        turboBtn.textContent = turboEnabled ? L('turboOn') : L('turboOff');
+        turboBtn.title = L('turboTip');
+        resetBtn.textContent = L('reset');
+        resetBtn.title = L('resetTip');
+        coldBtn.textContent = L('cold');
+        coldBtn.title = L('coldTip');
+        shotBtn.textContent = L('shot');
+        shotBtn.title = L('shotTip');
+        langBtn.textContent = L('langBtn');
+        langBtn.title = L('langTip');
+        if (splitHandle) splitHandle.title = L('splitTip');
+        if (statusStateKey) statusText.textContent = L(statusStateKey);
+        if (bootTitleKey) bootTitle.textContent = L(bootTitleKey);
+        if (bootSubLiteral !== null) bootSub.textContent = bootSubLiteral;
+        else if (bootSubKey) bootSub.textContent = L(bootSubKey);
+      }
+
+      applyLang();
+
+      /* Proportional Screen / Keypad Split Resizer */
+      function isDesktopSplit() {
+        return window.matchMedia && window.matchMedia('(min-width: 820px) and (min-aspect-ratio: 11/10)').matches;
+      }
+
+      function showSplitBadge(text, autoHideMs) {
+        if (!splitBadge) return;
+        if (splitBadgeTimer) {
+          clearTimeout(splitBadgeTimer);
+          splitBadgeTimer = null;
+        }
+        splitBadge.textContent = text;
+        splitBadge.classList.add('visible');
+        if (autoHideMs > 0) {
+          splitBadgeTimer = setTimeout(() => {
+            splitBadge.classList.remove('visible');
+            splitBadgeTimer = null;
+          }, autoHideMs);
+        }
+      }
+
+      function hideSplitBadge() {
+        if (splitBadgeTimer) {
+          clearTimeout(splitBadgeTimer);
+          splitBadgeTimer = null;
+        }
+        if (splitBadge) splitBadge.classList.remove('visible');
+      }
+
+      applySplitLayout = function applySplitLayoutImpl() {
+        if (!calcUnit || !lcdStage || !keypadPanel) return;
+
+        if (isDesktopSplit()) {
+          lcdStage.classList.remove('is-resized');
+          lcdStage.style.height = '';
+          lcdStage.style.flex = '';
+          keypadPanel.style.maxWidth = '';
+          keypadPanel.style.margin = '';
+          keypadPanel.style.width = '';
+
+          if (deskSplitRatio === null) {
+            keypadPanel.style.flex = '';
+            keypadPanel.style.height = '';
+            return { lcdPct: 68, padPct: 32 };
+          }
+
+          const cs = getComputedStyle(calcUnit);
+          const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+          const padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+          const W = Math.max(400, calcUnit.clientWidth - padX - 28);
+          const H = Math.max(320, calcUnit.clientHeight - padY);
+          const maxKpW = Math.max(240, Math.min(W * 0.48, H * KP_DESK_ASPECT));
+          const minKpW = Math.min(maxKpW, Math.max(220, W * 0.20));
+          const kpW = Math.round(Math.max(minKpW, Math.min(maxKpW, W * deskSplitRatio)));
+          const kpH = Math.min(H, Math.round(kpW / KP_DESK_ASPECT));
+
+          keypadPanel.style.flex = `0 0 ${kpW}px`;
+          keypadPanel.style.width = `${kpW}px`;
+          keypadPanel.style.height = `${kpH}px`;
+
+          const padPct = Math.round((kpW / W) * 100);
+          return { lcdPct: 100 - padPct, padPct };
+        }
+
+        // Mobile / Portrait stacked mode
+        keypadPanel.style.flex = '';
+        keypadPanel.style.height = '';
+
+        if (mobSplitRatio === null) {
+          lcdStage.classList.remove('is-resized');
+          lcdStage.style.height = '';
+          lcdStage.style.flex = '';
+          keypadPanel.style.maxWidth = '';
+          keypadPanel.style.margin = '';
+          keypadPanel.style.width = '';
+          return { lcdPct: 38, padPct: 62 };
+        }
+
+        const cs = getComputedStyle(calcUnit);
+        const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+        const padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+        const W = Math.max(240, calcUnit.clientWidth - padX);
+        const topH = topStrip ? topStrip.offsetHeight : 24;
+        const handleH = splitHandle ? splitHandle.offsetHeight : 10;
+        const availH = Math.max(300, calcUnit.clientHeight - padY - topH - handleH - 22);
+        const maxLcdH = Math.min(W * 0.75, availH * 0.56);
+        const minLcdH = Math.min(maxLcdH, Math.max(128, availH * 0.20));
+        const lcdH = Math.round(Math.max(minLcdH, Math.min(maxLcdH, availH * mobSplitRatio)));
+
+        lcdStage.classList.add('is-resized');
+        lcdStage.style.flex = '0 0 auto';
+        lcdStage.style.height = `${lcdH}px`;
+
+        if (W > 460) {
+          const kpH = Math.max(180, availH - lcdH);
+          const kpMaxW = Math.round(Math.min(W, Math.max(320, kpH * 0.92)));
+          keypadPanel.style.width = '100%';
+          keypadPanel.style.maxWidth = `${kpMaxW}px`;
+          keypadPanel.style.margin = '0 auto';
+        } else {
+          keypadPanel.style.width = '';
+          keypadPanel.style.maxWidth = '';
+          keypadPanel.style.margin = '';
+        }
+
+        const lcdPct = Math.round((lcdH / availH) * 100);
+        return { lcdPct, padPct: 100 - lcdPct };
+      };
+
+      applySplitLayout();
+
+      if (splitHandle) {
+        let splitPtr = null;
+        let lastSplitTap = 0;
+
+        const resetActiveSplit = () => {
+          if (isDesktopSplit()) {
+            deskSplitRatio = null;
+            try { localStorage.removeItem(SPLIT_DESK_KEY); } catch (_) {}
+          } else {
+            mobSplitRatio = null;
+            try { localStorage.removeItem(SPLIT_MOB_KEY); } catch (_) {}
+          }
+          applySplitLayout();
+          showSplitBadge(L('splitReset'), 900);
+        };
+
+        splitHandle.addEventListener('dblclick', (e) => {
+          e.preventDefault();
+          resetActiveSplit();
+        });
+
+        splitHandle.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          const now = performance.now();
+          if (now - lastSplitTap < 300) {
+            lastSplitTap = 0;
+            resetActiveSplit();
+            return;
+          }
+          lastSplitTap = now;
+          splitPtr = e.pointerId;
+          splitHandle.classList.add('dragging');
+          try { splitHandle.setPointerCapture(e.pointerId); } catch (_) {}
+          const { lcdPct, padPct } = applySplitLayout();
+          showSplitBadge(L('splitBadge')(lcdPct, padPct), 0);
+        });
+
+        splitHandle.addEventListener('pointermove', (e) => {
+          if (e.pointerId !== splitPtr) return;
+          const rect = calcUnit.getBoundingClientRect();
+          const cs = getComputedStyle(calcUnit);
+          if (isDesktopSplit()) {
+            const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+            const padR = parseFloat(cs.paddingRight);
+            const W = Math.max(400, calcUnit.clientWidth - padX - 28);
+            const raw = (rect.right - padR - e.clientX) / W;
+            deskSplitRatio = Math.max(0.18, Math.min(0.50, raw));
+          } else {
+            const padT = parseFloat(cs.paddingTop);
+            const topH = topStrip ? topStrip.offsetHeight : 24;
+            const handleH = splitHandle ? splitHandle.offsetHeight : 10;
+            const padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+            const availH = Math.max(300, calcUnit.clientHeight - padY - topH - handleH - 22);
+            const startY = rect.top + padT + topH + 10;
+            const raw = (e.clientY - startY) / availH;
+            mobSplitRatio = Math.max(0.18, Math.min(0.56, raw));
+          }
+          const { lcdPct, padPct } = applySplitLayout();
+          showSplitBadge(L('splitBadge')(lcdPct, padPct), 0);
+        });
+
+        const endSplitDrag = (e) => {
+          if (e.pointerId !== splitPtr) return;
+          splitPtr = null;
+          splitHandle.classList.remove('dragging');
+          try {
+            if (isDesktopSplit() && deskSplitRatio !== null) {
+              localStorage.setItem(SPLIT_DESK_KEY, deskSplitRatio.toFixed(4));
+            } else if (!isDesktopSplit() && mobSplitRatio !== null) {
+              localStorage.setItem(SPLIT_MOB_KEY, mobSplitRatio.toFixed(4));
+            }
+          } catch (_) {}
+          hideSplitBadge();
+        };
+
+        splitHandle.addEventListener('pointerup', endSplitDrag);
+        splitHandle.addEventListener('pointercancel', endSplitDrag);
+        splitHandle.addEventListener('lostpointercapture', endSplitDrag);
+      }
+
+      function setStatus(stateKey) {
+        statusStateKey = stateKey || '';
+        statusText.textContent = statusStateKey ? L(statusStateKey) : '';
+      }
+
+      function setBootUI(titleKey, pct, subKeyOrText, isLiteral = false) {
+        if (titleKey) {
+          bootTitleKey = titleKey;
+          bootTitle.textContent = L(titleKey);
+        }
+        if (typeof pct === 'number') bootBar.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+        if (subKeyOrText !== null && subKeyOrText !== undefined) {
+          if (isLiteral) {
+            bootSubKey = '';
+            bootSubLiteral = String(subKeyOrText);
+            bootSub.textContent = bootSubLiteral;
+          } else {
+            bootSubLiteral = null;
+            bootSubKey = subKeyOrText;
+            bootSub.textContent = L(subKeyOrText);
+          }
+        }
+      }
+
+      async function openCacheSafe() {
+        try {
+          if ('caches' in window) {
+            const keys = await caches.keys();
+            await Promise.all(
+              keys.filter((k) => k.startsWith('firebird-roms-') && k !== CACHE_NAME).map((k) => caches.delete(k))
+            );
+            return await caches.open(CACHE_NAME);
+          }
+        } catch (_) {}
+        return null;
+      }
+
+      async function fetchCachedResponse(cache, url) {
+        if (cache) {
+          try {
+            const hit = await cache.match(url);
+            if (hit && hit.ok) return hit;
+          } catch (_) {}
+        }
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status} loading ${url}`);
+        if (cache) {
+          try {
+            cache.put(url, res.clone()).catch(() => {});
+          } catch (_) {}
+        }
+        return res;
+      }
+
+      async function readGzipIntoWasm(res, expectedSize, allocFn, onBytes) {
+        const ptr = allocFn(expectedSize);
+        if (!ptr) throw new Error('WASM memory allocation failed');
+
+        const ds = new DecompressionStream('gzip');
+        const reader = res.body.pipeThrough(ds).getReader();
+        let offset = 0;
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          if (offset + value.byteLength > expectedSize) {
+            throw new Error(`ROM larger than expected (${offset + value.byteLength} > ${expectedSize})`);
+          }
+          M.HEAPU8.set(value, ptr + offset);
+          offset += value.byteLength;
+          if (onBytes) onBytes(offset, expectedSize);
+        }
+
+        if (offset !== expectedSize) {
+          throw new Error(`ROM size mismatch (${offset} != ${expectedSize})`);
+        }
+        return offset;
+      }
+
+      async function streamGzipToUint8Array(res, hintSize, onBytes) {
+        if (typeof DecompressionStream !== 'function' || !res.body) {
+          return new Uint8Array(await res.arrayBuffer());
+        }
+        let buf = new Uint8Array(Math.max(1024, hintSize || 65536));
+        let offset = 0;
+        const reader = res.body.pipeThrough(new DecompressionStream('gzip')).getReader();
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          if (offset + value.byteLength > buf.length) {
+            const nextLen = Math.max(buf.length * 2, offset + value.byteLength);
+            const next = new Uint8Array(nextLen);
+            next.set(buf.subarray(0, offset));
+            buf = next;
+          }
+          buf.set(value, offset);
+          offset += value.byteLength;
+          if (onBytes) onBytes(offset, hintSize || offset);
+        }
+        return buf.subarray(0, offset);
+      }
+
+      async function getManufBlock0() {
+        if (manufBlock0Cache) return manufBlock0Cache;
+        const bin = atob(MANUF_BLOCK0_GZ_B64);
+        const gz = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) gz[i] = bin.charCodeAt(i);
+        const ds = new DecompressionStream('gzip');
+        const out = new Response(new Response(gz).body.pipeThrough(ds));
+        manufBlock0Cache = new Uint8Array(await out.arrayBuffer());
+        return manufBlock0Cache;
+      }
+
+      async function hydrateFlashInBackground(cache, gen) {
+        if (flashHydrated) return true;
+        try {
+          const flashRes = await fetchCachedResponse(cache, ROM_FLASH_URL);
+          if (gen !== bootGen || !M) return false;
+
+          const reader = flashRes.body.pipeThrough(new DecompressionStream('gzip')).getReader();
+          const blockBuf = new Uint8Array(NAND_BLOCK_SIZE);
+          let fill = 0;
+          let blkIdx = 0;
+
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            if (gen !== bootGen || !M) {
+              try { await reader.cancel(); } catch (_) {}
+              return false;
+            }
+            let srcOff = 0;
+            while (srcOff < value.byteLength) {
+              const take = Math.min(NAND_BLOCK_SIZE - fill, value.byteLength - srcOff);
+              blockBuf.set(value.subarray(srcOff, srcOff + take), fill);
+              fill += take;
+              srcOff += take;
+              if (fill === NAND_BLOCK_SIZE) {
+                if (!M._fb_is_block_dirty(blkIdx)) {
+                  const flashPtr = M._fb_get_flash_ptr();
+                  if (flashPtr) M.HEAPU8.set(blockBuf, flashPtr + blkIdx * NAND_BLOCK_SIZE);
+                }
+                blkIdx++;
+                fill = 0;
+                if ((blkIdx & 15) === 0) {
+                  await new Promise((r) => setTimeout(r, 0));
+                  if (gen !== bootGen || !M) return false;
+                }
+              }
+            }
+          }
+
+          if (blkIdx === NAND_NUM_BLOCKS && fill === 0) {
+            flashHydrated = true;
+            return true;
+          }
+        } catch (err) {
+          console.warn('Background flash hydration warning:', err);
+        }
+        return false;
+      }
+
+      async function fetchOptionalSnapshot(cache, onBytes) {
+        try {
+          const res = await fetchCachedResponse(cache, ROM_SNAP_URL);
+          return await streamGzipToUint8Array(res, EXPECTED_SNAP_RAW_SIZE + 65536, onBytes);
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function paintFrame() {
+        const ptr = M._fb_paint_lcd();
+        const bytes = new Uint8ClampedArray(M.HEAPU8.buffer, ptr, 320 * 240 * 4);
+        imgData.data.set(bytes);
+        ctx.putImageData(imgData, 0, 0);
+      }
+
+      function tickLoop(now) {
+        if (!running) return;
+        requestAnimationFrame(tickLoop);
+
+        if (!lastFrameTime) lastFrameTime = now;
+        const dt = Math.min(80, Math.max(0, now - lastFrameTime));
+        lastFrameTime = now;
+
+        if (turboEnabled) {
+          M._fb_step(13.0, 0);
+        } else {
+          virtAccumMs += dt;
+          let steps = Math.floor(virtAccumMs / 10);
+          if (steps > 4) steps = 4;
+          if (steps > 0) {
+            virtAccumMs -= steps * 10;
+            M._fb_step(12.0, steps);
+          }
+        }
+        paintFrame();
+      }
+
+      function finishBootUI(statusKey) {
+        bootOverlay.classList.add('hidden');
+        statusDot.classList.add('ready');
+        setStatus(statusKey || 'statusReady');
+        turboBtn.disabled = false;
+        resetBtn.disabled = false;
+        coldBtn.disabled = false;
+        shotBtn.disabled = false;
+        running = true;
+        lastFrameTime = 0;
+        virtAccumMs = 0;
+        requestAnimationFrame(tickLoop);
+      }
+
+      function setTurbo(on) {
+        turboEnabled = !!on;
+        if (M) M._fb_set_turbo(turboEnabled ? 1 : 0);
+        turboBtn.classList.toggle('active', turboEnabled);
+        turboBtn.textContent = turboEnabled ? L('turboOn') : L('turboOff');
+      }
+
+      let releaseAllInputs = () => {};
+
+      async function quickRestart(forceCold) {
+        if (!M) return;
+        releaseAllInputs();
+        running = false;
+        statusDot.classList.remove('ready');
+        bootOverlay.classList.remove('hidden');
+        setBootUI(forceCold ? 'restartColdTitle' : 'restartSnapTitle', 25, '', true);
+
+        const cache = await openCacheSafe();
+
+        if (!forceCold) {
+          const resetGen = !flashHydrated ? ++bootGen : bootGen;
+          const snapBytes = await fetchOptionalSnapshot(cache, (cur, total) => {
+            const pct = 25 + Math.round((cur / total) * 65);
+            setBootUI('restartSnapTitle', pct, `${(cur / 1048576).toFixed(0)} MB`, true);
+          });
+          if (snapBytes && snapBytes.byteLength > 0) {
+            if (!flashHydrated) {
+              const manuf = await getManufBlock0();
+              const flashPtr = M._fb_get_flash_ptr() || M._fb_alloc_flash(EXPECTED_FLASH_SIZE);
+              M.HEAPU8.fill(0xFF, flashPtr, flashPtr + EXPECTED_FLASH_SIZE);
+              M.HEAPU8.set(manuf, flashPtr);
+            }
+            M.FS.writeFile('/boot.snap', snapBytes, { canOwn: true });
+            const ok = M._fb_boot_snapshot();
+            try { M.FS.unlink('/boot.snap'); } catch (_) {}
+            if (ok) {
+              setTurbo(false);
+              paintFrame();
+              finishBootUI('statusReady');
+              if (!flashHydrated) {
+                flashHydratePromise = hydrateFlashInBackground(cache, resetGen);
+              }
+              return;
+            }
+          }
+        }
+
+        if (!flashHydrated) {
+          let hydrated = false;
+          if (flashHydratePromise) hydrated = await flashHydratePromise;
+          if (!hydrated) {
+            const flashRes = await fetchCachedResponse(cache, ROM_FLASH_URL);
+            await readGzipIntoWasm(flashRes, EXPECTED_FLASH_SIZE, (sz) => M._fb_alloc_flash(sz), (cur, total) => {
+              const pct = 30 + Math.round((cur / total) * 62);
+              setBootUI('bootFlashTitle', pct, `${(cur / 1048576).toFixed(0)} MB / 132 MB`, true);
+            });
+            flashHydrated = true;
+          }
+        }
+
+        const ok = M._fb_reset();
+        if (!ok) {
+          setBootUI('bootFailTitle', 0, 'bootFailCore');
+          return;
+        }
+        setTurbo(true);
+        paintFrame();
+        finishBootUI('statusColdBooting');
+        waitColdBootSettle();
+      }
+
+      function waitColdBootSettle() {
+        let frames = 0;
+        const probe = setInterval(() => {
+          if (!running) {
+            clearInterval(probe);
+            return;
+          }
+          frames++;
+          const ptr = M._fb_paint_lcd();
+          const px = new Uint32Array(M.HEAPU8.buffer, ptr, 320 * 240);
+          const colors = new Set();
+          for (let i = 0; i < px.length && colors.size < 20; i += 4) {
+            colors.add(px[i] >>> 0);
+          }
+          if (colors.size > 16 || frames > 240) {
+            clearInterval(probe);
+            setTurbo(false);
+            setStatus('statusReady');
+          }
+        }, 250);
+      }
+
+      /* Keypad & Modifier Handling */
+      const keyButtonsById = new Map();
+      document.querySelectorAll('[data-k]').forEach((btn) => {
+        const kid = Number(btn.dataset.k);
+        if (!keyButtonsById.has(kid)) keyButtonsById.set(kid, []);
+        keyButtonsById.get(kid).push(btn);
+      });
+
+      function setCalcKey(kid, down) {
+        if (!M) return;
+        M._fb_set_key(kid, down ? 1 : 0);
+        const btns = keyButtonsById.get(kid);
+        if (btns) {
+          btns.forEach((b) => b.classList.toggle('pressed', !!down));
+        }
+      }
+
+      function clearStickyMod(kid) {
+        if (stickyMods[kid]) {
+          stickyMods[kid] = false;
+          setCalcKey(kid, false);
+          const btns = keyButtonsById.get(kid);
+          if (btns) btns.forEach((b) => b.classList.remove('sticky'));
+        }
+      }
+
+      const activePointers = new Map();
+      document.querySelectorAll('[data-k]').forEach((btn) => {
+        const kid = Number(btn.dataset.k);
+        const isMod = btn.dataset.mod === 'ctrl' || btn.dataset.mod === 'shift';
+
+        btn.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          if (btn.setPointerCapture) {
+            try { btn.setPointerCapture(e.pointerId); } catch (_) {}
+          }
+          activePointers.set(e.pointerId, { kid, isMod, time: performance.now(), chorded: false });
+
+          for (const [, info] of activePointers) {
+            if (info.isMod && info.kid !== kid) info.chorded = true;
+          }
+
+          if (isMod && stickyMods[kid]) {
+            clearStickyMod(kid);
+            activePointers.get(e.pointerId).toggledOff = true;
+            return;
+          }
+          setCalcKey(kid, true);
+        });
+
+        const release = (e) => {
+          const info = activePointers.get(e.pointerId);
+          if (!info) return;
+          activePointers.delete(e.pointerId);
+          if (info.toggledOff) return;
+
+          if (info.isMod && !info.chorded && (performance.now() - info.time) < 320 && e.type === 'pointerup') {
+            stickyMods[kid] = true;
+            btn.classList.add('sticky');
+            return;
+          }
+
+          setCalcKey(kid, false);
+
+          if (!info.isMod) {
+            clearStickyMod(86);
+            clearStickyMod(85);
+          }
+        };
+
+        btn.addEventListener('pointerup', release);
+        btn.addEventListener('pointercancel', release);
+        btn.addEventListener('lostpointercapture', release);
+      });
+
+      /* Capacitive Touchpad Interaction (Glide Cursor + 4-Way Edge Hold + Click) */
+      const touchpad = document.getElementById('touchpad');
+      const tpDot = document.getElementById('tpDot');
+      let tpPointer = null;
+      let tpStartTime = 0;
+      let tpMoved = false;
+      let tpStartX = 0;
+      let tpStartY = 0;
+      let tpHoldTimer = null;
+      let tpTapReleaseTimer = null;
+      let tpDown = false;
+
+      function getTouchpadNorm(e) {
+        const r = touchpad.getBoundingClientRect();
+        const x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+        const y = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+        return { x, y };
+      }
+
+      function updateTouchDot(x, y, clicking) {
+        if (tpDot) {
+          tpDot.style.left = `${(x * 100).toFixed(1)}%`;
+          tpDot.style.top = `${(y * 100).toFixed(1)}%`;
+        }
+        touchpad.classList.toggle('clicking', !!clicking);
+      }
+
+      function isOuterEdgeZone(x, y) {
+        return x < 0.22 || x > 0.78 || y < 0.22 || y > 0.78;
+      }
+
+      touchpad.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        if (tpPointer !== null || !M) return;
+        if (tpTapReleaseTimer) {
+          clearTimeout(tpTapReleaseTimer);
+          tpTapReleaseTimer = null;
+        }
+        tpPointer = e.pointerId;
+        try { touchpad.setPointerCapture(e.pointerId); } catch (_) {}
+        const { x, y } = getTouchpadNorm(e);
+        tpStartTime = performance.now();
+        tpStartX = e.clientX;
+        tpStartY = e.clientY;
+        tpMoved = false;
+        tpDown = false;
+        touchpad.classList.add('pressed');
+        updateTouchDot(x, y, false);
+        M._fb_set_touchpad(x, y, 1, 0);
+
+        const edgeHoldMs = isOuterEdgeZone(x, y) ? 90 : 200;
+        tpHoldTimer = setTimeout(() => {
+          if (tpPointer !== null && !tpMoved) {
+            tpDown = true;
+            const cur = getTouchpadNorm(e);
+            updateTouchDot(cur.x, cur.y, true);
+            M._fb_set_touchpad(cur.x, cur.y, 1, 1);
+          }
+        }, edgeHoldMs);
+      });
+
+      touchpad.addEventListener('pointermove', (e) => {
+        if (e.pointerId !== tpPointer || !M) return;
+        if (Math.hypot(e.clientX - tpStartX, e.clientY - tpStartY) > 6) {
+          tpMoved = true;
+          if (tpHoldTimer) {
+            clearTimeout(tpHoldTimer);
+            tpHoldTimer = null;
+          }
+        }
+        const { x, y } = getTouchpadNorm(e);
+        updateTouchDot(x, y, tpDown);
+        M._fb_set_touchpad(x, y, 1, tpDown ? 1 : 0);
+      });
+
+      function endTouchpad(e) {
+        if (e.pointerId !== tpPointer || !M) return;
+        tpPointer = null;
+        if (tpHoldTimer) {
+          clearTimeout(tpHoldTimer);
+          tpHoldTimer = null;
+        }
+        touchpad.classList.remove('pressed', 'clicking');
+        const { x, y } = getTouchpadNorm(e);
+        const dt = performance.now() - tpStartTime;
+        if (!tpMoved && !tpDown && dt < 240) {
+          M._fb_set_touchpad(x, y, 1, 1);
+          tpTapReleaseTimer = setTimeout(() => {
+            tpTapReleaseTimer = null;
+            if (M && tpPointer === null && heldDirKeys.length === 0) {
+              M._fb_set_touchpad(x, y, 0, 0);
+            }
+          }, 95);
+        } else {
+          M._fb_set_touchpad(x, y, 0, 0);
+        }
+        tpDown = false;
+      }
+
+      touchpad.addEventListener('pointerup', endTouchpad);
+      touchpad.addEventListener('pointercancel', endTouchpad);
+      touchpad.addEventListener('lostpointercapture', endTouchpad);
+
+      /* Physical Keyboard Bindings */
+      const KEY_ALPHA = {
+        KeyA: 50, KeyB: 49, KeyC: 48, KeyD: 46, KeyE: 45, KeyF: 44, KeyG: 39,
+        KeyH: 38, KeyI: 37, KeyJ: 35, KeyK: 34, KeyL: 33, KeyM: 28, KeyN: 27,
+        KeyO: 26, KeyP: 24, KeyQ: 23, KeyR: 22, KeyS: 17, KeyT: 16, KeyU: 15,
+        KeyV: 13, KeyW: 12, KeyX: 11, KeyY: 6, KeyZ: 5
+      };
+
+      const DIGIT_MAP = {
+        '0': 7, '1': 18, '2': 70, '3': 14, '4': 29,
+        '5': 61, '6': 25, '7': 40, '8': 72, '9': 36
+      };
+
+      const ALT_MAP = {
+        Escape: 9, KeyD: 69, KeyM: 71, KeyV: 56, KeyE: 30,
+        KeyW: 8, KeyF: 66, KeyQ: 51, KeyT: 20, KeyP: 53,
+        Digit2: 31, KeyX: 42, Digit1: 21, KeyO: 63, KeyC: 62,
+        KeyA: 52, Minus: 3, Equal: 68, Enter: 0
+      };
+
+      const DIR_KEYS = {
+        ArrowUp: [0.5, 0.0],
+        ArrowDown: [0.5, 1.0],
+        ArrowLeft: [0.0, 0.5],
+        ArrowRight: [1.0, 0.5]
+      };
+
+      const heldPhysKeys = new Map();
+      const heldDirKeys = [];
+      const MIN_DIR_HOLD_MS = 55;
+      let activeDirCode = null;
+      let dirPressTime = 0;
+      let dirSwitchTimer = null;
+      let dirMinHoldTimer = null;
+
+      function resolveDirCode(e) {
+        if (DIR_KEYS[e.code]) return e.code;
+        if (DIR_KEYS[e.key]) return e.key;
+        return null;
+      }
+
+      function engageDirTouchpad(code) {
+        if (!M || !code || !DIR_KEYS[code]) return;
+        const [x, y] = DIR_KEYS[code];
+        activeDirCode = code;
+        dirPressTime = performance.now();
+        M._fb_set_touchpad(x, y, 1, 1);
+        touchpad.classList.add('pressed', 'clicking');
+        updateTouchDot(x, y, true);
+      }
+
+      function applyDirPress(code) {
+        if (tpTapReleaseTimer) {
+          clearTimeout(tpTapReleaseTimer);
+          tpTapReleaseTimer = null;
+        }
+        if (dirMinHoldTimer) {
+          clearTimeout(dirMinHoldTimer);
+          dirMinHoldTimer = null;
+        }
+        if (dirSwitchTimer) {
+          cancelAnimationFrame(dirSwitchTimer);
+          dirSwitchTimer = null;
+        }
+        if (activeDirCode !== null && activeDirCode !== code) {
+          // Clean release first so Nspire OS sees contact=0 before new edge press (prevents rel_x/rel_y cursor jump)
+          activeDirCode = null;
+          if (M) M._fb_set_touchpad(0.5, 0.5, 0, 0);
+          dirSwitchTimer = requestAnimationFrame(() => {
+            dirSwitchTimer = null;
+            const latest = heldDirKeys[heldDirKeys.length - 1];
+            if (latest && M && tpPointer === null) engageDirTouchpad(latest);
+          });
+          return;
+        }
+        engageDirTouchpad(code);
+      }
+
+      function releaseDirIfIdle() {
+        if (heldDirKeys.length > 0) {
+          applyDirPress(heldDirKeys[heldDirKeys.length - 1]);
+          return;
+        }
+        if (dirSwitchTimer) {
+          cancelAnimationFrame(dirSwitchTimer);
+          dirSwitchTimer = null;
+        }
+        if (dirMinHoldTimer) {
+          clearTimeout(dirMinHoldTimer);
+          dirMinHoldTimer = null;
+        }
+        const doRelease = () => {
+          dirMinHoldTimer = null;
+          if (heldDirKeys.length === 0 && tpPointer === null) {
+            activeDirCode = null;
+            touchpad.classList.remove('pressed', 'clicking');
+            if (M) M._fb_set_touchpad(0.5, 0.5, 0, 0);
+          }
+        };
+        const elapsed = performance.now() - dirPressTime;
+        const wait = Math.max(0, MIN_DIR_HOLD_MS - elapsed);
+        if (wait > 0) {
+          dirMinHoldTimer = setTimeout(doRelease, wait);
+        } else {
+          doRelease();
+        }
+      }
+
+      releaseAllInputs = function releaseAllInputsImpl() {
+        for (const [, kid] of heldPhysKeys) setCalcKey(kid, false);
+        heldPhysKeys.clear();
+        for (const [, info] of activePointers) {
+          if (!info.toggledOff) setCalcKey(info.kid, false);
+        }
+        activePointers.clear();
+        clearStickyMod(86);
+        clearStickyMod(85);
+        heldDirKeys.length = 0;
+        activeDirCode = null;
+        tpPointer = null;
+        tpDown = false;
+        if (tpHoldTimer) { clearTimeout(tpHoldTimer); tpHoldTimer = null; }
+        if (tpTapReleaseTimer) { clearTimeout(tpTapReleaseTimer); tpTapReleaseTimer = null; }
+        if (dirSwitchTimer) { cancelAnimationFrame(dirSwitchTimer); dirSwitchTimer = null; }
+        if (dirMinHoldTimer) { clearTimeout(dirMinHoldTimer); dirMinHoldTimer = null; }
+        if (touchpad) touchpad.classList.remove('pressed', 'clicking');
+        if (M) M._fb_set_touchpad(0.5, 0.5, 0, 0);
+      };
+
+      function resolvePhysKey(e) {
+        if (e.altKey && ALT_MAP[e.code] !== undefined) return ALT_MAP[e.code];
+        if (KEY_ALPHA[e.code] !== undefined) return KEY_ALPHA[e.code];
+        if (e.key >= '0' && e.key <= '9') return DIGIT_MAP[e.key];
+
+        switch (e.key) {
+          case 'Enter': return 1;
+          case 'Backspace':
+          case 'Delete': return 64;
+          case 'Escape': return 73;
+          case 'Tab': return 75;
+          case 'Home': return 9;
+          case 'PageUp': return 69;
+          case 'PageDown': return 71;
+          case 'End': return 65;
+          case 'Insert': return 56;
+          case 'Control': return 86;
+          case 'Shift': return 85;
+          case ' ': return 4;
+          case '+': return 68;
+          case '-': return 57;
+          case '*': return 52;
+          case '/': return 41;
+          case '=': return 51;
+          case '.': return 59;
+          case ',': return 87;
+          case '(': return 60;
+          case ')': return 58;
+          case '^': return 53;
+          case '`': return 3;
+          case '\\': return 20;
+          case '[': return 42;
+          case ']': return 21;
+          case ';': return 63;
+          case "'": return 62;
+          case '<': return 30;
+          case '|': return 19;
+          case '?': return 8;
+          case '>': return 66;
+        }
+        return null;
+      }
+
+      window.addEventListener('keydown', (e) => {
+        if (!M || !running) return;
+        if (e.metaKey) return;
+        const dirCode = resolveDirCode(e);
+        if (dirCode) {
+          e.preventDefault();
+          if (!e.repeat && !heldDirKeys.includes(dirCode)) {
+            heldDirKeys.push(dirCode);
+            applyDirPress(dirCode);
+          }
+          return;
+        }
+        const kid = resolvePhysKey(e);
+        if (kid === null) return;
+        if (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ' || e.key === 'Backspace' || e.key === 'Escape' || e.altKey) {
+          e.preventDefault();
+        }
+        if (e.repeat || heldPhysKeys.has(e.code)) return;
+        heldPhysKeys.set(e.code, kid);
+        setCalcKey(kid, true);
+      });
+
+      window.addEventListener('keyup', (e) => {
+        if (!M) return;
+        const dirCode = resolveDirCode(e);
+        if (dirCode) {
+          e.preventDefault();
+          const idx = heldDirKeys.indexOf(dirCode);
+          if (idx !== -1) heldDirKeys.splice(idx, 1);
+          releaseDirIfIdle();
+          return;
+        }
+        const kid = heldPhysKeys.get(e.code);
+        if (kid !== undefined) {
+          heldPhysKeys.delete(e.code);
+          setCalcKey(kid, false);
+        }
+      });
+
+      window.addEventListener('blur', releaseAllInputs);
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) releaseAllInputs();
+      });
+
+      /* Toolbar Controls (blur after click so Enter/Space keeps targeting calculator) */
+      turboBtn.addEventListener('click', () => { turboBtn.blur(); setTurbo(!turboEnabled); });
+      resetBtn.addEventListener('click', () => { resetBtn.blur(); quickRestart(false); });
+      coldBtn.addEventListener('click', () => { coldBtn.blur(); quickRestart(true); });
+      shotBtn.addEventListener('click', () => {
+        shotBtn.blur();
+        const a = document.createElement('a');
+        a.download = `ti-nspire-${Date.now()}.png`;
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+      });
+      langBtn.addEventListener('click', () => {
+        langBtn.blur();
+        lang = lang === 'zh' ? 'en' : 'zh';
+        try { localStorage.setItem(LANG_KEY, lang); } catch (_) {}
+        applyLang();
+      });
+
+      /* 2-Stage Parallel Zero-Waterfall Bootstrap */
+      async function boot() {
+        const gen = ++bootGen;
+        flashHydrated = false;
+        flashHydratePromise = null;
+
+        try {
+          setBootUI('bootWasmTitle', 6, 'bootWasmSub');
+          const wasmPromise = createFirebirdModule({ locateFile: (p) => `./${p}` });
+          const cachePromise = openCacheSafe();
+          const manufPromise = getManufBlock0();
+
+          const romsReadyPromise = cachePromise.then((cache) => {
+            setBootUI('bootRomTitle', 15, 'bootRomSub');
+            const b1P = fetchCachedResponse(cache, ROM_BOOT1_URL).then((res) =>
+              streamGzipToUint8Array(res, EXPECTED_BOOT1_SIZE)
+            );
+            const snapP = fetchOptionalSnapshot(cache, (cur, total) => {
+              const pct = 18 + Math.round((cur / total) * 70);
+              const mb = (cur / 1048576).toFixed(0);
+              const totMb = (total / 1048576).toFixed(0);
+              setBootUI('bootRomTitle', pct, `${mb} / ${totMb} MB`, true);
+            });
+            return Promise.all([cache, b1P, snapP, manufPromise]);
+          });
+
+          const [mod, [cache, boot1Bytes, snapBytes, manufBytes]] = await Promise.all([wasmPromise, romsReadyPromise]);
+          M = mod;
+
+          setBootUI('bootUnpackBoot1Title', 90, 'bootUnpackBoot1Sub');
+          const b1Ptr = M._fb_alloc_boot1(EXPECTED_BOOT1_SIZE);
+          if (!b1Ptr || boot1Bytes.byteLength !== EXPECTED_BOOT1_SIZE) {
+            throw new Error('Invalid Boot1 image');
+          }
+          M.HEAPU8.set(boot1Bytes, b1Ptr);
+
+          const flPtr = M._fb_alloc_flash(EXPECTED_FLASH_SIZE);
+          if (!flPtr) throw new Error('WASM Flash allocation failed');
+
+          if (snapBytes && snapBytes.byteLength > 0) {
+            M.HEAPU8.fill(0xFF, flPtr, flPtr + EXPECTED_FLASH_SIZE);
+            M.HEAPU8.set(manufBytes, flPtr);
+
+            setBootUI('bootSnapTitle', 96, 'bootSnapSub');
+            M.FS.writeFile('/boot.snap', snapBytes, { canOwn: true });
+            const ok = M._fb_boot_snapshot();
+            try { M.FS.unlink('/boot.snap'); } catch (_) {}
+            if (ok) {
+              setTurbo(false);
+              paintFrame();
+              finishBootUI('statusReady');
+              flashHydratePromise = hydrateFlashInBackground(cache, gen);
+              return;
+            }
+          }
+
+          // Fallback: cold boot requires full Flash
+          const flashRes = await fetchCachedResponse(cache, ROM_FLASH_URL);
+          await readGzipIntoWasm(flashRes, EXPECTED_FLASH_SIZE, () => flPtr, (cur, total) => {
+            const pct = 28 + Math.round((cur / total) * 62);
+            setBootUI('bootFlashTitle', pct, `${(cur / 1048576).toFixed(0)} MB / 132 MB`, true);
+          });
+          flashHydrated = true;
+
+          setBootUI('bootColdTitle', 96, 'bootColdSub');
+          if (!M._fb_init()) throw new Error('fb_init returned 0');
+          setTurbo(true);
+          paintFrame();
+          finishBootUI('statusBooting');
+          waitColdBootSettle();
+        } catch (err) {
+          console.error(err);
+          setBootUI('bootFailTitle', 0, String(err && err.message ? err.message : err), true);
+        }
+      }
+
+      boot();
+    })();
+  </script>
+</body>
+</html>
