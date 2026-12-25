@@ -70,6 +70,7 @@
       --curve-fill: rgba(37, 99, 235, 0.09);
       --curve-axis: rgba(21, 23, 28, 0.18);
       --serif: Georgia, "Times New Roman", "Songti SC", "Noto Serif SC", serif;
+      --math-serif: "STIX Two Text", "Cambria Math", "Times New Roman", "Tinos", "Liberation Serif", "Noto Serif", Georgia, "DejaVu Serif", serif;
       --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
       --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
     }
@@ -333,9 +334,19 @@
     }
     .art-meta .eq {
       color: var(--ink-2);
+      font-style: normal;
+      font-family: var(--math-serif);
+      font-size: 13.5px;
+      font-synthesis: style;
+      letter-spacing: 0.01em;
+    }
+    .art-meta .eq i,
+    .math-it {
       font-style: italic;
-      font-family: var(--serif);
-      font-size: 12.5px;
+      font-synthesis: style;
+    }
+    .math-rm {
+      font-style: normal;
     }
 
     /* Section Headings */
@@ -653,7 +664,7 @@
           <canvas id="hero-canvas"></canvas>
         </div>
         <div class="art-meta">
-          <span class="eq">r(t) = (sin 3t, sin 2t)</span>
+          <span class="eq" lang="en"><i>r</i>(<i>t</i>) = (sin(3<i>t</i> + <i>&delta;</i>), sin 2<i>t</i>)</span>
           <span id="art-phase">&delta; = 0.78 rad</span>
         </div>
       </div>
@@ -700,47 +711,71 @@
           </div>
 
           <div class="preview-frame" aria-hidden="true">
-            <svg viewBox="0 0 420 248" fill="none">
+            <svg viewBox="0 0 420 248" fill="none" lang="en">
               <!-- Outer editorial frame -->
               <rect x="6" y="6" width="408" height="236" rx="14" fill="var(--card)" stroke="var(--line-strong)" stroke-width="1.2"/>
               <!-- Window dots + title -->
               <circle cx="24" cy="22" r="3" fill="var(--line-strong)"/>
               <circle cx="35" cy="22" r="3" fill="var(--line-strong)"/>
               <circle cx="46" cy="22" r="3" fill="var(--line-strong)"/>
-              <text x="64" y="25.5" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="var(--muted)">MaStudio — plot(f, g)</text>
+              <text x="64" y="25.5" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="var(--muted)">MaStudio — plot(<tspan font-family="var(--math-serif)" font-style="italic" font-size="10.5" class="math-it">&#966;</tspan>)</text>
               <line x1="6" y1="36" x2="414" y2="36" stroke="var(--line)" stroke-width="1"/>
-              <!-- Coordinate grid -->
+              <!-- Coordinate grid (x in [-4,4] => 48..384, center 216, 42px/unit; y=0 => 186) -->
               <g stroke="var(--grid-line)" stroke-width="1">
-                <line x1="48" y1="68" x2="394" y2="68"/>
-                <line x1="48" y1="104" x2="394" y2="104"/>
-                <line x1="48" y1="140" x2="394" y2="140"/>
-                <line x1="48" y1="176" x2="394" y2="176"/>
-                <line x1="48" y1="212" x2="394" y2="212"/>
-                <line x1="92" y1="50" x2="92" y2="226"/>
-                <line x1="154" y1="50" x2="154" y2="226"/>
-                <line x1="216" y1="50" x2="216" y2="226"/>
-                <line x1="278" y1="50" x2="278" y2="226"/>
-                <line x1="340" y1="50" x2="340" y2="226"/>
+                <line x1="48" y1="76" x2="384" y2="76"/>
+                <line x1="48" y1="113" x2="384" y2="113"/>
+                <line x1="48" y1="150" x2="384" y2="150"/>
+                <line x1="90" y1="50" x2="90" y2="186"/>
+                <line x1="132" y1="50" x2="132" y2="186"/>
+                <line x1="174" y1="50" x2="174" y2="186"/>
+                <line x1="258" y1="50" x2="258" y2="186"/>
+                <line x1="300" y1="50" x2="300" y2="186"/>
+                <line x1="342" y1="50" x2="342" y2="186"/>
               </g>
               <!-- Axes -->
-              <line x1="40" y1="140" x2="400" y2="140" stroke="var(--curve-axis)" stroke-width="1.2"/>
-              <line x1="216" y1="46" x2="216" y2="230" stroke="var(--curve-axis)" stroke-width="1.2"/>
-              <!-- Shaded integral region -->
-              <path d="M154 140 C172 140 186 78 216 78 C246 78 260 140 278 140 Z" fill="var(--curve-fill)"/>
-              <!-- Secondary sine curve -->
-              <path d="M48 164 C88 186 122 110 162 116 C202 122 224 182 268 176 C312 170 350 94 394 118" stroke="var(--curve-soft)" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>
-              <!-- Primary smooth bell/wave curve -->
-              <path d="M48 190 C92 188 122 172 154 140 C176 118 190 78 216 78 C242 78 256 118 278 140 C310 172 340 188 394 190" stroke="var(--accent-blue)" stroke-width="2.6" stroke-linecap="round"/>
-              <!-- Key point markers -->
-              <circle cx="216" cy="78" r="4" fill="var(--accent-blue)"/>
-              <circle cx="154" cy="140" r="3" fill="var(--card)" stroke="var(--accent-blue)" stroke-width="2"/>
-              <circle cx="278" cy="140" r="3" fill="var(--card)" stroke="var(--accent-blue)" stroke-width="2"/>
-              <!-- Floating symbolic formula pill -->
-              <rect x="26" y="50" width="136" height="32" rx="8" fill="var(--card)" stroke="var(--line-strong)" stroke-width="1"/>
-              <text x="38" y="70" font-family="Georgia,serif" font-style="italic" font-size="12.2" fill="var(--ink)">&#966;(x) = e<tspan dy="-4" font-size="8.6">−x²/2</tspan><tspan dy="4"> / √2π</tspan></text>
-              <!-- Result readout pill -->
-              <rect x="284" y="190" width="114" height="30" rx="8" fill="var(--card)" stroke="var(--line-strong)" stroke-width="1"/>
-              <text x="296" y="209" font-family="ui-monospace,Consolas,monospace" font-size="10.5" fill="var(--muted)">&#8747; f = <tspan fill="var(--ink)" font-weight="600">0.9545</tspan></text>
+              <line x1="36" y1="186" x2="396" y2="186" stroke="var(--curve-axis)" stroke-width="1.2"/>
+              <line x1="216" y1="46" x2="216" y2="196" stroke="var(--curve-axis)" stroke-width="1.2"/>
+              <!-- Axis ticks & labels (-2, 0, 2) -->
+              <g stroke="var(--curve-axis)" stroke-width="1.1">
+                <line x1="132" y1="186" x2="132" y2="190"/>
+                <line x1="300" y1="186" x2="300" y2="190"/>
+              </g>
+              <g font-family="var(--math-serif)" font-size="9.5" fill="var(--muted)" text-anchor="middle">
+                <text x="132" y="201">−2</text>
+                <text x="216" y="201">0</text>
+                <text x="300" y="201">2</text>
+                <text x="394" y="198" font-style="italic" class="math-it" font-size="10">x</text>
+              </g>
+              <!-- Vertical boundary dashed lines at x = -2, 2 -->
+              <g stroke="var(--curve-soft)" stroke-width="1" stroke-dasharray="3 3">
+                <line x1="132" y1="171.1" x2="132" y2="186"/>
+                <line x1="300" y1="171.1" x2="300" y2="186"/>
+              </g>
+              <!-- Exact shaded Gaussian integral region [-2, 2] -->
+              <path d="M132.0,186 L132.0,171.1 L136.2,167.9 L140.4,164.2 L144.6,160.1 L148.8,155.4 L153.0,150.3 L157.2,144.7 L161.4,138.7 L165.6,132.5 L169.8,125.9 L174.0,119.3 L178.2,112.6 L182.4,106.1 L186.6,99.9 L190.8,94.1 L195.0,88.9 L199.2,84.5 L203.4,80.8 L207.6,78.2 L211.8,76.5 L216.0,76.0 L220.2,76.5 L224.4,78.2 L228.6,80.8 L232.8,84.5 L237.0,88.9 L241.2,94.1 L245.4,99.9 L249.6,106.1 L253.8,112.6 L258.0,119.3 L262.2,125.9 L266.4,132.5 L270.6,138.7 L274.8,144.7 L279.0,150.3 L283.2,155.4 L287.4,160.1 L291.6,164.2 L295.8,167.9 L300.0,171.1 L300.0,186 Z" fill="var(--curve-fill)"/>
+              <!-- Exact Standard Normal PDF curve phi(x) = exp(-x^2/2) / sqrt(2*pi) -->
+              <path d="M48.0,186.0 L56.4,185.9 L64.8,185.8 L73.2,185.7 L81.6,185.3 L90.0,184.8 L98.4,183.8 L106.8,182.3 L115.2,179.8 L123.6,176.2 L132.0,171.1 L140.4,164.2 L148.8,155.4 L157.2,144.7 L165.6,132.5 L174.0,119.3 L182.4,106.1 L190.8,94.1 L199.2,84.5 L207.6,78.2 L216.0,76.0 L224.4,78.2 L232.8,84.5 L241.2,94.1 L249.6,106.1 L258.0,119.3 L266.4,132.5 L274.8,144.7 L283.2,155.4 L291.6,164.2 L300.0,171.1 L308.4,176.2 L316.8,179.8 L325.2,182.3 L333.6,183.8 L342.0,184.8 L350.4,185.3 L358.8,185.7 L367.2,185.8 L375.6,185.9 L384.0,186.0" stroke="var(--accent-blue)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Key point markers (peak at x=0, bounds at x=-2, 2) -->
+              <circle cx="216" cy="76" r="3.6" fill="var(--accent-blue)"/>
+              <circle cx="132" cy="171.1" r="2.8" fill="var(--card)" stroke="var(--accent-blue)" stroke-width="1.8"/>
+              <circle cx="300" cy="171.1" r="2.8" fill="var(--card)" stroke="var(--accent-blue)" stroke-width="1.8"/>
+              <!-- Top-left TeX-grade formula pill: phi(x) = (1 / sqrt(2*pi)) * e^(-x^2 / 2) -->
+              <rect x="22" y="48" width="132" height="44" rx="9" fill="var(--card)" stroke="var(--line-strong)" stroke-width="1"/>
+              <text x="34" y="74" font-family="var(--math-serif)" font-size="13.5" fill="var(--ink)"><tspan font-style="italic" class="math-it">&#966;</tspan><tspan class="math-rm">(</tspan><tspan font-style="italic" class="math-it">x</tspan><tspan class="math-rm">) =</tspan></text>
+              <!-- Stacked fraction 1 / sqrt(2*pi) with true vector radical vinculum -->
+              <text x="90" y="65.5" text-anchor="middle" font-family="var(--math-serif)" font-size="11.2" fill="var(--ink)" class="math-rm">1</text>
+              <line x1="74" y1="69.5" x2="106" y2="69.5" stroke="var(--ink)" stroke-width="0.95"/>
+              <path d="M77.5 79.2l2 2.4 2.8-8.8h20.2" stroke="var(--ink)" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="92" y="83" text-anchor="middle" font-family="var(--math-serif)" font-size="11" fill="var(--ink)"><tspan class="math-rm">2</tspan><tspan font-style="italic" class="math-it">&#960;</tspan></text>
+              <!-- Exponential factor e^(-x^2 / 2) -->
+              <text x="112.5" y="74" font-family="var(--math-serif)" font-size="13.5" fill="var(--ink)" font-style="italic" class="math-it">e</text>
+              <text x="120" y="66.5" font-family="var(--math-serif)" font-size="9.5" fill="var(--ink)"><tspan class="math-rm">−</tspan><tspan font-style="italic" class="math-it">x</tspan><tspan class="math-rm" dy="-2.8" font-size="6.8">2</tspan><tspan class="math-rm" dy="2.8">/2</tspan></text>
+              <!-- Bottom-right rigorous definite integral pill: int_{-2}^{2} phi(x) dx ≈ 0.9545 -->
+              <rect x="254" y="205" width="144" height="30" rx="8" fill="var(--card)" stroke="var(--line-strong)" stroke-width="1"/>
+              <text x="267" y="224" font-family="var(--math-serif)" font-size="17" fill="var(--ink-2)">&#8747;</text>
+              <text x="275" y="229" font-family="var(--math-serif)" font-size="7.4" fill="var(--muted)" class="math-rm">−2</text>
+              <text x="275" y="213.5" font-family="var(--math-serif)" font-size="7.4" fill="var(--muted)" class="math-rm">2</text>
+              <text x="287.5" y="223.5" font-family="var(--math-serif)" font-size="12" fill="var(--ink)"><tspan font-style="italic" class="math-it">&#966;</tspan><tspan class="math-rm">(</tspan><tspan font-style="italic" class="math-it">x</tspan><tspan class="math-rm">)&#8201;d</tspan><tspan font-style="italic" class="math-it">x</tspan><tspan class="math-rm" fill="var(--muted)"> &#8776; </tspan><tspan font-family="ui-monospace,Consolas,monospace" font-size="10.8" font-weight="600" fill="var(--ink)">0.9545</tspan></text>
             </svg>
           </div>
         </article>
