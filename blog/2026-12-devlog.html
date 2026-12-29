@@ -639,7 +639,7 @@
           <div class="stat-lbl"><span data-zh>6 款 Web 器皿 + Go 节点 &amp; MCP</span><span data-en>6 Web apps + Go edge &amp; MCP</span></div>
         </div>
         <div class="stat-box">
-          <div class="stat-val">6.75 MB</div>
+          <div class="stat-val">6.44 MiB</div>
           <div class="stat-lbl"><span data-zh>OpenWrt ARM64 零依赖静态包</span><span data-en>Zero-dep ARM64 static binary</span></div>
         </div>
         <div class="stat-box">
@@ -753,8 +753,8 @@
             <span data-en><strong>Kwikr</strong> launched on December 25 atop <strong>KTP/1</strong> — an end-to-end encrypted hybrid protocol engineered for messy proxy environments — moving swiftly from <code>workers.dev</code> to <code>pages.dev</code> for reliable direct reach. Four intense days of real-device iteration led to its first official <code>v1.0.0</code> release: stripping flaky background blur cleanly, fixing iPad 90&deg; cast rotation and mobile PiP freezes, upgrading jittery laser segments to continuous Catmull-Rom curves with viewer-hidden Laser PiP, deduplicating flapping peers via <code>deviceId</code>, squashing the notorious 3-party top-tile UI wipe bug, redrawing flat SVG icons, bundling A/V+screen recording, permission-gated LAN Drive writes, and a <strong>5-minute</strong> burn-after-read clipboard.</span>
           </p>
           <p>
-            <span data-zh>走到 12 月 29 日，一个念头顺理成章地冒了出来：既然家里本来就有公网 IP、光猫桥接和一台运行 OpenWrt 的 GL-MT5000（<code>MT7987</code>），为什么不把 Kwikr 的中继节点直接请回家？在对路由器完成严格只读体检后，我们用纯标准库 Go 写出了零依赖静态节点 <strong><code>kwikr-edge</code></strong>（<code>CGO_ENABLED=0</code>，<code>linux/arm64</code> 仅 <code>6.75 MB</code>，<code>linux/amd64</code> 仅 <code>7.17 MB</code>，与网页端统一以首个正式版 <code>v1.0.0</code> 在 GitHub Release 发布），原生提供私有 KTP/1 中继、24&times;7 端到端加密共享盘/收件箱、防 SSRF 的 <code>/tcp</code> 与 <code>/api/proxy</code> 网关、WOL 局域网唤醒，以及选配内置的纯 Go STUN/TURN UDP 中继。</span>
-            <span data-en>By December 29, the next step felt inevitable: with a public IP, bridged modem, and a GL-MT5000 (<code>MT7987</code>) running OpenWrt at home, why rely solely on public relays? Following a strictly read-only router audit, we built <strong><code>kwikr-edge</code></strong> in pure stdlib Go (<code>CGO_ENABLED=0</code>: <code>6.75 MB</code> for <code>linux/arm64</code> and <code>7.17 MB</code> for <code>linux/amd64</code>, aligned with the web app as unified official release <code>v1.0.0</code> on GitHub), bundling a private KTP/1 relay, 24&times;7 E2EE LAN Drive/Inbox, SSRF-hardened <code>/tcp</code> &amp; <code>/api/proxy</code>, Wake-on-LAN, and an opt-in pure-Go STUN/TURN UDP relay.</span>
+            <span data-zh>走到 12 月 29 日，一个念头顺理成章地冒了出来：既然家里本来就有公网 IP、光猫桥接和一台运行 OpenWrt 的 GL-MT5000（<code>MT7987</code>），为什么不把 Kwikr 的中继节点直接请回家？在对路由器完成严格只读体检后，我们用纯标准库 Go 写出了零依赖静态节点 <strong><code>kwikr-edge</code></strong>（<code>CGO_ENABLED=0</code>，<code>linux/arm64</code> 仅 <code>6.44 MiB</code>，<code>linux/amd64</code> 仅 <code>6.84 MiB</code>，与网页端统一以首个正式版 <code>v1.0.0</code> 在 GitHub Release 发布），原生提供私有 KTP/1 中继、24&times;7 端到端加密共享盘/收件箱、防 SSRF 的 <code>/tcp</code> 与 <code>/api/proxy</code> 网关、WOL 局域网唤醒，以及选配内置的纯 Go STUN/TURN UDP 中继。</span>
+            <span data-en>By December 29, the next step felt inevitable: with a public IP, bridged modem, and a GL-MT5000 (<code>MT7987</code>) running OpenWrt at home, why rely solely on public relays? Following a strictly read-only router audit, we built <strong><code>kwikr-edge</code></strong> in pure stdlib Go (<code>CGO_ENABLED=0</code>: <code>6.44 MiB</code> for <code>linux/arm64</code> and <code>6.84 MiB</code> for <code>linux/amd64</code>, aligned with the web app as unified official release <code>v1.0.0</code> on GitHub), bundling a private KTP/1 relay, 24&times;7 E2EE LAN Drive/Inbox, SSRF-hardened <code>/tcp</code> &amp; <code>/api/proxy</code>, Wake-on-LAN, and an opt-in pure-Go STUN/TURN UDP relay.</span>
           </p>
           <div class="callout is-amber">
             <div class="callout-title"><span data-zh>真实跨运行时互操作抓出的竞态 Bug</span><span data-en>A Real Cross-Runtime Race Caught by Interop Testing</span></div>
@@ -895,7 +895,7 @@
                 <tr>
                   <td class="col-date">12-25 &mdash; 12-29</td>
                   <td>Kwikr <code>v1.0.0</code> / <code>kwikr-edge</code></td>
-                  <td><span data-zh>攻克真机通话/投屏，落地 <code>6.75 MB</code> Go + STUN/TURN 路由器节点</span><span data-en>Real-device A/V hardening &amp; 6.75 MB Go + STUN/TURN edge release</span></td>
+                  <td><span data-zh>攻克真机通话/投屏，落地 <code>6.44 MiB</code> Go + STUN/TURN 路由器节点</span><span data-en>Real-device A/V hardening &amp; 6.44 MiB Go + STUN/TURN edge release</span></td>
                 </tr>
                 <tr>
                   <td class="col-date">12-28 &mdash; 12-29</td>
@@ -910,7 +910,7 @@
             <div class="mini-principle">
               <span class="mini-principle-idx">01 &middot; LEAN</span>
               <h3><span data-zh>离线优先，单文件克制</span><span data-en>Offline-First &amp; Lean</span></h3>
-              <p><span data-zh>能用原生 PWA 和纯标准库 Go <code>6.75 MB</code> 静态包解决的，绝不引入沉重运行时。</span><span data-en>Wherever native PWAs or a 6.75 MB stdlib Go binary suffice, skip heavy runtimes.</span></p>
+              <p><span data-zh>能用原生 PWA 和纯标准库 Go <code>6.44 MiB</code> 静态包解决的，绝不引入沉重运行时。</span><span data-en>Wherever native PWAs or a 6.44 MiB stdlib Go binary suffice, skip heavy runtimes.</span></p>
             </div>
             <div class="mini-principle">
               <span class="mini-principle-idx">02 &middot; SUBTRACT</span>
