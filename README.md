@@ -13,4 +13,4 @@ Personal homepage for **psprt** — offline-first mathematical workbenches, docu
 
 ## Engineering Journal
 
-- **[六日造物志 / Six Days of Craft (2026-12-24 — 12-29)](https://psprt.github.io/blog/2026-12-devlog.html)** — Chronological development log covering all 6 projects, deliberate rollbacks, real-device debugging, `kwikr-edge` (Go + STUN/TURN), and MaStudio AI API v1.1 + MCP.
+- **[从一份手搓 demo 到完整个人工作台：二十一天造物记 / From a Hand-Crafted Demo to a Personal Computing Stack (2026-12-09 — 12-29)](https://psprt.github.io/blog/2026-12-devlog.html)** — Cohesive 21-day essay tracing how a hand-crafted `demo.html` grew into MaStudio, hardware emulators, InkSheet, ICCore, proxy-immune Kwikr + OpenWrt Go `kwikr-edge`, and closed the loop with MaStudio AI API v1.1 + MCP.

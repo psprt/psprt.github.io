@@ -1384,25 +1384,25 @@
           <div class="blog-meta">
             <span style="display:inline-flex;align-items:center;gap:6px;">
               <span class="work-dot" style="background:var(--accent-blue);"></span>
-              <span>2026-12-24 &mdash; 12-29</span>
+              <span>2026-12-09 &mdash; 12-29</span>
             </span>
             <span>&middot;</span>
-            <span><span data-zh>阅读约 8 分钟</span><span data-en>~8 min read</span></span>
+            <span><span data-zh>阅读约 10 分钟</span><span data-en>~10 min read</span></span>
           </div>
           <h3 class="blog-title">
-            <span data-zh>六日造物志：从硬件计算器模拟器、抗代理 KTP/1 协议到边缘节点与 AI 可写工作台</span>
-            <span data-en>Six Days of Craft: From Hardware Emulators &amp; Proxy-Immune KTP/1 to an OpenWrt Edge Node &amp; AI-Writable Workbench</span>
+            <span data-zh>从一份手搓 demo 到完整个人工作台：二十一天造物记</span>
+            <span data-en>From a Hand-Crafted Demo to a Personal Computing Stack: Twenty-One Days of Craft</span>
           </h3>
           <p class="blog-excerpt">
-            <span data-zh>按时间轴完整记录 6 个并行项目的版本演进、果断回滚的取舍、真机排障现场（iOS Safari 首滑翻页、三人通话顶端画面、JS&harr;Go 异步 ECDH 竞态），以及最终打通 OpenWrt <code>kwikr-edge</code> 与 MaStudio 三模 AI / MCP 闭环的全过程。</span>
-            <span data-en>A chronological record of six parallel projects — covering deliberate rollbacks, real-device debugging (iOS Safari page-turn, 3-party video layout, JS&harr;Go ECDH race), the 7.3 MB Go OpenWrt edge daemon, and MaStudio's 3-mode AI API + MCP loop.</span>
+            <span data-zh>完整回溯 12 月 9 日至 29 日全部跨对话历程：从亲手搓出的数学原型 <code>demo.html</code> 起步，看 MaStudio、硬件模拟器、InkSheet、ICCore、抗代理 Kwikr 与 OpenWrt Go 节点如何层层咬合，最终以 AI 三模接口与 MCP 汇成同一套个人计算工作台。</span>
+            <span data-en>Tracing the complete 21-day arc from Dec 9 to Dec 29: starting with a hand-crafted <code>demo.html</code> prototype, see how MaStudio, hardware emulators, InkSheet, ICCore, proxy-immune Kwikr + OpenWrt Go edge, and AI API / MCP converge into one unified personal workbench.</span>
           </p>
           <div class="chip-row">
-            <span class="chip">KTP/1 v4.0</span>
+            <span class="chip">demo.html &rarr; MaStudio</span>
+            <span class="chip">InkSheet &middot; ICCore</span>
+            <span class="chip">KTP/1 v4.4</span>
             <span class="chip">kwikr-edge</span>
             <span class="chip">MaStudio MCP</span>
-            <span class="chip">InkSheet</span>
-            <span class="chip">ICCore</span>
           </div>
           <div class="work-actions" style="margin-top:4px;">
             <span class="btn btn-primary">
@@ -1414,28 +1414,30 @@
 
         <div class="blog-visual" aria-hidden="true">
           <svg viewBox="0 0 280 184" fill="none" lang="en">
-            <!-- Vertical editorial timeline spine -->
-            <line x1="34" y1="22" x2="34" y2="162" stroke="var(--line-strong)" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <!-- Smooth continuous curved timeline spine -->
+            <path d="M34 24 C42 41 26 41 34 58 C42 75 26 75 34 92 C42 109 26 109 34 126 C42 143 26 143 34 160" stroke="var(--line-strong)" stroke-width="1.8" stroke-linecap="round"/>
+            <!-- Subtle return loop showing convergence back to MaStudio -->
+            <path d="M254 160 C272 160 272 58 254 58" stroke="var(--accent-blue)" stroke-opacity="0.32" stroke-width="1.2" stroke-dasharray="3 3"/>
             <!-- Node 1 -->
             <circle cx="34" cy="24" r="5" fill="var(--accent-amber)"/>
-            <text x="52" y="21" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700" fill="var(--ink)">12-24 / 12-25</text>
-            <text x="52" y="34" font-family="system-ui,sans-serif" font-size="10.5" fill="var(--muted)">CASIO fx &amp; TI-Nspire WASM</text>
+            <text x="52" y="21" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700" fill="var(--ink)">12-09 / 12-12</text>
+            <text x="52" y="34" font-family="system-ui,sans-serif" font-size="10.5" fill="var(--muted)">HomeLab &amp; hand-crafted demo.html</text>
             <!-- Node 2 -->
-            <circle cx="34" cy="58" r="5" fill="var(--accent-indigo)"/>
-            <text x="52" y="55" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700" fill="var(--ink)">12-27 / 12-28</text>
-            <text x="52" y="68" font-family="system-ui,sans-serif" font-size="10.5" fill="var(--muted)">ICCore &amp; InkSheet v25 &rarr; v36</text>
+            <circle cx="34" cy="58" r="5" fill="var(--accent-blue)"/>
+            <text x="52" y="55" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700" fill="var(--ink)">12-13 / 12-24</text>
+            <text x="52" y="68" font-family="system-ui,sans-serif" font-size="10.5" fill="var(--muted)">MaStudio CAS &middot; 6-Char Collab</text>
             <!-- Node 3 -->
-            <circle cx="34" cy="92" r="5" fill="var(--accent-emerald)"/>
-            <text x="52" y="89" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700" fill="var(--ink)">12-28 / 12-29</text>
-            <text x="52" y="102" font-family="system-ui,sans-serif" font-size="10.5" fill="var(--muted)">Kwikr v4.4.1 &amp; Paper-Fold Mode</text>
+            <circle cx="34" cy="92" r="5" fill="var(--accent-indigo)"/>
+            <text x="52" y="89" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700" fill="var(--ink)">12-16 / 12-27</text>
+            <text x="52" y="102" font-family="system-ui,sans-serif" font-size="10.5" fill="var(--muted)">Emulators &middot; InkSheet &middot; ICCore</text>
             <!-- Node 4 -->
-            <circle cx="34" cy="126" r="5" fill="var(--accent-sky)"/>
-            <text x="52" y="123" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700" fill="var(--ink)">12-29 · PM</text>
-            <text x="52" y="136" font-family="system-ui,sans-serif" font-size="10.5" fill="var(--muted)">kwikr-edge (Go + STUN/TURN)</text>
+            <circle cx="34" cy="126" r="5" fill="var(--accent-emerald)"/>
+            <text x="52" y="123" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700" fill="var(--ink)">12-25 / 12-29</text>
+            <text x="52" y="136" font-family="system-ui,sans-serif" font-size="10.5" fill="var(--muted)">Kwikr v4.4 &amp; kwikr-edge (Go)</text>
             <!-- Node 5 -->
-            <circle cx="34" cy="160" r="5" fill="var(--accent-blue)"/>
-            <text x="52" y="157" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700" fill="var(--ink)">12-29 · NIGHT</text>
-            <text x="52" y="170" font-family="system-ui,sans-serif" font-size="10.5" fill="var(--muted)">MaStudio AI API v1.1 + MCP</text>
+            <circle cx="34" cy="160" r="5" fill="var(--accent-sky)"/>
+            <text x="52" y="157" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700" fill="var(--ink)">12-28 / 12-29</text>
+            <text x="52" y="170" font-family="system-ui,sans-serif" font-size="10.5" fill="var(--muted)">Paper-Fold &middot; AI API v1.1 + MCP</text>
           </svg>
         </div>
       </a>
