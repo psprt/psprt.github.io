@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-lang="zh">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>六日造物志 — psprt Devlog</title>
+  <meta name="description" content="2026 年 12 月 24 日至 29 日开发日志：从硬件计算器模拟器、抗代理 KTP/1 协议到 OpenWrt Go 边缘节点与 AI 可写三模工作台。" />
+  <meta name="theme-color" id="meta-theme-color" content="#F7F6F2" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('psprt_theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        var mtc = document.getElementById('meta-theme-color');
+        if (mtc) mtc.setAttribute('content', dark ? '#0B0D12' : '#F7F6F2');
+
+        var lang = localStorage.getItem('psprt_lang');
+        if (lang === 'en' || lang === 'zh') {
+          document.documentElement.setAttribute('data-lang', lang);
+          document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #F7F6F2;
+      --bg-nav: rgba(247, 246, 242, 0.82);
+      --card: #FFFFFF;
+      --surface: #EFECE6;
+      --surface-2: #E7E3DB;
+      --ink: #15171C;
+      --ink-2: #3A3F4B;
+      --muted: #626876;
+      --line: rgba(21, 23, 28, 0.09);
+      --line-strong: rgba(21, 23, 28, 0.16);
+      --grid-line: rgba(21, 23, 28, 0.045);
+      --btn-bg: #15171C;
+      --btn-fg: #F7F6F2;
+      --chip-bg: rgba(21, 23, 28, 0.048);
+      --shadow-card: 0 1px 2px rgba(21, 23, 28, 0.04), 0 12px 32px -12px rgba(21, 23, 28, 0.07);
+      --accent-blue: #2563EB;
+      --accent-emerald: #059669;
+      --accent-amber: #D97706;
+      --accent-indigo: #6366F1;
+      --accent-sky: #0284C7;
+      --serif: Georgia, "Times New Roman", "Songti SC", "Noto Serif SC", serif;
+      --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    }
+    html[data-theme="dark"] {
+      --bg: #0B0D12;
+      --bg-nav: rgba(11, 13, 18, 0.82);
+      --card: #12151C;
+      --surface: #171B24;
+      --surface-2: #1E2330;
+      --ink: #F2F4F8;
+      --ink-2: #CFD5E1;
+      --muted: #8E96A6;
+      --line: rgba(255, 255, 255, 0.085);
+      --line-strong: rgba(255, 255, 255, 0.16);
+      --grid-line: rgba(255, 255, 255, 0.032);
+      --btn-bg: #F2F4F8;
+      --btn-fg: #0B0D12;
+      --chip-bg: rgba(255, 255, 255, 0.06);
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 16px 36px -16px rgba(0, 0, 0, 0.65);
+      --accent-blue: #60A5FA;
+      --accent-emerald: #10B981;
+      --accent-amber: #FBBF24;
+      --accent-indigo: #818CF8;
+      --accent-sky: #38BDF8;
+    }
+    html[data-lang="zh"] [data-en] { display: none !important; }
+    html[data-lang="en"] [data-zh] { display: none !important; }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.72;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+
+    /* Subtle top reading progress hairline */
+    .read-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: var(--accent-blue);
+      z-index: 80;
+      pointer-events: none;
+      transition: width 0.06s linear;
+    }
+
+    .bg-grid {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 460px;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 85% 80% at 50% 10%, #000 18%, transparent 78%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 10%, #000 18%, transparent 78%);
+      z-index: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Sticky Frosted Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-nav);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      padding-top: env(safe-area-inset-top);
+    }
+    .nav-inner {
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+    }
+    .brand-mark { width: 26px; height: 26px; border-radius: 7px; display: block; flex-shrink: 0; }
+    .nav-actions { display: flex; align-items: center; gap: 6px; }
+    .nav-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.15s, background-color 0.15s;
+    }
+    .nav-link:hover { color: var(--ink); background: var(--chip-bg); }
+    .icon-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink-2);
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .icon-btn:hover { background: var(--chip-bg); border-color: var(--line-strong); color: var(--ink); }
+    .icon-btn.sq { width: 32px; padding: 0; }
+    .icon-btn svg { width: 15px; height: 15px; display: block; }
+    html[data-theme="light"] .ico-sun { display: none; }
+    html[data-theme="dark"] .ico-moon { display: none; }
+
+    /* Article Hero */
+    .article-hero {
+      padding: 56px 0 40px;
+      border-bottom: 1px solid var(--line);
+      max-width: 780px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .article-title {
+      margin: 0 0 18px;
+      font-size: clamp(28px, 4.2vw, 44px);
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .article-subtitle {
+      margin: 0 0 26px;
+      font-size: 16.5px;
+      line-height: 1.72;
+      color: var(--muted);
+      max-width: 68ch;
+    }
+    .meta-row {
+      display: flex;
+      align-items: center;
+      gap: 10px 20px;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .meta-item { display: inline-flex; align-items: center; gap: 6px; }
+    .meta-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-emerald); }
+
+    /* Two-column editorial layout */
+    .article-layout {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 52px;
+      padding: 44px 0 72px;
+      align-items: start;
+    }
+    .toc-rail {
+      position: sticky;
+      top: 84px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .toc-label {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      padding-left: 12px;
+    }
+    .toc-link {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 6px 12px;
+      border-left: 2px solid var(--line);
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--muted);
+      transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+      border-radius: 0 8px 8px 0;
+    }
+    .toc-link:hover { color: var(--ink); background: var(--chip-bg); }
+    .toc-link.active {
+      color: var(--ink);
+      font-weight: 600;
+      border-left-color: var(--accent-blue);
+    }
+    .toc-idx { font-family: var(--mono); font-size: 10.5px; opacity: 0.65; flex-shrink: 0; }
+
+    /* Prose Column */
+    .prose {
+      max-width: 68ch;
+      min-width: 0;
+    }
+    .chapter {
+      padding: 0 0 44px;
+      margin-bottom: 44px;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 84px;
+    }
+    .chapter:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .chapter-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .chapter-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .chapter h2 {
+      margin: 0 0 16px;
+      font-size: 24px;
+      line-height: 1.28;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+    }
+    .chapter h3 {
+      margin: 24px 0 10px;
+      font-size: 16.5px;
+      line-height: 1.4;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .chapter p {
+      margin: 0 0 15px;
+      font-size: 15.5px;
+      line-height: 1.78;
+      color: var(--ink-2);
+    }
+    .chapter ul {
+      margin: 10px 0 18px;
+      padding-left: 20px;
+      color: var(--ink-2);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+    .chapter li { margin-bottom: 8px; }
+    .chapter li strong { color: var(--ink); font-weight: 650; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.86em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--chip-bg);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    /* Callout Card (strict concentric radius: outer 16, inner 10 with 6px padding) */
+    .callout {
+      margin: 20px 0;
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent-blue);
+      box-shadow: var(--shadow-card);
+    }
+    .callout.is-emerald { border-left-color: var(--accent-emerald); }
+    .callout.is-amber { border-left-color: var(--accent-amber); }
+    .callout-title {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .callout p {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.68;
+      color: var(--ink-2);
+    }
+
+    /* Compact Metric Strip */
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 22px 0 8px;
+    }
+    .stat-box {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--line);
+    }
+    .stat-val {
+      font-family: var(--mono);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .stat-lbl {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Clean Timeline Summary Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 18px 0;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--card);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 520px;
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    th {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--surface);
+    }
+
+    /* End Navigation */
+    .end-nav {
+      margin-top: 40px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 38px;
+      padding: 0 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s, transform 0.12s;
+    }
+    .btn-primary { background: var(--btn-bg); color: var(--btn-fg); border: 1px solid transparent; }
+    .btn-ghost { background: var(--card); color: var(--ink); border: 1px solid var(--line-strong); }
+    .btn:hover { opacity: 0.92; }
+
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 max(36px, calc(env(safe-area-inset-bottom) + 24px));
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 900px) {
+      .article-layout {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 32px 0 56px;
+      }
+      .toc-rail {
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--line);
+      }
+      .toc-label { width: 100%; padding-left: 0; margin-bottom: 4px; }
+      .toc-link {
+        border-left: none;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 4px 11px;
+        font-size: 12px;
+        background: var(--card);
+      }
+      .toc-link.active { border-color: var(--accent-blue); color: var(--accent-blue); }
+      .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .container { padding: 0 18px; }
+      .article-hero { padding: 38px 0 28px; }
+      .chapter h2 { font-size: 21px; }
+      .chapter p { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="read-progress" id="read-progress" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="var(--btn-bg)"/>
+          <path d="M12 32h40M32 12v40" stroke="var(--btn-fg)" stroke-opacity="0.22" stroke-width="1.4" stroke-dasharray="2.5 3.5"/>
+          <path d="M14 40C20 40 22 18 32 18s12 28 18 28" stroke="var(--btn-fg)" stroke-width="3.2" stroke-linecap="round"/>
+          <circle cx="32" cy="18" r="3.4" fill="#3B82F6"/>
+        </svg>
+        <span>psprt</span>
+      </a>
+      <nav class="nav-actions" aria-label="Article">
+        <a class="nav-link" href="../#blog">
+          <span>&larr;</span>
+          <span data-zh>返回主页</span><span data-en>Back Home</span>
+        </a>
+        <button type="button" class="icon-btn" id="btn-lang" aria-label="Toggle language">
+          <span data-zh>EN</span><span data-en>中文</span>
+        </button>
+        <button type="button" class="icon-btn sq" id="btn-theme" aria-label="Toggle theme">
+          <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="article-hero">
+      <div class="eyebrow">
+        <span class="meta-dot" aria-hidden="true"></span>
+        <span>DEVLOG &middot; 2026-12-24 &mdash; 2026-12-29</span>
+      </div>
+      <h1 class="article-title">
+        <span data-zh>六日造物志：从硬件计算器模拟器、抗代理 KTP/1 协议到边缘节点与 AI 可写工作台</span>
+        <span data-en>Six Days of Craft: From Hardware Emulators &amp; Proxy-Immune KTP/1 to an OpenWrt Edge Node &amp; AI-Writable Workbench</span>
+      </h1>
+      <p class="article-subtitle">
+        <span data-zh>这是一份按真实提交时间与排障现场整理的工程纪要。过去 6 天里，6 个独立 Web 与系统项目并行演进——记录下每次版本跃迁、被果断回滚的坏主意、真机上的诡异 Bug，以及最终收拢成体系的设计原则。</span>
+        <span data-en>A chronological engineering log drawn directly from git history and debugging sessions. Over six days, six offline-first web and edge projects evolved side by side — capturing every release jump, deliberate rollback, hardware-specific quirk, and unifying principle.</span>
+      </p>
+      <div class="meta-row">
+        <span class="meta-item"><span data-zh>作者</span><span data-en>Author</span>: psprt</span>
+        <span class="meta-item"><span data-zh>时间跨度</span><span data-en>Span</span>: 2026-12-24 &rarr; 12-29</span>
+        <span class="meta-item"><span data-zh>阅读约 8 分钟</span><span data-en>~8 min read</span></span>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat-box">
+          <div class="stat-val">6</div>
+          <div class="stat-lbl"><span data-zh>并行演进项目</span><span data-en>Active Projects</span></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">7.3 MB</div>
+          <div class="stat-lbl"><span data-zh>Go 边缘节点 arm64</span><span data-en>Static arm64 Edge</span></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">v4.4.1</div>
+          <div class="stat-lbl"><span data-zh>Kwikr / KTP/1 封版</span><span data-en>Kwikr / KTP/1 Core</span></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">3 Modes</div>
+          <div class="stat-lbl"><span data-zh>MaStudio API + MCP</span><span data-en>MaStudio API + MCP</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="article-layout">
+      <aside class="toc-rail" aria-label="Table of contents">
+        <div class="toc-label"><span data-zh>目录</span><span data-en>Contents</span></div>
+        <a class="toc-link" href="#ch-1"><span class="toc-idx">01</span><span><span data-zh>计算器模拟器起步</span><span data-en>Hardware Emulators</span></span></a>
+        <a class="toc-link" href="#ch-2"><span class="toc-idx">02</span><span><span data-zh>ICCore 与 InkSheet</span><span data-en>ICCore &amp; InkSheet</span></span></a>
+        <a class="toc-link" href="#ch-3"><span class="toc-idx">03</span><span><span data-zh>Kwikr 与 KTP/1 攻坚</span><span data-en>Kwikr &amp; KTP/1</span></span></a>
+        <a class="toc-link" href="#ch-4"><span class="toc-idx">04</span><span><span data-zh>MaStudio 翻页物理学</span><span data-en>MaStudio Page-Turn</span></span></a>
+        <a class="toc-link" href="#ch-5"><span class="toc-idx">05</span><span><span data-zh>路由器与 Go 边缘节点</span><span data-en>OpenWrt &amp; Edge Node</span></span></a>
+        <a class="toc-link" href="#ch-6"><span class="toc-idx">06</span><span><span data-zh>AI 三模 API 与 MCP</span><span data-en>AI API v1.1 &amp; MCP</span></span></a>
+        <a class="toc-link" href="#ch-7"><span class="toc-idx">07</span><span><span data-zh>沉淀下来的工程信条</span><span data-en>Engineering Credo</span></span></a>
+      </aside>
+
+      <article class="prose">
+        <!-- Chapter 1 -->
+        <section class="chapter" id="ch-1">
+          <div class="chapter-date"><span class="chapter-dot" style="background:var(--accent-amber);"></span><span>2026-12-24 &mdash; 12-25</span></div>
+          <h2>
+            <span data-zh>起点：把两台经典硬件计算器无损搬进浏览器</span>
+            <span data-en>Act I: Bringing Classic Hardware Calculators to the Browser</span>
+          </h2>
+          <p>
+            <span data-zh>整个系列从最纯粹的目标开始：打开浏览器或添加到手机主屏幕，就能零延迟用上真实的科学计算器与图形计算器。<strong>CASIO fx</strong> 最初以 <code>fx-991CN CW</code> WebAssembly 模拟器落地，随后在 24 小时内迅速演进为支持 <strong>6 款内置原厂 ROM 切换</strong>的多机型平台（覆盖 ClassWiz II、ClassWiz I 与 ES PLUS），把所有按键丝印重绘为矢量 SVG，并针对全面屏手机与 PWA 模式重调了等比例键盘布局。</span>
+            <span data-en>The week opened with a focused goal: instant, faithful calculator instruments in any browser. <strong>CASIO fx</strong> launched as a <code>fx-991CN CW</code> WebAssembly emulator and evolved within a day into a <strong>6-ROM multi-model switcher</strong> across ClassWiz II, ClassWiz I, and ES PLUS — replacing bitmap legends with crisp vector SVGs and proportional keypad geometry tuned for standalone PWAs.</span>
+          </p>
+          <p>
+            <span data-zh>紧接着，基于 Firebird 核心的 <strong>TI-Nspire CX CAS</strong> 也在 12 月 25 日上线，补齐了彩色图形与 CAS 代数体系。两款项目均以 <strong>GPL-3.0</strong> 协议开源发布，完整保留上游核心归属与第三方声明。随后我们发现 Safari 地址栏会把带白底圆角框的 favicon 显示出冗余白边，于 12 月 29 日统一为 <code>casio-fx</code>、<code>inksheet</code>、<code>iccore</code> 与 <code>kwikr</code> 全部重制了全出血不透明 favicon。</span>
+            <span data-en>On December 25, <strong>TI-Nspire CX CAS</strong> (powered by Firebird Core) completed the pair, released openly under <strong>GPL-3.0</strong> with full upstream notices. Later, noticing Safari's address bar framing icons with awkward white margins, we upgraded favicons across <code>casio-fx</code>, <code>inksheet</code>, <code>iccore</code>, and <code>kwikr</code> to crisp full-bleed opaque marks.</span>
+          </p>
+        </section>
+
+        <!-- Chapter 2 -->
+        <section class="chapter" id="ch-2">
+          <div class="chapter-date"><span class="chapter-dot" style="background:var(--accent-indigo);"></span><span>2026-12-26 &mdash; 12-28</span></div>
+          <h2>
+            <span data-zh>学术与文档双翼：ICCore 演进与 InkSheet 的“做减法”美学</span>
+            <span data-en>Act II: ICCore's Rapid Evolution &amp; InkSheet's Discipline of Subtraction</span>
+          </h2>
+          <p>
+            <span data-zh>12 月 27 日是国际课程研究平台密度最高的一天：项目从最初的 <code>IBStudio</code> 一路重塑为 <code>ICStudio</code>，最终定名为 <strong>ICCore（International Curriculum Core）</strong>。在 4 次集中迭代中，课题蓝图从 50 扩展到 80 / 150 方向，补齐双语范例、开放数据库频道、Python/R/误差棒绘图/LaTeX·Typst 等 6 大分析引擎，同时修复移动端下拉选择器溢出并统一各平台原生箭头的视觉位置。</span>
+            <span data-en>December 27 was a marathon for curriculum tooling: <code>IBStudio</code> became <code>ICStudio</code>, then crystallized as <strong>ICCore (International Curriculum Core)</strong>. Across four sharp iterations, topic blueprints grew alongside bilingual exemplars, open dataset portals, and six analysis engines (Python/R, error-bar plots, LaTeX/Typst, uncertainties, modeling, and citations), while eliminating mobile select overflow and unifying custom chevrons across platforms.</span>
+          </p>
+          <p>
+            <span data-zh>同一时期，零上传 PDF 工作室 <strong>InkSheet</strong> 从 <code>v25</code> 持续打磨至 <code>v36</code>。最值得记录的是一次果断的决策：我们曾实现过「触控板手写模式（One-Euro 滤波 + 速度收锋）与矢量签名板」，但在真实体验后觉得不够理想，立即在 <code>v30</code> <strong>整版回滚清除干净</strong>——好产品不仅靠堆功能，更靠敢于砍掉平庸功能。</span>
+            <span data-en>In parallel, the zero-upload PDF studio <strong>InkSheet</strong> progressed from <code>v25</code> to <code>v36</code>. One defining moment was deliberate subtraction: after shipping a touchpad handwriting mode (One-Euro filtering + velocity taper) and vector signature pad, real testing felt clumsy — so we cleanly <strong>rolled the entire feature back</strong> at <code>v30</code>.</span>
+          </p>
+          <ul>
+            <li><span data-zh><strong>界面微调与对称感</strong>：移除顶部页码跳转框右侧鸡肋的上下调节按钮，让框内数字完全居中对称；把「钉住」与「工具栏顶部/右侧切换」并排放在侧栏顶端；移除移动端反转色下多余的品牌文字光晕；长按触发快捷键说明覆盖整个 Logo 与名称区域。</span><span data-en><strong>Symmetry &amp; chrome polish</strong>: Removed clunky number spinners from the page-jump box, paired Pin and Dock-Position toggles symmetrically, stripped harsh text-shadow halos under color inversion, and bound long-press shortcuts across the entire brand mark.</span></li>
+            <li><span data-zh><strong>审阅与生产级能力</strong>：补充单页 / 双页对开 / 多页网格视图、审阅批注、参考 LumosPDF 补齐永久涂黑、双 PDF 对比、全文搜索、大纲目录、内联 <code>每 [ 5 ] 页 拆 ZIP</code>，以及 <strong>PDF 原生段落就地改字</strong>（快捷键 <code>G</code>）。</span><span data-en><strong>Review &amp; LumosPDF-inspired tools</strong>: Added Single / Two-Page Spread / Grid views, review annotations, permanent redaction, two-PDF compare, full-text search, inline split-every-N-pages ZIP, and <strong>in-place PDF paragraph text editing</strong> (shortcut <code>G</code>).</span></li>
+          </ul>
+          <div class="callout is-emerald">
+            <div class="callout-title"><span data-zh>确立的永久审美准则</span><span data-en>Permanent UI Rules Established</span></div>
+            <p>
+              <span data-zh>① <strong>严格同心圆角</strong>（<code>外圆角 = 内圆角 + padding</code>），胶囊栏内按钮采用正圆药丸避免「内外打架」；② <strong>点击任意非活动区域即关闭</strong>（使用 <code>{ capture: true }</code> 防止画布事件拦截）；③ <strong>盘古之白</strong>：数字与中文之间统一加空格（如 <code>5 分钟后自动销毁</code>）。</span>
+              <span data-en>1) <strong>Strict concentric border radii</strong> (<code>outer = inner + padding</code>). 2) <strong>Click outside to close</strong> on every modal, popover, and floating search bar using capture-phase listeners. 3) <strong>Consistent numeric-CJK spacing</strong> (e.g., <code>5 分钟</code>).</span>
+            </p>
+          </div>
+        </section>
+
+        <!-- Chapter 3 -->
+        <section class="chapter" id="ch-3">
+          <div class="chapter-date"><span class="chapter-dot" style="background:var(--accent-emerald);"></span><span>2026-12-27 &mdash; 12-29</span></div>
+          <h2>
+            <span data-zh>硬核攻坚：Kwikr 与 KTP/1 协议在代理环境下的封版之路</span>
+            <span data-en>Act III: Hardening Kwikr &amp; KTP/1 in Proxy-Heavy Networks</span>
+          </h2>
+          <p>
+            <span data-zh><strong>Kwikr</strong> 的核心诉求很明确：哪怕设备开着 Clash / transparent proxy TUN / Fake-IP，依然能稳定发现、端到端加密传大文件、开多方音视频通话和远程协助。<code>KTP/1 v4.0</code> 将 <strong>ECDH P-256 + HKDF-SHA-256 + AES-256-GCM（28 字节帧头 AAD + 确定性计数器 Nonce）</strong> 与 WebRTC DataChannel / WSS <code>0x12</code> 二进制中继双通道融合，配合三级 QoS（文件分片 / 音视频 / 激光指针微帧）和流式 SHA-256 校验。</span>
+            <span data-en><strong>Kwikr</strong> tackles one brutally common real-world pain point: keeping browser discovery, encrypted bulk transfer, multi-party calls, and remote assistance rock-solid under VPN / TUN / Fake-IP proxies. <code>KTP/1 v4.0</code> pairs <strong>ECDH P-256 + HKDF-SHA-256 + AES-256-GCM (28B header AAD + counter nonce)</strong> with lazy WebRTC DataChannels and a WSS <code>0x12</code> binary relay fallback.</span>
+          </p>
+          <p>
+            <span data-zh>从 <code>v4.0</code> 一路迭代到 <code>v4.4.1</code>，我们踩过并彻底修掉了几乎所有跨平台深坑：</span>
+            <span data-en>Iterating from <code>v4.0</code> through <code>v4.4.1</code> meant hunting down relentless cross-platform bugs:</span>
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th><span data-zh>问题现场</span><span data-en>Issue</span></th>
+                  <th><span data-zh>根因与解决</span><span data-en>Root Cause &amp; Fix</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span data-zh>背景虚化 iOS/iPadOS 失效</span><span data-en>Background blur unstable</span></td>
+                  <td><span data-zh>按最小可用原则直接移除全部背景虚化源码，零冗余残留。</span><span data-en>Removed cleanly from source rather than shipping a flaky toggle.</span></td>
+                </tr>
+                <tr>
+                  <td><span data-zh>iPad 横屏投屏旋转 90° &amp; 移动端 PiP 卡死</span><span data-en>iPad 90° cast &amp; PiP freeze</span></td>
+                  <td><span data-zh>接入方向遥测自动修正 + 手动旋转按钮，重做 Safari/Relay PiP 帧源绑定；iOS 投屏到 iPad 缩放裁切恢复完整画面。</span><span data-en>Added orientation telemetry + manual rotate, fixed PiP track binding, and corrected full-frame fit scaling.</span></td>
+                </tr>
+                <tr>
+                  <td><span data-zh>三人通话顶端画面「消失」，拖拽排序才恢复</span><span data-en>3-party top video tile blank</span></td>
+                  <td><span data-zh>定位为 UI 布局层本地视频槽位被重绘清空的 Bug（并非网络断流），修复自愈网格后立即显示（<code>v4.3.1</code>）。</span><span data-en>UI layout wipe bug on the top tile rather than network loss; resolved with self-healing mesh slot rebinding (<code>v4.3.1</code>).</span></td>
+                </tr>
+                <tr>
+                  <td><span data-zh>同网设备频繁跳切、出现重复视频卡</span><span data-en>Ghost duplicate peers</span></td>
+                  <td><span data-zh>强化服务端与客户端双重 <code>deviceId</code> 顶号去重与平滑迁移，彻底消除直连/中继切换造成的幽灵设备。</span><span data-en>Strict server + client <code>deviceId</code> deduplication and seamless reconnect handoff.</span></td>
+                </tr>
+                <tr>
+                  <td><span data-zh>多方投屏接替弹窗被挡 &amp; 激光笔折线感</span><span data-en>Takeover z-index &amp; laser</span></td>
+                  <td><span data-zh>接替同意弹窗提至最高层；激光笔改用 Catmull-Rom 连续曲线并隐藏协助方的求助端悬浮激光窗；拟物图标全部重绘为扁平 SVG。</span><span data-en>Elevated takeover prompt, upgraded laser trails to smooth Catmull-Rom curves, hid floating Laser PiP from viewers, and unified flat SVG icons.</span></td>
+                </tr>
+                <tr>
+                  <td><span data-zh><code>v4.4.0</code> &rarr; <code>v4.4.1</code> 功能收口</span><span data-en><code>v4.4.0</code> &rarr; <code>v4.4.1</code></span></td>
+                  <td><span data-zh>新增传输历史重发、<code>5 分钟后自动销毁</code>阅后即焚剪贴板、音视频+屏幕打包实时录制、共享盘权限受控写入；按克制原则移除未获批准的 PDF 跨站投递。</span><span data-en>Added resend history, burn-after-read clipboard, bundled A/V + screen recording, permission-gated Drive writes, and disciplined removal of unrequested cross-app handoffs.</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Chapter 4 -->
+        <section class="chapter" id="ch-4">
+          <div class="chapter-date"><span class="chapter-dot" style="background:var(--accent-blue);"></span><span>2026-12-28 &mdash; 12-29</span></div>
+          <h2>
+            <span data-zh>出版级细节：MaStudio 物理纸张翻页演示模式</span>
+            <span data-en>Act IV: MaStudio's Physical Paper-Fold Presentation Mode</span>
+          </h2>
+          <p>
+            <span data-zh>没有另起新项目，而是在 <strong>MaStudio</strong> 的「笔记本」模式里直接长出了一套面向理工科的<strong>演示模式</strong>。核心挑战不是动画花哨，而是让翻页「像真的纸」：单页模式下背面必须是不透明磨砂纸底（杜绝假透明光影），双页对开模式下翻过去的那一页背面文字必须正向可读而不能是镜像。</span>
+            <span data-en>Rather than spinning up a separate slide tool, we built <strong>Presentation Mode</strong> straight inside MaStudio's Computable Notebook. The real craft challenge was tactile authenticity: an opaque matte back face in single-page mode and an upright, non-mirrored reverse page in two-page spread mode.</span>
+          </p>
+          <p>
+            <span data-zh>在移动端 iOS Safari 真机反复测出「第一次滑动只卷边、第二次才翻页」的顽疾，排查出是首次触摸唤醒底部工具栏与手势判定的冲突；随后重构实时欧几里得 2D 折叠跟手算法、同时支持触摸/触控板/鼠标 1:1 拖拽翻页，把工具栏无缝嵌入书本并加速自动隐藏，同步修掉了：</span>
+            <span data-en>Real iOS Safari testing caught a frustrating quirk where the first swipe only curled the corner without turning the page. Rebuilding the Euclidean 2D paper-fold gesture pipeline alongside unified touch/trackpad/mouse dragging fixed it completely, together with:</span>
+          </p>
+          <ul>
+            <li><span data-zh><strong>移动与缩放适配</strong>：竖屏隐藏双页开关并留出左侧书脊安全边距；修复 PWA 主屏幕模式底部 <code>paragraph</code> 列表遮挡及公式横向溢出；适配 <code>80%</code> 到 <code>175%</code> 任意浏览器缩放比例，避免移向侧边栏时误触自动收起。</span><span data-en><strong>Viewport &amp; zoom resilience</strong>: Portrait hides spread toggle with spine clearance, PWA standalone bottom padding unblocks paragraph items, math wraps without overflow, and header/sidebar grace handles <code>80%&ndash;175%</code> zoom.</span></li>
+            <li><span data-zh><strong>一致的色彩交互</strong>：移除独立自定义色块，改为与 InkSheet 一致的「再点当前色块展开自定义色盘 + 系统 <code>EyeDropper</code>」，清理无色按钮的边缘红色残留并重画选中外圈避免重叠。</span><span data-en><strong>Unified color controls</strong>: Click-again custom picker with system <code>EyeDropper</code> matching InkSheet, crisp reset swatch, and non-overlapping active rings.</span></li>
+          </ul>
+        </section>
+
+        <!-- Chapter 5 -->
+        <section class="chapter" id="ch-5">
+          <div class="chapter-date"><span class="chapter-dot" style="background:var(--accent-sky);"></span><span>2026-12-29</span></div>
+          <h2>
+            <span data-zh>走出浏览器：GL-MT5000 审计与零依赖 Go 边缘节点 <code>kwikr-edge</code></span>
+            <span data-en>Act V: Auditing OpenWrt &amp; Building the Zero-Dependency <code>kwikr-edge</code> Daemon</span>
+          </h2>
+          <p>
+            <span data-zh>随着家庭宽带拿到公网 IPv4 + 原生 IPv6 <code>/62</code>，我们以严格<strong>只读</strong>方式审计了运行 OpenWrt 的 <strong>GL-MT5000（Brume 3 / MT7987）</strong>，确认仅 <code>netifyd</code>、<code>gl-dpi</code>、<code>cellular_manager</code>、<code>sms_manager</code> 4 个出厂守护进程真正冗余（且不建议 <code>opkg remove</code>，以免无法释放只读 <code>/rom</code> 并在升级后复位），并基于此构想并一次性落地了 <strong><code>kwikr-edge</code></strong>。</span>
+            <span data-en>With a public IPv4 and native IPv6 <code>/62</code> at home, a strictly read-only audit of our OpenWrt <strong>GL-MT5000 (MT7987)</strong> identified the four redundant stock daemons (<code>netifyd</code>, <code>gl-dpi</code>, <code>cellular_manager</code>, <code>sms_manager</code>) and sparked <strong><code>kwikr-edge</code></strong> — a single static Go binary built specifically for home routers.</span>
+          </p>
+          <p>
+            <span data-zh>使用 Go 标准库以 <code>CGO_ENABLED=0</code> 静态交叉编译出 <strong><code>7.3 MB</code></strong> 的 <code>linux/arm64</code> 二进制（零 <code>glibc</code>/<code>musl</code> 动态库依赖，直接兼容 OpenWrt <code>musl</code>），完整内置：</span>
+            <span data-en>Compiled with <code>CGO_ENABLED=0</code> into a <strong>7.3 MB</strong> static <code>linux/arm64</code> binary (zero <code>glibc</code>/<code>musl</code> runtime dependencies), it bundles:</span>
+          </p>
+          <ul>
+            <li><span data-zh><strong>私有 KTP/1 中继 + 24×7 常驻虚拟节点</strong>：原汁原味实现 ECDH P-256 + HKDF + AES-256-GCM，挂载永久共享盘（支持目录浏览、断点续传、0 字节文件、防目录与符号链接穿越）与远程投递收件箱（流式写临时盘 + SHA-256 校验后原子重命名），支持 <code>/status</code> 与 <code>/wol</code> 加密命令。</span><span data-en><strong>Private KTP/1 relay + always-on headless peer</strong>: Full stdlib ECDH P-256 + HKDF + AES-256-GCM exposing a 24&times;7 LAN Drive, streaming Drop-to-Home Inbox, and encrypted <code>/status</code> &amp; <code>/wol</code> commands.</span></li>
+            <li><span data-zh><strong>安全加固网关 + 内置纯 Go STUN/TURN（RFC 5389 / 5766）</strong>：提供带 <code>authToken</code>、CIDR 白名单与防 DNS 重绑定的 <code>/tcp</code> 桥接与 <code>/api/proxy</code>，以及默认关闭、可选启用的纯 Go STUN/TURN UDP 服务器（支持静态凭据与 HMAC 临时凭据、DDNS <code>publicHost</code> 自动刷新、SSRF 拦截），让 WebRTC UDP 流量也能走家宽公网。</span><span data-en><strong>Hardened gateways + opt-in pure-Go STUN/TURN</strong>: Token-protected <code>/tcp</code> and <code>/api/proxy</code> with CIDR allowlists, plus an optional RFC 5389/5766 UDP relay (static or ephemeral HMAC credentials, DDNS refresh, strict peer SSRF blocking).</span></li>
+          </ul>
+          <div class="callout is-amber">
+            <div class="callout-title"><span data-zh>真实跨运行时互操作抓出的竞态 Bug</span><span data-en>Real Cross-Runtime Race Caught by Interop Testing</span></div>
+            <p>
+              <span data-zh>用 Node 22 直接加载真实浏览器端 <code>kwikr-protocol.js</code> 对接 Go 编译产物时，首轮测试超时未收到共享盘公告——根因是 Go 在下发 <code>welcome</code> 后微秒级内紧接着发出了加密的 <code>ktp-drive-announce</code>，而浏览器端的异步 WebCrypto ECDH 派生尚未完成，直接丢弃了早到密文。通过在 <code>edgepeer.go</code> 的 <code>OnPeerJoin</code> 中增加 <code>180ms</code> 异步延迟与会话存活复核，8/8 项真实 JS ↔ Go 互操作检查与 8/8 Go <code>-race</code> 测试全部一次通过。</span>
+              <span data-en>Running the actual browser <code>kwikr-protocol.js</code> under Node 22 against the compiled Go binary immediately caught a subtle real-world race: Go fired <code>ktp-drive-announce</code> microseconds after <code>welcome</code>, before async WebCrypto ECDH finished deriving <code>peer.aesKey</code>. A <code>180ms</code> session-checked delay in <code>edgepeer.go</code> fixed it cleanly — passing 8/8 JS&harr;Go interop and 8/8 Go <code>-race</code> tests.</span>
+            </p>
+          </div>
+        </section>
+
+        <!-- Chapter 6 -->
+        <section class="chapter" id="ch-6">
+          <div class="chapter-date"><span class="chapter-dot" style="background:var(--accent-blue);"></span><span>2026-12-29 · EVENING</span></div>
+          <h2>
+            <span data-zh>人机协同闭环：MaStudio 三模 API v1.1、零 Gem 导入与 MCP Server</span>
+            <span data-en>Act VI: Closing the AI Loop — MaStudio API v1.1, Zero-Gem Import &amp; MCP</span>
+          </h2>
+          <p>
+            <span data-zh>为了让 AI 能直接写出排版考究、公式可求值的 MaStudio 文档，我们利用现有的 Cloudflare D1 <code>collab_rooms</code> 与 6 位协作码机制，以<strong>零数据库迁移、零前端重构</strong>的代价构建了语义中间层 API（<code>v1.0</code> &rarr; <code>v1.1</code>）：</span>
+            <span data-en>To let AI author polished MaStudio documents without hand-crafting fragile DOM HTML, we layered a semantic IR compiler directly onto existing Cloudflare D1 <code>collab_rooms</code> and Collab Codes — <strong>zero SQL migrations, zero frontend rewrites</strong>:</span>
+          </p>
+          <ul>
+            <li><span data-zh><strong>四模全覆盖</strong>：<code>notebook</code>（Markdown / LaTeX 自动归一化 / <code>calc</code> 代码块 / 定理卡片 / 演示分页密度提醒）、<code>calc</code>（表达式 / 表格 / 滑块 / 角度模式）、<code>canvas</code>（支持 <code>nodes</code> + <code>edges</code> 自动无重叠布局与 2D·3D 几何图形），以及三模合一的 <code>studio</code>。</span><span data-en><strong>Full 3-mode + Studio coverage</strong>: <code>notebook</code> (auto-normalized LaTeX, live <code>calc</code>, callouts, slide density linting), <code>calc</code> (cells, sliders, DEG/RAD), <code>canvas</code> (auto-layout <code>nodes</code> + <code>edges</code>, 2D/3D geometry), and unified <code>studio</code>.</span></li>
+            <li><span data-zh><strong>人机双轨入口（互不冲突）</strong>：<strong>方案 A</strong> 在 MaStudio 内新增零 Gem「AI 一键导入」弹窗（普通 AI 网页回答直接盲贴 + 导入前自动快照 + 离线兜底）；<strong>方案 D</strong> 提供零依赖 <code>mastudio-mcp</code>（标准 stdio JSON-RPC），让 Agent 直调 7 个强类型工具并自动把成品推入 6 位协作码收件箱。</span><span data-en><strong>Dual non-conflicting tracks</strong>: <strong>Track A</strong> adds an in-app Zero-Gem <em>AI Import</em> tab (paste any ordinary AI Markdown reply with auto-snapshot backup and offline fallback); <strong>Track D</strong> ships zero-dependency <code>mastudio-mcp</code> so coding agents push directly to your 6-char Collab Code inbox.</span></li>
+          </ul>
+          <p>
+            <span data-zh>上线当晚，我们用真实的 <code>mastudio-mcp</code> 子进程向线上 <code>https://mastudio.pages.dev</code> 发起 <code>mastudio_create_studio</code> 联调，一次成功生成包含 2 页讲义、3 个计算单元（带滑块）和 9 个蓝图演草板元素的三模房间，并直接投递至协作码收件箱。</span>
+            <span data-en>The same evening, a live <code>mastudio-mcp</code> call to <code>https://mastudio.pages.dev</code> successfully created a unified 3-mode room (2-slide notebook, 3-cell calculator with slider, and 9-element blueprint diagram) and delivered it straight to a Collab Code inbox with zero warnings.</span>
+          </p>
+        </section>
+
+        <!-- Chapter 7 -->
+        <section class="chapter" id="ch-7">
+          <div class="chapter-date"><span class="chapter-dot" style="background:var(--ink);"></span><span>RETROSPECTIVE</span></div>
+          <h2>
+            <span data-zh>写在最后：六日迭代沉淀下来的四条信条</span>
+            <span data-en>Closing Notes: Four Principles Earned in Six Days</span>
+          </h2>
+          <ul>
+            <li><span data-zh><strong>离线优先，单文件克制</strong>：无论浏览器 PWA 还是跑在路由器的 <code>7.3 MB</code> Go 二进制，能零第三方依赖就绝不引入重型运行环境。</span><span data-en><strong>Offline-first &amp; dependency-lean</strong>: From browser PWAs to a 7.3 MB static Go binary on OpenWrt, avoid heavy runtime chains wherever stdlib suffices.</span></li>
+            <li><span data-zh><strong>敢于做减法与回滚</strong>：背景虚化不稳定就删干净，触控板手写手感差就整版回滚；宁可少一个按钮，也绝不留一个坏体验。</span><span data-en><strong>Subtract fearlessly</strong>: Unreliable blur or clumsy handwriting gets removed cleanly rather than lingering as broken chrome.</span></li>
+            <li><span data-zh><strong>对细节保持偏执</strong>：同心圆角、数字与中文留白、iOS 首滑翻页、地址栏图标白边、无镜像纸张背面——好用与「趁手」之间的距离，全在这些毫米级的克制里。</span><span data-en><strong>Obsess over tactile craft</strong>: Concentric radii, CJK-number spacing, iOS first-swipe turns, full-bleed favicons, and non-mirrored paper backs separate working tools from beloved instruments.</span></li>
+            <li><span data-zh><strong>真实互操作胜过一切假设</strong>：单测通过不代表浏览器能跑通。用真实 <code>kwikr-protocol.js</code> 对接 Go、用真实 <code>mastudio-mcp</code> 打线上 API、用真机 Safari 验手势，才能把隐形竞态彻底揪出来。</span><span data-en><strong>Test across real boundaries</strong>: Unit tests never catch every integration quirk — running browser JS against compiled Go, live MCP calls against production, and real Safari touch gestures caught the bugs that mattered most.</span></li>
+          </ul>
+          <div class="end-nav">
+            <a class="btn btn-ghost" href="../#works">&larr; <span data-zh>浏览全部作品</span><span data-en>View All Works</span></a>
+            <a class="btn btn-primary" href="https://github.com/psprt" target="_blank" rel="noopener noreferrer">GitHub @psprt</a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>psprt &middot; <span data-zh>开发日志</span><span data-en>Engineering Journal</span></span>
+      <a href="../"><span data-zh>返回主页</span><span data-en>Back to Home</span></a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+      var root = document.documentElement;
+      var mtc = document.getElementById('meta-theme-color');
+      var bar = document.getElementById('read-progress');
+
+      document.getElementById('btn-theme').addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        if (mtc) mtc.setAttribute('content', next === 'dark' ? '#0B0D12' : '#F7F6F2');
+        try { localStorage.setItem('psprt_theme', next); } catch (_) {}
+      });
+      document.getElementById('btn-lang').addEventListener('click', function () {
+        var next = root.getAttribute('data-lang') === 'en' ? 'zh' : 'en';
+        root.setAttribute('data-lang', next);
+        root.lang = next === 'zh' ? 'zh-CN' : 'en';
+        try { localStorage.setItem('psprt_lang', next); } catch (_) {}
+      });
+
+      function onScroll() {
+        var doc = document.documentElement;
+        var max = Math.max(1, doc.scrollHeight - doc.clientHeight);
+        if (bar) bar.style.width = Math.min(100, Math.max(0, (doc.scrollTop / max) * 100)).toFixed(2) + '%';
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      var links = Array.prototype.slice.call(document.querySelectorAll('.toc-link'));
+      var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+      if ('IntersectionObserver' in window && sections.length) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var id = '#' + entry.target.id;
+            links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === id); });
+          });
+        }, { rootMargin: '-22% 0px -65% 0px', threshold: 0 });
+        sections.forEach(function (s) { io.observe(s); });
+      }
+      if (links[0]) links[0].classList.add('active');
+    })();
+  </script>
+</body>
+</html>

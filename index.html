@@ -573,8 +573,69 @@
     }
     .footer-links a:hover { color: var(--ink); }
 
+    /* Editorial Blog / Devlog Card */
+    .blog-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: 32px;
+      align-items: center;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.25s ease;
+    }
+    .blog-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-card-hover);
+      border-color: var(--line-strong);
+    }
+    .blog-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px 16px;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .blog-title {
+      margin: 0;
+      font-size: clamp(20px, 2.5vw, 26px);
+      line-height: 1.28;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .blog-excerpt {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.72;
+      color: var(--muted);
+    }
+    .blog-visual {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 196px;
+    }
+    .blog-visual svg { width: 100%; height: auto; display: block; }
+
     /* Responsive */
     @media (max-width: 900px) {
+      .blog-card {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding: 24px;
+      }
+      .blog-visual { order: -1; min-height: 160px; }
       .hero {
         grid-template-columns: 1fr;
         gap: 32px;
@@ -619,6 +680,9 @@
       <nav class="nav-actions" aria-label="Primary">
         <a class="nav-link hide-sm" href="#works">
           <span data-zh>作品</span><span data-en>Works</span>
+        </a>
+        <a class="nav-link hide-sm" href="#blog">
+          <span data-zh>日志</span><span data-en>Devlog</span>
         </a>
         <a class="nav-link" href="https://github.com/psprt" target="_blank" rel="noopener noreferrer">
           GitHub
@@ -696,8 +760,8 @@
             </div>
             <h3 class="work-title">MaStudio</h3>
             <p class="work-desc">
-              <span data-zh>跨学科符号计算 CAS（精确根式与角度化简）、AP 微积分 BC 旋转体与已知横截面体积、2D/3D 交互绘图（独立 X/Y 轴缩放与渐近线优化）、统计回归、财务会计、可计算笔记本（物理纸张翻页演示模式与连续激光笔）与无限演草画布，支持协作码共享与本地快照。</span>
-              <span data-en>An integrated workbench uniting symbolic CAS (exact radical &amp; degree simplification), AP Calculus BC revolution &amp; cross-section solids, interactive 2D/3D graphing (independent X/Y scaling &amp; crisp asymptotes), statistics, financial modeling, computable notebooks (physical paper-fold presentation mode &amp; continuous laser pointer), an infinite sketch canvas, Collab Code sharing, and local snapshots.</span>
+              <span data-zh>跨学科符号计算 CAS（精确根式与角度化简）、AP 微积分 BC 旋转体与已知横截面体积、2D/3D 交互绘图（独立 X/Y 轴缩放与渐近线优化）、统计回归、财务会计、可计算笔记本（物理纸张翻页演示模式与连续激光笔）与无限演草画布，支持协作码共享、本地快照以及 <strong>三模 AI 文档 API v1.1 / 站内一键导入 / MCP</strong>。</span>
+              <span data-en>An integrated workbench uniting symbolic CAS (exact radical &amp; degree simplification), AP Calculus BC revolution &amp; cross-section solids, interactive 2D/3D graphing (independent X/Y scaling &amp; crisp asymptotes), statistics, financial modeling, computable notebooks (physical paper-fold presentation mode &amp; continuous laser pointer), an infinite sketch canvas, Collab Code sharing, local snapshots, and a <strong>3-mode AI Document API v1.1 / Zero-Gem Import / MCP</strong>.</span>
             </p>
             <div class="chip-row">
               <span class="chip">Symbolic CAS</span>
@@ -793,8 +857,8 @@
             </div>
             <h3 class="work-title">Kwikr</h3>
             <p class="work-desc">
-              <span data-zh>端到端加密的跨平台互联工作台：解耦「互传」与「远程协助」双板块——支持局域网与私有空间文件/文件夹互传、传输历史重发与阅后即焚剪贴板、引用回复消息、多方音视频通话（可缩放无冗余浮窗、自动旋转、打包实时录制与接替投屏）、权限可控写入共享盘、WebDAV/S3 云盘、在线 SSH/SFTP，以及远程协助独占的连续激光指引、对方不可见的悬浮激光窗与 VNC 桌面。</span>
-              <span data-en>An end-to-end encrypted cross-platform workspace cleanly separating Transfer (LAN/Space files, transfer history &amp; resend, burn-after-read clipboard, reply-quoted messages, self-healing multi-party video/voice calls with resizable zero-bar call PiP, bundled A/V+screen recording, share takeover, permission-gated LAN Drive writes, WebDAV/S3 cloud mount, WebSSH + SFTP) from Remote Assist (smooth Catmull-Rom continuous laser trails, viewer-hidden floating Laser PiP, OS laser bridge &amp; VNC desktop).</span>
+              <span data-zh>端到端加密的跨平台互联工作台：解耦「互传」与「远程协助」双板块——支持局域网与私有空间文件/文件夹互传、传输历史重发与阅后即焚剪贴板、引用回复消息、多方音视频通话（可缩放无冗余浮窗、自动旋转、打包实时录制与接替投屏）、权限可控写入共享盘、WebDAV/S3 云盘、在线 SSH/SFTP，远程协助独占的连续激光指引与 VNC 桌面，以及零依赖 Go 边缘节点 <strong><code>kwikr-edge</code></strong>（24×7 共享盘/收件箱、WOL 与选配内置 STUN/TURN）。</span>
+              <span data-en>An end-to-end encrypted cross-platform workspace cleanly separating Transfer (LAN/Space files, transfer history &amp; resend, burn-after-read clipboard, reply-quoted messages, self-healing multi-party video/voice calls with resizable zero-bar call PiP, bundled A/V+screen recording, share takeover, permission-gated LAN Drive writes, WebDAV/S3 cloud mount, WebSSH + SFTP) from Remote Assist (smooth Catmull-Rom continuous laser trails, viewer-hidden floating Laser PiP, OS laser bridge &amp; VNC desktop), plus the zero-dependency Go edge daemon <strong><code>kwikr-edge</code></strong> (24&times;7 Drive/Inbox, WOL &amp; opt-in STUN/TURN).</span>
             </p>
             <div class="chip-row">
               <span class="chip">KTP/1 E2EE</span>
@@ -1303,6 +1367,80 @@
       </div>
     </section>
 
+    <!-- Engineering Journal / Blog Section -->
+    <section class="section" id="blog">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">02 / DEVLOG</div>
+          <h2 class="section-title">
+            <span data-zh>开发日志</span><span data-en>Engineering Journal</span>
+          </h2>
+        </div>
+        <div class="section-count">01 Entry</div>
+      </div>
+
+      <a class="blog-card" href="./blog/2026-12-devlog.html">
+        <div class="work-content">
+          <div class="blog-meta">
+            <span style="display:inline-flex;align-items:center;gap:6px;">
+              <span class="work-dot" style="background:var(--accent-blue);"></span>
+              <span>2026-12-24 &mdash; 12-29</span>
+            </span>
+            <span>&middot;</span>
+            <span><span data-zh>阅读约 8 分钟</span><span data-en>~8 min read</span></span>
+          </div>
+          <h3 class="blog-title">
+            <span data-zh>六日造物志：从硬件计算器模拟器、抗代理 KTP/1 协议到边缘节点与 AI 可写工作台</span>
+            <span data-en>Six Days of Craft: From Hardware Emulators &amp; Proxy-Immune KTP/1 to an OpenWrt Edge Node &amp; AI-Writable Workbench</span>
+          </h3>
+          <p class="blog-excerpt">
+            <span data-zh>按时间轴完整记录 6 个并行项目的版本演进、果断回滚的取舍、真机排障现场（iOS Safari 首滑翻页、三人通话顶端画面、JS&harr;Go 异步 ECDH 竞态），以及最终打通 OpenWrt <code>kwikr-edge</code> 与 MaStudio 三模 AI / MCP 闭环的全过程。</span>
+            <span data-en>A chronological record of six parallel projects — covering deliberate rollbacks, real-device debugging (iOS Safari page-turn, 3-party video layout, JS&harr;Go ECDH race), the 7.3 MB Go OpenWrt edge daemon, and MaStudio's 3-mode AI API + MCP loop.</span>
+          </p>
+          <div class="chip-row">
+            <span class="chip">KTP/1 v4.0</span>
+            <span class="chip">kwikr-edge</span>
+            <span class="chip">MaStudio MCP</span>
+            <span class="chip">InkSheet</span>
+            <span class="chip">ICCore</span>
+          </div>
+          <div class="work-actions" style="margin-top:4px;">
+            <span class="btn btn-primary">
+              <span data-zh>阅读全文</span><span data-en>Read Entry</span>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </span>
+          </div>
+        </div>
+
+        <div class="blog-visual" aria-hidden="true">
+          <svg viewBox="0 0 280 184" fill="none" lang="en">
+            <!-- Vertical editorial timeline spine -->
+            <line x1="34" y1="22" x2="34" y2="162" stroke="var(--line-strong)" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <!-- Node 1 -->
+            <circle cx="34" cy="24" r="5" fill="var(--accent-amber)"/>
+            <text x="52" y="21" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700" fill="var(--ink)">12-24 / 12-25</text>
+            <text x="52" y="34" font-family="system-ui,sans-serif" font-size="10.5" fill="var(--muted)">CASIO fx &amp; TI-Nspire WASM</text>
+            <!-- Node 2 -->
+            <circle cx="34" cy="58" r="5" fill="var(--accent-indigo)"/>
+            <text x="52" y="55" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700" fill="var(--ink)">12-27 / 12-28</text>
+            <text x="52" y="68" font-family="system-ui,sans-serif" font-size="10.5" fill="var(--muted)">ICCore &amp; InkSheet v25 &rarr; v36</text>
+            <!-- Node 3 -->
+            <circle cx="34" cy="92" r="5" fill="var(--accent-emerald)"/>
+            <text x="52" y="89" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700" fill="var(--ink)">12-28 / 12-29</text>
+            <text x="52" y="102" font-family="system-ui,sans-serif" font-size="10.5" fill="var(--muted)">Kwikr v4.4.1 &amp; Paper-Fold Mode</text>
+            <!-- Node 4 -->
+            <circle cx="34" cy="126" r="5" fill="var(--accent-sky)"/>
+            <text x="52" y="123" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700" fill="var(--ink)">12-29 · PM</text>
+            <text x="52" y="136" font-family="system-ui,sans-serif" font-size="10.5" fill="var(--muted)">kwikr-edge (Go + STUN/TURN)</text>
+            <!-- Node 5 -->
+            <circle cx="34" cy="160" r="5" fill="var(--accent-blue)"/>
+            <text x="52" y="157" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700" fill="var(--ink)">12-29 · NIGHT</text>
+            <text x="52" y="170" font-family="system-ui,sans-serif" font-size="10.5" fill="var(--muted)">MaStudio AI API v1.1 + MCP</text>
+          </svg>
+        </div>
+      </a>
+    </section>
+
     <!-- Design Principles -->
     <section class="principles" aria-label="Principles">
       <div class="principle">
@@ -1340,6 +1478,7 @@
         <span style="font-family:var(--mono);font-size:11.5px;font-weight:500;color:var(--muted);">psprt.github.io</span>
       </div>
       <div class="footer-links">
+        <a href="./blog/2026-12-devlog.html"><span data-zh>日志</span><span data-en>Devlog</span></a>
         <a href="https://mastudio.pages.dev/" target="_blank" rel="noopener noreferrer">MaStudio</a>
         <a href="https://kwikr.pages.dev/" target="_blank" rel="noopener noreferrer">Kwikr</a>
         <a href="https://inksheet.pages.dev/" target="_blank" rel="noopener noreferrer">InkSheet</a>
