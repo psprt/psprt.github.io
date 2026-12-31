@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>从一份手搓 demo 到完整个人工作台：二十一天造物记 — psprt</title>
-  <meta name="description" content="2026 年 12 月 9 日至 29 日完整开发纪实：从亲手搓出的数学原型 demo.html 起步，历经 MaStudio、硬件计算器模拟器、InkSheet、ICCore、Kwikr 与 OpenWrt Go 边缘节点，最终以 MaStudio 三模 AI / MCP 闭环汇成同一套个人计算工作台。" />
+  <title>从一份手搓 demo 到完整个人工作台：二十三天造物记 — psprt</title>
+  <meta name="description" content="2026 年 12 月 9 日至 31 日完整开发纪实：从亲手搓出的数学原型 demo.html 起步，历经 MaStudio、硬件计算器模拟器、InkSheet、ICCore、Kwikr 与 OpenWrt Go 边缘节点、AI API / MCP 闭环与精修收口。" />
   <meta name="theme-color" id="meta-theme-color" content="#F7F6F2" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <script>
@@ -615,28 +615,28 @@
 
   <main class="container">
     <section class="article-hero">
-      <div class="eyebrow">DEVLOG &middot; 01 / 2026-12-09 &mdash; 12-29</div>
+      <div class="eyebrow">DEVLOG &middot; 01 / 2026-12-09 &mdash; 12-31</div>
       <h1 class="article-title">
-        <span data-zh>从一份手搓 demo 到完整个人工作台：二十一天造物记</span>
-        <span data-en>From a Hand-Crafted Demo to a Personal Computing Stack: Twenty-One Days of Craft</span>
+        <span data-zh>从一份手搓 demo 到完整个人工作台：二十三天造物记</span>
+        <span data-en>From a Hand-Crafted Demo to a Personal Computing Stack: Twenty-Three Days of Craft</span>
       </h1>
       <p class="article-subtitle">
-        <span data-zh>回头翻完 21 天、横跨数次账号切换的全部对话记录后，我才发现这些看似独立的项目——6 款 Web 器皿、1 个家用路由器 Go 守护进程、1 个零依赖 MCP 服务——从来不是彼此割裂的支线。它们从一份亲手搓出的 <code>demo.html</code> 出发，顺着同一张书桌、同一套网络痛点与同一份美学洁癖生长开来，最终又在 MaStudio 的 AI 闭环里重新汇成一条线。</span>
-        <span data-en>Looking back across 21 days and several seamlessly preserved sessions, these six web apps, a home-router Go daemon, and a zero-dependency MCP server were never scattered side quests. They grew organically out of a single desk — beginning with a hand-crafted <code>demo.html</code> — and eventually converged back into one unified personal computing loop.</span>
+        <span data-zh>回头翻完 23 天、横跨数次账号切换的全部对话记录后，我才发现这些看似独立的项目——6 款 Web 产品、1 个家用路由器 Go 守护进程、1 个零依赖 MCP 服务——从来不是彼此割裂的支线。它们从一份亲手搓出的 <code>demo.html</code> 出发，顺着同一张书桌、同一套网络痛点与同一份美学洁癖生长开来，最终汇成同一套顺手的个人计算系统。</span>
+        <span data-en>Looking back across 23 days and several seamlessly preserved sessions, these six web products, a home-router Go daemon, and a zero-dependency MCP server were never scattered side quests. They grew organically out of a single desk — beginning with a hand-crafted <code>demo.html</code> — and converged into one unified personal computing stack.</span>
       </p>
       <div class="meta-row">
-        <span class="meta-item"><span class="meta-dot"></span><span>2026-12-09 &mdash; 12-29</span></span>
-        <span class="meta-item"><span data-zh>21 天完整脉络</span><span data-en>21-Day Full Arc</span></span>
-        <span class="meta-item"><span data-zh>阅读约 10 分钟</span><span data-en>~10 min read</span></span>
+        <span class="meta-item"><span class="meta-dot"></span><span>2026-12-09 &mdash; 12-31</span></span>
+        <span class="meta-item"><span data-zh>23 天完整脉络</span><span data-en>23-Day Full Arc</span></span>
+        <span class="meta-item"><span data-zh>阅读约 12 分钟</span><span data-en>~12 min read</span></span>
       </div>
       <div class="stat-strip">
         <div class="stat-box">
-          <div class="stat-val"><span data-zh>21 天</span><span data-en>21 Days</span></div>
-          <div class="stat-lbl"><span data-zh>12-09 至 12-29 完整脉络</span><span data-en>Full Dec 9&ndash;29 arc</span></div>
+          <div class="stat-val"><span data-zh>23 天</span><span data-en>23 Days</span></div>
+          <div class="stat-lbl"><span data-zh>12-09 至 12-31 完整脉络</span><span data-en>Full Dec 9&ndash;31 arc</span></div>
         </div>
         <div class="stat-box">
           <div class="stat-val">6 + 2</div>
-          <div class="stat-lbl"><span data-zh>6 款 Web 器皿 + Go 节点 &amp; MCP</span><span data-en>6 Web apps + Go edge &amp; MCP</span></div>
+          <div class="stat-lbl"><span data-zh>Web 产品 + Edge &amp; MCP</span><span data-en>Web Apps + Edge &amp; MCP</span></div>
         </div>
         <div class="stat-box">
           <div class="stat-val">6.44 MiB</div>
@@ -657,7 +657,8 @@
         <a class="toc-link" href="#ch-3"><span class="toc-idx">03</span><span><span data-zh>书桌上的器皿矩阵</span><span data-en>The Study Desk</span></span></a>
         <a class="toc-link" href="#ch-4"><span class="toc-idx">04</span><span><span data-zh>Kwikr 与路由器边缘节点</span><span data-en>Kwikr &amp; kwikr-edge</span></span></a>
         <a class="toc-link" href="#ch-5"><span class="toc-idx">05</span><span><span data-zh>翻页演示与 AI 闭环</span><span data-en>Paper-Fold &amp; AI Loop</span></span></a>
-        <a class="toc-link" href="#ch-6"><span class="toc-idx">06</span><span><span data-zh>汇成一条线</span><span data-en>One Continuous Line</span></span></a>
+        <a class="toc-link" href="#ch-6"><span class="toc-idx">06</span><span><span data-zh>MaStudio 精修收口</span><span data-en>MaStudio Polish</span></span></a>
+        <a class="toc-link" href="#ch-7"><span class="toc-idx">07</span><span><span data-zh>汇成一条线</span><span data-en>One Continuous Line</span></span></a>
       </aside>
 
       <article class="prose">
@@ -669,12 +670,12 @@
             <span data-en>Genesis: HomeLab Networking, Math Typesetting &amp; a Hand-Crafted <code>demo.html</code></span>
           </h2>
           <p>
-            <span data-zh>故事最早其实并不是从浏览器产品开始的。12 月 9 日，起点是一台跑着 Crostini Linux 的 Chromebook 和一套折腾中的家庭网络：研究双 2.5G 迷你主机、OpenWrt 旁路与 <code>transparent proxy</code> 配合 Tailscale 的分流规则，顺手把 IPv6 双栈 AAAA 调通；第二天，又用 Typst 排了一份 IB AA SL 数学练习纸。那时候还没有什么宏大的产品矩阵，只有两个很朴素的念头——<strong>网络能不能安静可靠地把我的设备连在一起</strong>，以及<strong>数学计算与讲义排版能不能不依赖沉重的桌面套件</strong>。</span>
-            <span data-en>The story did not begin with a web product suite. On December 9, it began with a Chromebook running Crostini Linux and a tinkering HomeLab setup: exploring dual-2.5G mini-PCs, OpenWrt routing, <code>transparent proxy</code> alongside Tailscale, and IPv6 AAAA dual-stack tuning. The next day brought Typst-typeset IB AA SL math worksheets. There was no grand roadmap yet — only two quiet wishes: <strong>for my devices to connect without friction</strong>, and <strong>for math computation and writing to feel lighter than bloated desktop suites</strong>.</span>
+            <span data-zh>故事最早其实并不是从浏览器产品开始的。12 月 9 日，起点是一台跑着 Crostini Linux 的 Chromebook 和一套折腾中的家庭网络：研究双 2.5G 迷你主机、OpenWrt 旁路透明代理与 Tailscale 的分流规则，顺手把 IPv6 双栈 AAAA 调通；第二天，又用 Typst 排了一份 IB AA SL 数学练习纸。那时候还没有什么宏大的产品矩阵，只有两个很朴素的念头——<strong>网络能不能安静可靠地把我的设备连在一起</strong>，以及<strong>数学计算与讲义排版能不能不依赖沉重的桌面套件</strong>。</span>
+            <span data-en>The story did not begin with a web product suite. On December 9, it began with a Chromebook running Crostini Linux and a tinkering HomeLab setup: exploring dual-2.5G mini-PCs, OpenWrt transparent proxy routing alongside Tailscale, and IPv6 AAAA dual-stack tuning. The next day brought Typst-typeset IB AA SL math worksheets. There was no grand roadmap yet — only two quiet wishes: <strong>for my devices to connect without friction</strong>, and <strong>for math computation and writing to feel lighter than bloated desktop suites</strong>.</span>
           </p>
           <p>
-            <span data-zh>真正点燃整条软件线的火星，落在 12 月 12 日。那一天，我把自己亲手搓出来的一份单文件原型 <code>demo.html</code> 交出来继续打磨——它原本只是一个粗糙却直觉极好的数学演算网页，却成了整个 <strong>MaStudio</strong> 乃至整个 psprt 生态的第一块基石。而前两天折腾 <code>transparent proxy</code>、TUN 与 Fake-IP 时埋下的「局域网总被代理搅乱」的痛点，则安静地伏在草丛里，等两周后才破土长成 <strong>Kwikr</strong>。</span>
-            <span data-en>The spark that ignited everything else landed on December 12. That day, I brought forward a hand-crafted single-file prototype — <code>demo.html</code> — to refine further. It started as a rough yet intuitive math scratchpad, and quietly became the first cornerstone of <strong>MaStudio</strong> and the entire psprt ecosystem. Meanwhile, the friction of <code>transparent proxy</code>, TUN, and Fake-IP breaking ordinary LAN tools waited quietly in the background until it erupted two weeks later as <strong>Kwikr</strong>.</span>
+            <span data-zh>真正点燃整条软件线的火星，落在 12 月 12 日。那一天，我把自己亲手搓出来的一份单文件原型 <code>demo.html</code> 交出来继续打磨——它原本只是一个粗糙却直觉极好的数学演算网页，却成了整个 <strong>MaStudio</strong> 乃至整个 psprt 生态的第一块基石。而前两天折腾透明代理、TUN 与 Fake-IP 时埋下的「局域网总被代理搅乱」的痛点，则安静地伏在草丛里，等两周后才破土长成 <strong>Kwikr</strong>。</span>
+            <span data-en>The spark that ignited everything else landed on December 12. That day, I brought forward a hand-crafted single-file prototype — <code>demo.html</code> — to refine further. It started as a rough yet intuitive math scratchpad, and quietly became the first cornerstone of <strong>MaStudio</strong> and the entire psprt ecosystem. Meanwhile, the friction of transparent proxies, TUN, and Fake-IP breaking ordinary LAN tools waited quietly in the background until it erupted two weeks later as <strong>Kwikr</strong>.</span>
           </p>
           <blockquote class="epigraph">
             <span data-zh>好的个人软件往往不是从 PRD 开始的，而是从一个你明天上课或今晚写稿时就真的想打开的小文件开始的。</span>
@@ -745,8 +746,8 @@
             <span data-en>The Bridge: Proxy-Immune Kwikr &amp; Stepping onto the Home Router with <code>kwikr-edge</code></span>
           </h2>
           <p>
-            <span data-zh>桌面工具越齐整，跨设备流转就越频繁——Chromebook、Mac、iPad 与 iPhone 之间传稿子、投屏讲解、远程画激光笔、开三方视频。12 月 9 日埋下的那个网络痛点此刻终于迎面撞上来：开了 <code>transparent proxy</code> + TUN + Fake-IP 后，常见的局域网互传工具要么找不到彼此，要么在直连与中继之间疯狂横跳。</span>
-            <span data-en>As the desk filled out, work bounced constantly across Chromebook, Mac, iPad, and iPhone — sending drafts, sharing screens, pointing with a laser, hopping onto three-party calls. That December 9 networking pain returned head-on: under <code>transparent proxy</code>, TUN, and Fake-IP, ordinary LAN tools either failed to discover peers or thrashed between direct and relay links.</span>
+            <span data-zh>桌面工具越齐整，跨设备流转就越频繁——Chromebook、Mac、iPad 与 iPhone 之间传稿子、投屏讲解、远程画激光笔、开三方视频。12 月 9 日埋下的那个网络痛点此刻终于迎面撞上来：开了透明代理内核 + TUN + Fake-IP 后，常见的局域网互传工具要么找不到彼此，要么在直连与中继之间疯狂横跳。</span>
+            <span data-en>As the desk filled out, work bounced constantly across Chromebook, Mac, iPad, and iPhone — sending drafts, sharing screens, pointing with a laser, hopping onto three-party calls. That December 9 networking pain returned head-on: under a transparent proxy core, TUN, and Fake-IP, ordinary LAN tools either failed to discover peers or thrashed between direct and relay links.</span>
           </p>
           <p>
             <span data-zh>于是 <strong>Kwikr</strong> 在 12 月 25 日应运而生。底层是专为对抗复杂代理环境打造的端到端加密协议 <strong>KTP/1</strong>，并特意从 <code>workers.dev</code> 迁到直连更稳的 <code>pages.dev</code>。随后的四天（从本地测试一路迭代至首个正式版 <code>v1.0.0</code>）几乎是一场真机排障马拉松：彻底删掉不稳定的背景虚化源码，攻克 iPad 横屏投屏 90&deg; 旋转与移动端 PiP 卡死，把卡顿折线激光升级为连续顺滑的 Catmull-Rom 曲线并隐藏协助端视角的悬浮窗，用 <code>deviceId</code> 唯一性去重终结中继/直连重影，揪出三人通话中「永远是顶部那格黑屏、拖拽一次就恢复」的 UI 渲染 Bug，全量重绘扁平 SVG 图标，并加入音视频+屏幕打包录制、需对方授权的 LAN 盘写入，以及 <strong>5 分钟</strong>阅后即焚剪贴板。</span>
@@ -794,20 +795,37 @@
 
         <!-- Chapter 6 -->
         <section class="chapter" id="ch-6">
+          <div class="chapter-date"><span class="chapter-dot" style="background:var(--accent-blue);"></span><span>2026-12-30 &mdash; 12-31</span></div>
+          <h2>
+            <span data-zh>精修：MaStudio 去冗余、修本质与全面收口</span>
+            <span data-en>Polish: Subtractive Craft &amp; Precision Refinements in MaStudio</span>
+          </h2>
+          <p>
+            <span data-zh>年底最后两天，我们给 <strong>MaStudio</strong> 做了一场彻底的「去冗余、修本质」收口：删净鸡肋语音源码与重复的「极值」工具栏按钮，砍掉失败的多引擎切换回归单一高精度本地手写引擎，把自然语言解析升级为双语 v2、补齐 501 条函数的随机示例池与全量快捷键，修掉化学 <code>limitingReagent</code> 三参数简写、裸 <code>\ce{}</code>/<code>\pu{}</code> 渲染，并用包络范围锁轴彻底治好了滑块调参时坐标轴跟着乱伸缩的毛病。</span>
+            <span data-en>Over the final two days of the year, <strong>MaStudio</strong> received a thorough subtractive polish: removing unused voice input and the duplicate extrema toolbar button, consolidating handwriting back to one accurate local engine, upgrading bilingual natural-language parsing, completing 501 randomized command example pools and shortcuts, fixing 3-arg <code>limitingReagent</code> and bare <code>\ce{}</code>/<code>\pu{}</code> rendering, and locking slider plot axes via envelope precomputation.</span>
+          </p>
+          <p>
+            <span data-zh>紧接着又做了一轮图标一致性清扫：补齐扁平单色 SVG 的 <code>stepPrev</code>、<code>stepNext</code>、<code>skipStart</code> 等播放与控制图标，彻底替换掉画板代数栏与滑块动画条里最后一批残留的 Unicode 拟物符号，让整套三模工作台在深浅主题和跨操作系统下都保持同一份安静锋利的视觉质感。</span>
+            <span data-en>A final iconography sweep followed, adding flat monochrome SVG <code>stepPrev</code>, <code>stepNext</code>, and <code>skipStart</code> icons and replacing the last stray Unicode/skeuomorphic playback symbols in the canvas algebra bar and slider docks — keeping all three workspace modes visually crisp and uniform across operating systems and themes.</span>
+          </p>
+        </section>
+
+        <!-- Chapter 7 -->
+        <section class="chapter" id="ch-7">
           <div class="chapter-date"><span class="chapter-dot" style="background:var(--ink);"></span><span>EPILOGUE &middot; ONE SYSTEM</span></div>
           <h2>
             <span data-zh>尾声：汇成一条线</span>
             <span data-en>Epilogue: One Continuous Line</span>
           </h2>
           <p>
-            <span data-zh>把这二十一天摊开在纸上再看，脉络其实清澈得很：最初那份手搓 <code>demo.html</code> 决定了「轻量、离线、好看」的底层基因；围绕书桌长出的模拟器、PDF 批注与研究平台补齐了内容器皿；为了在复杂代理网络下自由流转而诞生的 Kwikr 一路延伸到家里的 OpenWrt 路由器，变成了 24&times;7 在线的私有边缘层；而最终的 AI API 与 MCP 又回过头来，让灵感可以直接落进那间 6 位协作码打开的工作台。它们不是散落的六个仓，而是<strong>同一套顺手的个人计算系统</strong>。</span>
-            <span data-en>Laid out on one sheet, the twenty-one days read remarkably clearly. The hand-crafted <code>demo.html</code> set the DNA (light, offline-first, quiet craft). The calculators, PDF studio, and curriculum hub rounded out the desk. Kwikr stepped past proxy pain and down onto the home OpenWrt router as a 24&times;7 private edge layer. And MaStudio&rsquo;s AI API + MCP closed the top loop — letting ideas land straight inside a room unlocked by a 6-char code. Not six scattered repos, but <strong>one coherent personal computing stack</strong>.</span>
+            <span data-zh>把这二十三天摊开在纸上再看，脉络其实清澈得很：最初那份手搓 <code>demo.html</code> 决定了「轻量、离线、克制」的底层基因；围绕书桌长出的模拟器、PDF 批注与研究平台补齐了内容器皿；为了在复杂代理网络下自由流转而诞生的 <strong>Kwikr</strong> 一路延伸出 24&times;7 在线的 <code>kwikr-edge</code> 守护进程；而最终的 AI API、MCP 与年底精修收口又回过头来，让灵感可以直接落进那间 6 位协作码打开的工作台。它们不是散落的六个仓，而是<strong>同一套顺手的个人计算系统</strong>。</span>
+            <span data-en>Laid out on one sheet, the twenty-three days read remarkably clearly. The hand-crafted <code>demo.html</code> set the DNA (light, offline-first, quiet craft). The calculators, PDF studio, and curriculum hub rounded out the desk. <strong>Kwikr</strong> stepped past proxy friction with its 24&times;7 <code>kwikr-edge</code> daemon. And MaStudio&rsquo;s AI API, MCP, and year-end polish closed the top loop — letting ideas land straight inside a room unlocked by a 6-char code. Not six scattered repos, but <strong>one coherent personal computing stack</strong>.</span>
           </p>
 
           <!-- Inline Convergence Architecture Diagram (Theme-aware SVG) -->
           <div class="diagram-card" aria-label="Ecosystem convergence diagram">
             <div class="diagram-inner">
-              <svg viewBox="0 0 680 192" fill="none" role="img" aria-label="21-day ecosystem convergence flow from demo.html to MaStudio AI API and MCP">
+              <svg viewBox="0 0 680 192" fill="none" role="img" aria-label="23-day ecosystem convergence flow from demo.html to MaStudio AI API and MCP">
                 <!-- Connector paths -->
                 <path d="M126 96 L158 96" stroke="var(--line-strong)" stroke-width="1.6"/>
                 <path d="M266 96 C284 96 286 42 304 42" stroke="var(--line-strong)" stroke-width="1.5"/>
@@ -847,9 +865,9 @@
 
                 <!-- Node 4: Craft convergence -->
                 <rect x="468" y="64" width="90" height="64" rx="12" fill="var(--card)" stroke="var(--accent-sky)" stroke-width="1.5"/>
-                <text x="513" y="84" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="700" fill="var(--muted)">12-28 / 29</text>
-                <text x="513" y="102" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--ink)">Paper-Fold</text>
-                <text x="513" y="116" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="var(--muted)">&amp; Craft Unify</text>
+                <text x="513" y="84" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="700" fill="var(--muted)">12-28 / 31</text>
+                <text x="513" y="102" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="var(--ink)">Paper-Fold &amp;</text>
+                <text x="513" y="116" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="var(--muted)">Flat SVG Polish</text>
 
                 <!-- Node 5: AI Loop -->
                 <rect x="576" y="60" width="92" height="72" rx="12" fill="var(--card)" stroke="var(--accent-blue)" stroke-width="1.8"/>
@@ -901,6 +919,11 @@
                   <td class="col-date">12-28 &mdash; 12-29</td>
                   <td>MaStudio Paper-Fold / API v1.1 / MCP</td>
                   <td><span data-zh>物理翻页演示成型，零迁移打通普通 AI 导入与 Agent MCP 闭环</span><span data-en>Paper-fold presentation &amp; zero-migration AI Import + MCP loop</span></td>
+                </tr>
+                <tr>
+                  <td class="col-date">12-30 &mdash; 12-31</td>
+                  <td>MaStudio Polish</td>
+                  <td><span data-zh>去冗余收口：移除语音与重复按钮，回归单手写引擎，补齐 501 示例、裸 <code>\ce</code>/<code>\pu</code>、锁轴滑块与全量扁平 SVG 图标</span><span data-en>Subtractive polish: single handwriting engine, 501 example pools, bare <code>\ce</code>/<code>\pu</code>, locked slider axes &amp; flat SVG icons</span></td>
                 </tr>
               </tbody>
             </table>
