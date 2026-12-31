@@ -964,8 +964,8 @@
             </div>
             <h3 class="work-title">Kwik</h3>
             <p class="work-desc">
-              <span data-zh>面向自托管环境与 AI 工作流的纯 Go 可编程网络工作台：内建实时可观测接口（SSE 事件流、Prometheus 指标与终端仪表盘 <code>kwik top</code>）、网关模式与配置热重载、自然语言规则编译、AI Agent 出口沙箱与 MCP 控制面，并通过 <strong><code>KTP/1</code></strong> 打通私有远程互联，同步提供无界面 CLI、桌面端 GUI 与 Android 客户端。</span>
-              <span data-en>A self-hosted pure-Go programmable network workbench built for observability and AI workflows: live metrics &amp; diagnostics (SSE event stream, Prometheus endpoint &amp; <code>kwik top</code> TUI), Gateway Mode with atomic hot-reload, natural-language policy rules, an AI Agent egress sandbox with MCP control plane, and <strong><code>KTP/1</code></strong> private remote access — shipping as pure CLI, Desktop GUI, and Android APK.</span>
+              <span data-zh>面向自托管环境与 AI 工作流的纯 Go 可编程网络工作台：内建实时可观测接口（SSE 事件流、Prometheus 指标与 <code>kwik top</code> / <code>kwik bench</code>）、运行时多出站模式切换、Linux 零拷贝 <code>REDIRECT/TPROXY</code> 与自适应 <code>nftables/iptables</code> 路由排除（兼容 OpenWrt 21）、RFC 7323 高吞吐双栈 TUN、AI Agent 出口沙箱与 MCP 控制面，以及 <strong><code>KTP/1</code></strong> 私有互联，提供无界面 CLI、桌面 GUI、分架构 Android APK 与 7 架构 OpenWrt 安装包。</span>
+              <span data-en>A self-hosted pure-Go programmable network workbench: live telemetry (SSE, Prometheus, <code>kwik top</code> &amp; <code>kwik bench</code>), runtime outbound modes, Linux zero-copy <code>REDIRECT/TPROXY</code> with adaptive <code>nftables/iptables</code> auto-firewall (incl. OpenWrt 21), RFC 7323 dual-stack TUN, AI Agent egress sandbox with MCP control plane, and <strong><code>KTP/1</code></strong> private networking — shipping as CLI, Desktop GUI, ABI-split Android APKs, and 7-arch OpenWrt packages.</span>
             </p>
             <div class="chip-row">
               <span class="chip">Pure Go</span>
@@ -989,7 +989,16 @@
               <circle cx="24" cy="22" r="3" fill="var(--line-strong)"/>
               <circle cx="35" cy="22" r="3" fill="var(--line-strong)"/>
               <circle cx="46" cy="22" r="3" fill="var(--line-strong)"/>
-              <text x="64" y="25.5" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="var(--muted)">kwik top — observability &amp; KTP/1</text>
+              <!-- Hex Gateway mini brand mark -->
+              <g transform="translate(56,12) scale(0.156)">
+                <rect width="128" height="128" rx="28" fill="#12151C"/>
+                <path d="M64 22L100 43V85L64 106L28 85V43L64 22Z" stroke="rgba(242,244,248,0.28)" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M64 22L100 43V64" stroke="#38BDF8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M64 106L28 85V64" stroke="#F2F4F8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M44 76L84 52" stroke="#F2F4F8" stroke-width="8" stroke-linecap="round"/>
+                <circle cx="64" cy="64" r="11" fill="#10B981" stroke="#12151C" stroke-width="4"/>
+              </g>
+              <text x="82" y="25.5" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="var(--muted)">kwik top — observability &amp; KTP/1</text>
               <rect x="298" y="13.5" width="104" height="17" rx="8.5" fill="rgba(217,119,6,0.13)" stroke="rgba(217,119,6,0.34)" stroke-width="0.9"/>
               <circle cx="309" cy="22" r="2.6" fill="var(--accent-amber)"/>
               <text x="316.5" y="25" font-family="ui-monospace,Consolas,monospace" font-size="7.8" font-weight="600" fill="var(--accent-amber)">v0.6.1 · Pure Go</text>
@@ -1028,18 +1037,18 @@
               <!-- Platform & capability pills -->
               <g font-family="ui-monospace,Consolas,monospace" font-size="8.6" font-weight="600" fill="var(--ink-2)" text-anchor="middle">
                 <rect x="20" y="184" width="118" height="21" rx="6.5" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
-                <text x="79" y="197.5">CLI · 6 Targets</text>
+                <text x="79" y="197.5">OpenWrt 7-Arch</text>
                 <rect x="151" y="184" width="118" height="21" rx="6.5" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
                 <text x="210" y="197.5">Desktop GUI</text>
                 <rect x="282" y="184" width="118" height="21" rx="6.5" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
-                <text x="341" y="197.5">Android APK</text>
+                <text x="341" y="197.5">ABI-Split APK</text>
 
                 <rect x="20" y="212" width="118" height="21" rx="6.5" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
-                <text x="79" y="225.5">Gateway Mode</text>
+                <text x="79" y="225.5">TPROXY / splice</text>
                 <rect x="151" y="212" width="118" height="21" rx="6.5" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
-                <text x="210" y="225.5">NL Rule Engine</text>
+                <text x="210" y="225.5">Outbound Modes</text>
                 <rect x="282" y="212" width="118" height="21" rx="6.5" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
-                <text x="341" y="225.5">Kwikr Board</text>
+                <text x="341" y="225.5">RFC 7323 TUN</text>
               </g>
             </svg>
           </div>
