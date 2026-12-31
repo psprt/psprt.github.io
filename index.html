@@ -441,7 +441,19 @@
       font-weight: 700;
       letter-spacing: -0.025em;
       line-height: 1.2;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
     }
+    .work-brand-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 6.5px;
+      flex-shrink: 0;
+      display: block;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+    }
+    .work-card.featured .work-brand-icon { width: 26px; height: 26px; border-radius: 7px; }
     .work-card.featured .work-title { font-size: 28px; }
     .work-desc {
       margin: 0;
@@ -758,7 +770,7 @@
               <span class="work-dot" style="background:var(--accent-blue);"></span>
               <span>01 &middot; Workbench</span>
             </div>
-            <h3 class="work-title">MaStudio</h3>
+            <h3 class="work-title"><svg class="work-brand-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="icoMsBg" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#131f29"/><stop offset="100%" stop-color="#1a2d38"/></linearGradient><linearGradient id="icoMsFg" x1="7" y1="9" x2="25" y2="23" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#5eead4"/><stop offset="100%" stop-color="#7dd3fc"/></linearGradient></defs><rect width="32" height="32" fill="url(#icoMsBg)"/><path d="M8.5 22.8V10L16 18.2L23.5 10V22.8" stroke="url(#icoMsFg)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>MaStudio</h3>
             <p class="work-desc">
               <span data-zh>跨学科符号计算 CAS（精确根式与角度化简）、AP 微积分 BC 旋转体与已知横截面体积、2D/3D 交互绘图（独立 X/Y 轴缩放、滑块包络锁轴与渐近线优化）、统计回归、财务会计、可计算笔记本（物理纸张翻页演示模式、裸 <code>\ce</code>/<code>\pu</code> 化学渲染与连续激光笔）、单引擎本地手写识别、双语自然语言解析与无限演草画布，支持协作码共享、本地快照以及 <strong>三模 AI 文档 API v1.1 / 站内一键导入 / MCP</strong>。</span>
               <span data-en>An integrated workbench uniting symbolic CAS (exact radical &amp; degree simplification), AP Calculus BC revolution &amp; cross-section solids, interactive 2D/3D graphing (independent X/Y scaling, envelope-locked sliders &amp; crisp asymptotes), statistics, financial modeling, computable notebooks (physical paper-fold presentation mode, bare <code>\ce</code>/<code>\pu</code> rendering &amp; continuous laser pointer), a single local HWR engine, bilingual NL parser, an infinite sketch canvas, Collab Code sharing, local snapshots, and a <strong>3-mode AI Document API v1.1 / Zero-Gem Import / MCP</strong>.</span>
@@ -858,7 +870,7 @@
               <span class="work-dot" style="background:var(--accent-emerald);"></span>
               <span>02 &middot; Workspace</span>
             </div>
-            <h3 class="work-title">Kwikr</h3>
+            <h3 class="work-title"><svg class="work-brand-icon" viewBox="0 0 128 128" fill="none" aria-hidden="true"><rect width="128" height="128" fill="#12151C"/><path d="M32 64h64" stroke="rgba(255,255,255,0.22)" stroke-width="3" stroke-dasharray="4 6"/><path d="M26 78L54 50M54 50H36M54 50v18" stroke="#F2F4F8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M102 50L74 78M74 78h18M74 78V60" stroke="#38BDF8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="64" cy="64" r="6" fill="#10B981"/></svg>Kwikr</h3>
             <p class="work-desc">
               <span data-zh>端到端加密的跨平台互联工作台（互传 / 共享盘 / 云盘 / SSH / 协助 / 边缘 / 面板七大视图）：支持局域网与私有空间文件互传、剪贴板<strong>图片与文字</strong>直发（支持 <code>Ctrl/⌘+V</code> 截图预览与阅后即焚）、多方音视频通话与实时录制、权限可控共享盘、WebDAV/S3 云盘、在线 SSH/SFTP、远程协助连续激光指引与 VNC 桌面，内建实时<strong>控制面板</strong>，并配套零依赖 Go 边缘节点 <strong><code>kwikr-edge</code></strong>。</span>
               <span data-en>An end-to-end encrypted cross-platform workspace across seven tabs (Transfer, LAN Drive, Cloud, SSH, Assist, Edge, and Board): LAN/Space files, direct clipboard <strong>image &amp; text</strong> sending (<code>Ctrl/⌘+V</code> paste preview &amp; burn-after-read), self-healing multi-party calls with recording, permission-gated LAN Drive writes, WebDAV/S3, WebSSH + SFTP, Remote Assist with continuous Catmull-Rom laser trails &amp; VNC, a built-in <strong>Control Board</strong>, and the zero-dependency Go edge daemon <strong><code>kwikr-edge</code></strong>.</span>
@@ -962,7 +974,7 @@
               <span class="work-dot" style="background:var(--accent-amber);"></span>
               <span>03 &middot; Network Workbench</span>
             </div>
-            <h3 class="work-title">Kwik</h3>
+            <h3 class="work-title"><svg class="work-brand-icon" viewBox="0 0 128 128" fill="none" aria-hidden="true"><rect width="128" height="128" fill="#12151C"/><path d="M64 22L100 43V85L64 106L28 85V43L64 22Z" stroke="rgba(242,244,248,0.24)" stroke-width="3.5" stroke-linejoin="round"/><path d="M64 22L100 43V64" stroke="#38BDF8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M64 106L28 85V64" stroke="#F2F4F8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 76L84 52" stroke="#F2F4F8" stroke-width="7" stroke-linecap="round"/><circle cx="64" cy="64" r="10" fill="#10B981" stroke="#12151C" stroke-width="3.5"/></svg>Kwik</h3>
             <p class="work-desc">
               <span data-zh>面向自托管环境与 AI 工作流的纯 Go 可编程网络工作台：内建实时可观测接口（SSE 事件流、Prometheus 指标与 <code>kwik top</code> / <code>kwik bench</code>）、运行时多出站模式切换、Linux 零拷贝 <code>REDIRECT/TPROXY</code> 与自适应 <code>nftables/iptables</code> 路由排除（兼容 OpenWrt 21）、RFC 7323 高吞吐双栈 TUN、AI Agent 出口沙箱与 MCP 控制面，以及 <strong><code>KTP/1</code></strong> 私有互联，提供无界面 CLI、桌面 GUI、分架构 Android APK 与 7 架构 OpenWrt 安装包。</span>
               <span data-en>A self-hosted pure-Go programmable network workbench: live telemetry (SSE, Prometheus, <code>kwik top</code> &amp; <code>kwik bench</code>), runtime outbound modes, Linux zero-copy <code>REDIRECT/TPROXY</code> with adaptive <code>nftables/iptables</code> auto-firewall (incl. OpenWrt 21), RFC 7323 dual-stack TUN, AI Agent egress sandbox with MCP control plane, and <strong><code>KTP/1</code></strong> private networking — shipping as CLI, Desktop GUI, ABI-split Android APKs, and 7-arch OpenWrt packages.</span>
@@ -989,16 +1001,7 @@
               <circle cx="24" cy="22" r="3" fill="var(--line-strong)"/>
               <circle cx="35" cy="22" r="3" fill="var(--line-strong)"/>
               <circle cx="46" cy="22" r="3" fill="var(--line-strong)"/>
-              <!-- Hex Gateway mini brand mark -->
-              <g transform="translate(56,12) scale(0.156)">
-                <rect width="128" height="128" rx="28" fill="#12151C"/>
-                <path d="M64 22L100 43V85L64 106L28 85V43L64 22Z" stroke="rgba(242,244,248,0.28)" stroke-width="5" stroke-linejoin="round"/>
-                <path d="M64 22L100 43V64" stroke="#38BDF8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M64 106L28 85V64" stroke="#F2F4F8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M44 76L84 52" stroke="#F2F4F8" stroke-width="8" stroke-linecap="round"/>
-                <circle cx="64" cy="64" r="11" fill="#10B981" stroke="#12151C" stroke-width="4"/>
-              </g>
-              <text x="82" y="25.5" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="var(--muted)">kwik top — observability &amp; KTP/1</text>
+              <text x="64" y="25.5" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="var(--muted)">kwik top — observability &amp; KTP/1</text>
               <rect x="298" y="13.5" width="104" height="17" rx="8.5" fill="rgba(217,119,6,0.13)" stroke="rgba(217,119,6,0.34)" stroke-width="0.9"/>
               <circle cx="309" cy="22" r="2.6" fill="var(--accent-amber)"/>
               <text x="316.5" y="25" font-family="ui-monospace,Consolas,monospace" font-size="7.8" font-weight="600" fill="var(--accent-amber)">v0.6.1 · Pure Go</text>
@@ -1061,7 +1064,7 @@
               <span class="work-dot" style="background:var(--accent-indigo);"></span>
               <span>04 &middot; Studio</span>
             </div>
-            <h3 class="work-title">InkSheet</h3>
+            <h3 class="work-title"><svg class="work-brand-icon" viewBox="0 0 128 128" fill="none" aria-hidden="true"><rect width="128" height="128" fill="#15171C"/><rect x="24" y="20" width="60" height="86" rx="10" fill="#FFFFFF"/><rect x="35" y="34" width="38" height="6" rx="3" fill="#E2E8F0"/><path d="M35 50h30M35 61h24" stroke="#CBD5E1" stroke-width="4.5" stroke-linecap="round"/><rect x="35" y="69" width="31" height="7.5" rx="3" fill="#FACC15" opacity="0.62"/><path d="M34 90c6 0 9-5 15-5s6 5 12 5" stroke="#10B981" stroke-width="4.5" stroke-linecap="round"/><g transform="translate(61 88) rotate(-45)"><path d="M0 0 L15 -8.5 L61 -8.5 Q66 -8.5 66 -3.5 L66 3.5 Q66 8.5 61 8.5 L15 8.5 Z" stroke="#15171C" stroke-width="5" stroke-linejoin="round" fill="#15171C"/><polygon points="0,0 15,-7.5 15,7.5" fill="#F1F5F9"/><polygon points="0,0 7,-3.5 7,3.5" fill="#10B981"/><rect x="15" y="-7.5" width="37" height="7.5" fill="#38BDF8"/><rect x="15" y="0" width="37" height="7.5" fill="#0284C7"/><rect x="52" y="-7.5" width="4.5" height="15" fill="#E2E8F0"/><path d="M56.5 -7.5 H61.5 Q65 -7.5 65 -4 V4 Q65 7.5 61.5 7.5 H56.5 Z" fill="#0F172A"/></g></svg>InkSheet</h3>
             <p class="work-desc">
               <span data-zh>零上传本地优先的 PDF 阅读、矢量涂鸦与图片编辑工作室：单页 / 双页对开 / 多页网格视图、原生段落就地改字、审阅批注标记与 Markdown 报告导出、不可逆永久脱敏、双 PDF 视觉与文本对比、全画布页面整理与书签搜索、零闪烁双缓冲缩放、自由裁切与统一尺寸、Edge 神经双语对照翻译，以及 PDF ↔ Word / PPT / Excel / Markdown / HTML / RTF 互转。</span>
               <span data-en>A zero-upload, offline-first PDF reader, vector ink, review &amp; image studio featuring Single / Spread / Multi-Page Grid views, in-place PDF paragraph text editing, numbered review comments &amp; Markdown summaries, true permanent redaction, side-by-side PDF visual &amp; text compare, full-canvas page organizer with outline &amp; search, zero-flash focal zoom, crop &amp; unify sizes, Edge Neural side-by-side translation, and client-side PDF ↔ Office / Markdown / HTML / RTF conversion.</span>
@@ -1187,7 +1190,7 @@
               <span class="work-dot" style="background:var(--accent-sky);"></span>
               <span>05 &middot; Academic</span>
             </div>
-            <h3 class="work-title">ICCore</h3>
+            <h3 class="work-title"><svg class="work-brand-icon" viewBox="0 0 128 128" fill="none" aria-hidden="true"><rect width="128" height="128" fill="#15171E"/><rect x="10" y="10" width="108" height="108" rx="22" stroke="#F6F3EC" stroke-opacity="0.16" stroke-width="1.5"/><path d="M106.2 51.6 A44.5 44.5 0 0 1 106.6 82.0" stroke="#76A891" stroke-width="2.7" stroke-linecap="round" stroke-opacity="0.8"/><path d="M27.5 40h18v4.6h-5.3v38.8h5.3V88h-18v-4.6h5.3V44.6h-5.3V40Z" fill="#F6F3EC"/><path d="M89.0 51.4 A19.6 19.6 0 1 0 89.0 76.6" stroke="#F6F3EC" stroke-width="8.8" stroke-linecap="round"/><circle cx="95" cy="34" r="6.6" fill="#D95B3B"/></svg>ICCore</h3>
             <p class="work-desc">
               <span data-zh>跨课程学术研究工作台（International Curriculum Core），覆盖 IB DP、A-Level / EPQ / IPQ、AP Capstone 与 IGCSE / MYP：150 个选题蓝图、26 篇四环节精析范文、20 + 36 示范数据与开源仓储（含 OEIS、LMFDB、SNAP 等数学网络库）、12 个文献检索渠道、8 类方法选型、12 道口试答辩框架与 6 大分析引擎。</span>
               <span data-en>Cross-curriculum academic studio for IB DP, A-Level/EPQ/IPQ, AP Capstone &amp; IGCSE/MYP: 150 topic blueprints, 26 four-stage dissected exemplars, 20 + 36 demo datasets &amp; open repositories (incl. OEIS, LMFDB, SNAP), 12 literature channels, 8 method guides, 12 viva defense frameworks &amp; 6 analysis engines.</span>
@@ -1359,7 +1362,7 @@
               <span class="work-dot" style="background:var(--accent-sky);"></span>
               <span>06 &middot; Emulator</span>
             </div>
-            <h3 class="work-title">CASIO fx</h3>
+            <h3 class="work-title"><svg class="work-brand-icon" viewBox="0 0 128 128" fill="none" aria-hidden="true"><defs><linearGradient id="icoCasioBg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#2a303c"/><stop offset="100%" stop-color="#131720"/></linearGradient><linearGradient id="icoCasioLcd" x1="18" y1="24" x2="110" y2="56" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#d4dfd2"/><stop offset="100%" stop-color="#bcc9ba"/></linearGradient></defs><rect width="128" height="128" fill="url(#icoCasioBg)"/><rect x="66" y="10" width="44" height="8" rx="3" fill="#2d1e1c" stroke="#475569" stroke-width="1"/><rect x="16" y="24" width="96" height="33" rx="6" fill="#0c1017"/><rect x="20" y="28" width="88" height="25" rx="4" fill="url(#icoCasioLcd)"/><text x="64" y="46" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="14.5" font-weight="700" fill="#1e345a">fx-991</text><circle cx="29" cy="74" r="7.5" fill="#2563eb"/><circle cx="52" cy="74" r="7.5" fill="#374151"/><circle cx="75" cy="74" r="7.5" fill="#374151"/><circle cx="98" cy="74" r="7.5" fill="#374151"/><rect x="19" y="90" width="21" height="12" rx="6" fill="#4b5563"/><rect x="46" y="90" width="21" height="12" rx="6" fill="#4b5563"/><rect x="73" y="90" width="36" height="12" rx="6" fill="#64748b"/><rect x="19" y="108" width="21" height="12" rx="6" fill="#4b5563"/><rect x="46" y="108" width="21" height="12" rx="6" fill="#4b5563"/><rect x="73" y="108" width="36" height="12" rx="6" fill="#cbd5e1"/></svg>CASIO fx</h3>
             <p class="work-desc">
               <span data-zh>内置 6 款经典实机 ROM（ClassWiz II / ClassWiz I / ES PLUS），统一矢量按键丝印与全面屏体验，支持自由切换型号与快照存档。</span>
               <span data-en>Six genuine calculator ROMs across ClassWiz II, ClassWiz I, and ES PLUS — featuring crisp vector key legends, instant model switching, and snapshots.</span>
@@ -1449,7 +1452,7 @@
               <span class="work-dot" style="background:var(--accent-amber);"></span>
               <span>07 &middot; Emulator</span>
             </div>
-            <h3 class="work-title">TI-Nspire CX CAS</h3>
+            <h3 class="work-title"><svg class="work-brand-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="icoTiBg" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#101826"/><stop offset="100%" stop-color="#172836"/></linearGradient><linearGradient id="icoTiWave" x1="6" y1="18" x2="26" y2="10" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#2dd4bf"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient></defs><rect width="32" height="32" fill="url(#icoTiBg)"/><rect x="6.5" y="6.5" width="19" height="19" rx="4.5" fill="rgba(255,255,255,0.04)" stroke="rgba(148,186,242,0.24)" stroke-width="1.1"/><path d="M8.5 18.5C11.2 18.5 12.2 11.2 15.2 11.2C18.2 11.2 19.2 19.8 23.5 12.6" stroke="url(#icoTiWave)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="22.4" r="1.1" fill="#5eead4" opacity="0.75"/><circle cx="16" cy="22.4" r="1.1" fill="#7dd3fc" opacity="0.75"/><circle cx="21" cy="22.4" r="1.1" fill="#5eead4" opacity="0.75"/></svg>TI-Nspire CX CAS</h3>
             <p class="work-desc">
               <span data-zh>基于 Firebird 核心的旗舰彩色图形计算器模拟器，完整保留 CAS 代数引擎、函数绘图与实体全键盘交互体验。</span>
               <span data-en>Flagship color graphing calculator emulator powered by Firebird Core, bringing full CAS algebra, graphing, and tactile keypad interaction to the web.</span>
