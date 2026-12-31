@@ -860,13 +860,13 @@
             </div>
             <h3 class="work-title">Kwikr</h3>
             <p class="work-desc">
-              <span data-zh>端到端加密的跨平台互联工作台：解耦「互传」与「远程协助」双板块——支持局域网与私有空间文件/文件夹互传、传输历史重发与阅后即焚剪贴板、引用回复消息、多方音视频通话（可缩放无冗余浮窗、自动旋转、打包实时录制与接替投屏）、权限可控写入共享盘、WebDAV/S3 云盘、在线 SSH/SFTP，远程协助独占的连续激光指引与 VNC 桌面，以及零依赖 Go 边缘节点 <strong><code>kwikr-edge</code></strong>（24×7 共享盘/收件箱、WOL 与选配内置 STUN/TURN）。</span>
-              <span data-en>An end-to-end encrypted cross-platform workspace cleanly separating Transfer (LAN/Space files, transfer history &amp; resend, burn-after-read clipboard, reply-quoted messages, self-healing multi-party video/voice calls with resizable zero-bar call PiP, bundled A/V+screen recording, share takeover, permission-gated LAN Drive writes, WebDAV/S3 cloud mount, WebSSH + SFTP) from Remote Assist (smooth Catmull-Rom continuous laser trails, viewer-hidden floating Laser PiP, OS laser bridge &amp; VNC desktop), plus the zero-dependency Go edge daemon <strong><code>kwikr-edge</code></strong> (24&times;7 Drive/Inbox, WOL &amp; opt-in STUN/TURN).</span>
+              <span data-zh>端到端加密的跨平台互联工作台（互传 / 共享盘 / 云盘 / SSH / 协助 / 边缘 / 面板七大视图）：支持局域网与私有空间文件互传、剪贴板<strong>图片与文字</strong>直发（支持 <code>Ctrl/⌘+V</code> 截图预览与阅后即焚）、多方音视频通话与实时录制、权限可控共享盘、WebDAV/S3 云盘、在线 SSH/SFTP、远程协助连续激光指引与 VNC 桌面，内建实时<strong>控制面板</strong>，并配套零依赖 Go 边缘节点 <strong><code>kwikr-edge</code></strong>。</span>
+              <span data-en>An end-to-end encrypted cross-platform workspace across seven tabs (Transfer, LAN Drive, Cloud, SSH, Assist, Edge, and Board): LAN/Space files, direct clipboard <strong>image &amp; text</strong> sending (<code>Ctrl/⌘+V</code> paste preview &amp; burn-after-read), self-healing multi-party calls with recording, permission-gated LAN Drive writes, WebDAV/S3, WebSSH + SFTP, Remote Assist with continuous Catmull-Rom laser trails &amp; VNC, a built-in <strong>Control Board</strong>, and the zero-dependency Go edge daemon <strong><code>kwikr-edge</code></strong>.</span>
             </p>
             <div class="chip-row">
               <span class="chip">KTP/1 E2EE</span>
+              <span class="chip">Control Board</span>
               <span class="chip">SSH / VNC</span>
-              <span class="chip">Remote Assist</span>
               <span class="chip">GPL-3.0</span>
             </div>
             <div class="work-actions">
@@ -955,12 +955,102 @@
           </div>
         </article>
 
-        <!-- 03 InkSheet (Featured Full-Width Card) -->
+        <!-- 03 Kwik (Featured Full-Width Card) -->
+        <article class="work-card featured">
+          <div class="work-content">
+            <div class="work-tag">
+              <span class="work-dot" style="background:var(--accent-amber);"></span>
+              <span>03 &middot; Network Workbench</span>
+            </div>
+            <h3 class="work-title">Kwik</h3>
+            <p class="work-desc">
+              <span data-zh>面向自托管环境与 AI 工作流的纯 Go 可编程网络工作台：内建实时可观测接口（SSE 事件流、Prometheus 指标与终端仪表盘 <code>kwik top</code>）、网关模式与配置热重载、自然语言规则编译、AI Agent 出口沙箱与 MCP 控制面，并通过 <strong><code>KTP/1</code></strong> 打通私有远程互联，同步提供无界面 CLI、桌面端 GUI 与 Android 客户端。</span>
+              <span data-en>A self-hosted pure-Go programmable network workbench built for observability and AI workflows: live metrics &amp; diagnostics (SSE event stream, Prometheus endpoint &amp; <code>kwik top</code> TUI), Gateway Mode with atomic hot-reload, natural-language policy rules, an AI Agent egress sandbox with MCP control plane, and <strong><code>KTP/1</code></strong> private remote access — shipping as pure CLI, Desktop GUI, and Android APK.</span>
+            </p>
+            <div class="chip-row">
+              <span class="chip">Pure Go</span>
+              <span class="chip">SSE / Prometheus</span>
+              <span class="chip">AI Sandbox &middot; MCP</span>
+              <span class="chip">MIT</span>
+            </div>
+            <div class="work-actions">
+              <a class="btn btn-primary" href="https://kwik.psprt.workers.dev/" target="_blank" rel="noopener noreferrer">
+                <span data-zh>查阅文档</span><span data-en>Read Docs</span>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11L11 5M6 5h5v5"/></svg>
+              </a>
+              <a class="btn btn-ghost" href="https://github.com/psprt/Kwik" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </div>
+
+          <div class="preview-frame" aria-hidden="true">
+            <svg viewBox="0 0 420 248" fill="none" lang="en">
+              <!-- Outer editorial frame -->
+              <rect x="6" y="6" width="408" height="236" rx="14" fill="var(--card)" stroke="var(--line-strong)" stroke-width="1.2"/>
+              <circle cx="24" cy="22" r="3" fill="var(--line-strong)"/>
+              <circle cx="35" cy="22" r="3" fill="var(--line-strong)"/>
+              <circle cx="46" cy="22" r="3" fill="var(--line-strong)"/>
+              <text x="64" y="25.5" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="var(--muted)">kwik top — observability &amp; KTP/1</text>
+              <rect x="298" y="13.5" width="104" height="17" rx="8.5" fill="rgba(217,119,6,0.13)" stroke="rgba(217,119,6,0.34)" stroke-width="0.9"/>
+              <circle cx="309" cy="22" r="2.6" fill="var(--accent-amber)"/>
+              <text x="316.5" y="25" font-family="ui-monospace,Consolas,monospace" font-size="7.8" font-weight="600" fill="var(--accent-amber)">v0.6.1 · Pure Go</text>
+              <line x1="6" y1="36" x2="414" y2="36" stroke="var(--line)" stroke-width="1"/>
+
+              <!-- Left: Live traffic / SSE observability sparkline card -->
+              <rect x="20" y="48" width="222" height="112" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+              <text x="32" y="64" font-family="ui-monospace,Consolas,monospace" font-size="7.8" font-weight="600" fill="var(--muted)">EVENTS SSE · PROMETHEUS /metrics</text>
+              <g stroke="var(--grid-line)" stroke-width="1">
+                <line x1="32" y1="86" x2="230" y2="86"/>
+                <line x1="32" y1="112" x2="230" y2="112"/>
+                <line x1="32" y1="138" x2="230" y2="138"/>
+              </g>
+              <path d="M32 132 L54 126 L76 129 L98 106 L120 112 L142 92 L164 98 L186 80 L208 88 L230 74 L230 144 L32 144 Z" fill="rgba(217,119,6,0.12)"/>
+              <path d="M32 132 L54 126 L76 129 L98 106 L120 112 L142 92 L164 98 L186 80 L208 88 L230 74" stroke="var(--accent-amber)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M32 139 L64 136 L96 130 L128 133 L160 122 L192 124 L230 116" stroke="var(--accent-emerald)" stroke-width="1.5" stroke-dasharray="3.5 3" stroke-linecap="round"/>
+              <circle cx="230" cy="74" r="3.2" fill="var(--accent-amber)"/>
+              <text x="32" y="153" font-family="ui-monospace,Consolas,monospace" font-size="7.2" fill="var(--muted)">reload: atomic · dns: static + dual-stack</text>
+
+              <!-- Right: Rule / MCP Sandbox stack -->
+              <rect x="254" y="48" width="146" height="52" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+              <text x="266" y="64" font-family="ui-monospace,Consolas,monospace" font-size="7.6" font-weight="600" fill="var(--muted)">AI EGRESS SANDBOX</text>
+              <rect x="266" y="72" width="122" height="19" rx="5" fill="var(--card)" stroke="var(--line-strong)" stroke-width="0.9"/>
+              <circle cx="276" cy="81.5" r="2.5" fill="var(--accent-emerald)"/>
+              <text x="284" y="84.5" font-family="ui-monospace,Consolas,monospace" font-size="7.6" font-weight="600" fill="var(--ink)">MCP Policy · Allow</text>
+
+              <rect x="254" y="108" width="146" height="52" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+              <text x="266" y="124" font-family="ui-monospace,Consolas,monospace" font-size="7.6" font-weight="600" fill="var(--muted)">PRIVATE MESH</text>
+              <rect x="266" y="132" width="122" height="19" rx="5" fill="var(--card)" stroke="var(--line-strong)" stroke-width="0.9"/>
+              <circle cx="276" cy="141.5" r="2.5" fill="var(--accent-sky)"/>
+              <text x="284" y="144.5" font-family="ui-monospace,Consolas,monospace" font-size="7.6" font-weight="600" fill="var(--ink)">KTP/1 Direct UDP</text>
+
+              <!-- Divider -->
+              <line x1="20" y1="172" x2="400" y2="172" stroke="var(--line)" stroke-width="1"/>
+
+              <!-- Platform & capability pills -->
+              <g font-family="ui-monospace,Consolas,monospace" font-size="8.6" font-weight="600" fill="var(--ink-2)" text-anchor="middle">
+                <rect x="20" y="184" width="118" height="21" rx="6.5" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+                <text x="79" y="197.5">CLI · 6 Targets</text>
+                <rect x="151" y="184" width="118" height="21" rx="6.5" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+                <text x="210" y="197.5">Desktop GUI</text>
+                <rect x="282" y="184" width="118" height="21" rx="6.5" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+                <text x="341" y="197.5">Android APK</text>
+
+                <rect x="20" y="212" width="118" height="21" rx="6.5" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+                <text x="79" y="225.5">Gateway Mode</text>
+                <rect x="151" y="212" width="118" height="21" rx="6.5" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+                <text x="210" y="225.5">NL Rule Engine</text>
+                <rect x="282" y="212" width="118" height="21" rx="6.5" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+                <text x="341" y="225.5">Kwikr Board</text>
+              </g>
+            </svg>
+          </div>
+        </article>
+
+        <!-- 04 InkSheet (Featured Full-Width Card) -->
         <article class="work-card featured">
           <div class="work-content">
             <div class="work-tag">
               <span class="work-dot" style="background:var(--accent-indigo);"></span>
-              <span>03 &middot; Studio</span>
+              <span>04 &middot; Studio</span>
             </div>
             <h3 class="work-title">InkSheet</h3>
             <p class="work-desc">
@@ -1081,12 +1171,12 @@
           </div>
         </article>
 
-        <!-- 04 ICCore (Featured Full-Width Card) -->
+        <!-- 05 ICCore (Featured Full-Width Card) -->
         <article class="work-card featured">
           <div class="work-content">
             <div class="work-tag">
               <span class="work-dot" style="background:var(--accent-sky);"></span>
-              <span>04 &middot; Academic</span>
+              <span>05 &middot; Academic</span>
             </div>
             <h3 class="work-title">ICCore</h3>
             <p class="work-desc">
@@ -1186,7 +1276,7 @@
           </div>
         </article>
 
-        <!-- 05 CASIO fx -->
+        <!-- 06 CASIO fx -->
         <article class="work-card">
           <div class="preview-frame calc-preview" aria-hidden="true">
             <svg viewBox="0 0 132 196" fill="none">
@@ -1258,7 +1348,7 @@
           <div class="work-content">
             <div class="work-tag">
               <span class="work-dot" style="background:var(--accent-sky);"></span>
-              <span>05 &middot; Emulator</span>
+              <span>06 &middot; Emulator</span>
             </div>
             <h3 class="work-title">CASIO fx</h3>
             <p class="work-desc">
@@ -1280,7 +1370,7 @@
           </div>
         </article>
 
-        <!-- 04 TI-Nspire CX CAS -->
+        <!-- 07 TI-Nspire CX CAS -->
         <article class="work-card">
           <div class="preview-frame calc-preview" aria-hidden="true">
             <svg viewBox="0 0 132 196" fill="none">
@@ -1348,7 +1438,7 @@
           <div class="work-content">
             <div class="work-tag">
               <span class="work-dot" style="background:var(--accent-amber);"></span>
-              <span>06 &middot; Emulator</span>
+              <span>07 &middot; Emulator</span>
             </div>
             <h3 class="work-title">TI-Nspire CX CAS</h3>
             <p class="work-desc">
@@ -1395,18 +1485,18 @@
             <span><span data-zh>阅读约 12 分钟</span><span data-en>~12 min read</span></span>
           </div>
           <h3 class="blog-title">
-            <span data-zh>从一份手搓 demo 到完整个人工作台：二十三天造物记</span>
-            <span data-en>From a Hand-Crafted Demo to a Personal Computing Stack: Twenty-Three Days of Craft</span>
+            <span data-zh>一张书桌，二十三天</span>
+            <span data-en>One Desk, Twenty-Three Days</span>
           </h3>
           <p class="blog-excerpt">
-            <span data-zh>完整回溯 12 月 9 日至 31 日全部跨对话历程：从亲手搓出的数学原型 <code>demo.html</code> 起步，看 MaStudio 精修收口、硬件模拟器、InkSheet、ICCore、抗代理 Kwikr 与 OpenWrt Go 节点如何层层咬合，最终借由 AI 三模接口与 MCP 闭环流回工作台。</span>
-            <span data-en>Tracing the complete 23-day arc from Dec 9 to Dec 31: starting with a hand-crafted <code>demo.html</code> prototype, see how MaStudio&rsquo;s polish, hardware emulators, InkSheet, ICCore, proxy-immune Kwikr + OpenWrt Go edge, and AI API / MCP converge into one unified personal workbench.</span>
+            <span data-zh>十二月九号到三十一号，我只是想把几件每天都要用到的东西做得顺手一点：一份趁手的数学草稿页、两台不卡顿的考场模拟器、能安静改字的 PDF 工具、在复杂网络里也不断连的互传工作台，还有一只轻到可以塞进路由器的小节点和网络调试台。回头看，它们竟都坐在同一张书桌上。</span>
+            <span data-en>Between December 9 and 31, I only meant to make a handful of everyday tools feel calmer: a scratchpad for math, two exam calculators, a quiet PDF desk, a file workspace that stops dropping inside home networks, and a lean Go daemon paired with a programmable network workbench. Looking back, they all grew around the same desk.</span>
           </p>
           <div class="chip-row">
-            <span class="chip">demo.html &rarr; MaStudio</span>
+            <span class="chip">MaStudio &middot; CAS</span>
             <span class="chip">InkSheet &middot; ICCore</span>
-            <span class="chip">Kwikr v1.0.0</span>
-            <span class="chip">API v1.1 &middot; MCP</span>
+            <span class="chip">Kwikr &middot; Board</span>
+            <span class="chip">Kwik &middot; MCP</span>
           </div>
           <div class="work-actions" style="margin-top:4px;">
             <span class="btn btn-primary">
@@ -1418,30 +1508,23 @@
 
         <div class="blog-visual" aria-hidden="true">
           <svg viewBox="0 0 280 184" fill="none" lang="en">
-            <!-- Smooth continuous curved timeline spine -->
             <path d="M34 24 C42 41 26 41 34 58 C42 75 26 75 34 92 C42 109 26 109 34 126 C42 143 26 143 34 160" stroke="var(--line-strong)" stroke-width="1.8" stroke-linecap="round"/>
-            <!-- Subtle return loop showing convergence back to MaStudio -->
             <path d="M254 160 C272 160 272 58 254 58" stroke="var(--accent-blue)" stroke-opacity="0.32" stroke-width="1.2" stroke-dasharray="3 3"/>
-            <!-- Node 1 -->
             <circle cx="34" cy="24" r="5" fill="var(--accent-amber)"/>
             <text x="52" y="21" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700" fill="var(--ink)">12-09 / 12-12</text>
-            <text x="52" y="34" font-family="system-ui,sans-serif" font-size="10.5" fill="var(--muted)">HomeLab &amp; hand-crafted demo.html</text>
-            <!-- Node 2 -->
+            <text x="52" y="34" font-family="system-ui,sans-serif" font-size="10.5" fill="var(--muted)">A quiet router &amp; demo.html</text>
             <circle cx="34" cy="58" r="5" fill="var(--accent-blue)"/>
             <text x="52" y="55" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700" fill="var(--ink)">12-13 / 12-24</text>
-            <text x="52" y="68" font-family="system-ui,sans-serif" font-size="10.5" fill="var(--muted)">MaStudio CAS &middot; 6-Char Collab</text>
-            <!-- Node 3 -->
+            <text x="52" y="68" font-family="system-ui,sans-serif" font-size="10.5" fill="var(--muted)">MaStudio &amp; learning to subtract</text>
             <circle cx="34" cy="92" r="5" fill="var(--accent-indigo)"/>
             <text x="52" y="89" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700" fill="var(--ink)">12-16 / 12-27</text>
-            <text x="52" y="102" font-family="system-ui,sans-serif" font-size="10.5" fill="var(--muted)">Emulators &middot; InkSheet &middot; ICCore</text>
-            <!-- Node 4 -->
+            <text x="52" y="102" font-family="system-ui,sans-serif" font-size="10.5" fill="var(--muted)">Calculators, InkSheet &amp; ICCore</text>
             <circle cx="34" cy="126" r="5" fill="var(--accent-emerald)"/>
-            <text x="52" y="123" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700" fill="var(--ink)">12-25 / 12-29</text>
-            <text x="52" y="136" font-family="system-ui,sans-serif" font-size="10.5" fill="var(--muted)">Kwikr &amp; kwikr-edge v1.0.0</text>
-            <!-- Node 5 -->
+            <text x="52" y="123" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700" fill="var(--ink)">12-25 / 12-30</text>
+            <text x="52" y="136" font-family="system-ui,sans-serif" font-size="10.5" fill="var(--muted)">Kwikr, kwikr-edge &amp; Kwik</text>
             <circle cx="34" cy="160" r="5" fill="var(--accent-sky)"/>
             <text x="52" y="157" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700" fill="var(--ink)">12-28 / 12-31</text>
-            <text x="52" y="170" font-family="system-ui,sans-serif" font-size="10.5" fill="var(--muted)">Paper-Fold &middot; Polish &middot; MCP</text>
+            <text x="52" y="170" font-family="system-ui,sans-serif" font-size="10.5" fill="var(--muted)">Paper folds, Board &amp; AI loop</text>
           </svg>
         </div>
       </a>
@@ -1487,6 +1570,7 @@
         <a href="./blog/2026-12-devlog.html"><span data-zh>日志</span><span data-en>Devlog</span></a>
         <a href="https://mastudio.pages.dev/" target="_blank" rel="noopener noreferrer">MaStudio</a>
         <a href="https://kwikr.pages.dev/" target="_blank" rel="noopener noreferrer">Kwikr</a>
+        <a href="https://kwik.psprt.workers.dev/" target="_blank" rel="noopener noreferrer">Kwik</a>
         <a href="https://inksheet.pages.dev/" target="_blank" rel="noopener noreferrer">InkSheet</a>
         <a href="https://iccore.pages.dev/" target="_blank" rel="noopener noreferrer">ICCore</a>
         <a href="https://casio-fx.pages.dev/" target="_blank" rel="noopener noreferrer">CASIO fx</a>

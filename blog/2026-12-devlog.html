@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>从一份手搓 demo 到完整个人工作台：二十三天造物记 — psprt</title>
-  <meta name="description" content="2026 年 12 月 9 日至 31 日完整开发纪实：从亲手搓出的数学原型 demo.html 起步，历经 MaStudio、硬件计算器模拟器、InkSheet、ICCore、Kwikr 与 OpenWrt Go 边缘节点、AI API / MCP 闭环与精修收口。" />
+  <title>一张书桌，二十三天 — psprt</title>
+  <meta name="description" content="十二月九号到三十一号，记录七件小工具如何从一份数学草稿页和一台家用路由器旁边，慢慢长成同一套顺手的日常工具。" />
   <meta name="theme-color" id="meta-theme-color" content="#F7F6F2" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <script>
@@ -82,14 +82,13 @@
       background: var(--bg);
       color: var(--ink);
       font-family: var(--sans);
-      line-height: 1.72;
+      line-height: 1.76;
       overflow-x: hidden;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; }
 
-    /* Subtle top reading progress hairline */
     .read-progress {
       position: fixed;
       top: 0;
@@ -125,7 +124,6 @@
       z-index: 1;
     }
 
-    /* Sticky Frosted Header */
     .site-header {
       position: sticky;
       top: 0;
@@ -187,9 +185,8 @@
     html[data-theme="light"] .ico-sun { display: none; }
     html[data-theme="dark"] .ico-moon { display: none; }
 
-    /* Article Hero */
     .article-hero {
-      padding: 56px 0 40px;
+      padding: 58px 0 42px;
       border-bottom: 1px solid var(--line);
       max-width: 800px;
     }
@@ -210,7 +207,7 @@
     }
     .article-title {
       margin: 0 0 18px;
-      font-size: clamp(28px, 4.1vw, 43px);
+      font-size: clamp(30px, 4.2vw, 44px);
       line-height: 1.18;
       letter-spacing: -0.03em;
       font-weight: 700;
@@ -219,9 +216,9 @@
     .article-subtitle {
       margin: 0 0 26px;
       font-size: 16.5px;
-      line-height: 1.74;
+      line-height: 1.82;
       color: var(--muted);
-      max-width: 68ch;
+      max-width: 66ch;
     }
     .meta-row {
       display: flex;
@@ -235,12 +232,11 @@
     .meta-item { display: inline-flex; align-items: center; gap: 6px; }
     .meta-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-emerald); }
 
-    /* Two-column editorial layout */
     .article-layout {
       display: grid;
-      grid-template-columns: 224px minmax(0, 1fr);
-      gap: 52px;
-      padding: 44px 0 72px;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 54px;
+      padding: 46px 0 72px;
       align-items: start;
     }
     .toc-rail {
@@ -280,9 +276,8 @@
     }
     .toc-idx { font-family: var(--mono); font-size: 10.5px; opacity: 0.65; flex-shrink: 0; }
 
-    /* Prose Column */
     .prose {
-      max-width: 68ch;
+      max-width: 66ch;
       min-width: 0;
     }
     .chapter {
@@ -307,24 +302,24 @@
     .chapter h2 {
       margin: 0 0 18px;
       font-size: 24px;
-      line-height: 1.3;
+      line-height: 1.32;
       letter-spacing: -0.025em;
       font-weight: 700;
     }
     .chapter p {
-      margin: 0 0 16px;
+      margin: 0 0 17px;
       font-size: 15.5px;
-      line-height: 1.82;
+      line-height: 1.88;
       color: var(--ink-2);
     }
     .chapter ul {
-      margin: 12px 0 18px;
+      margin: 14px 0 18px;
       padding-left: 20px;
       color: var(--ink-2);
       font-size: 15px;
-      line-height: 1.78;
+      line-height: 1.84;
     }
-    .chapter li { margin-bottom: 9px; }
+    .chapter li { margin-bottom: 10px; }
     .chapter li strong { color: var(--ink); font-weight: 650; }
     code {
       font-family: var(--mono);
@@ -337,21 +332,19 @@
       word-break: break-word;
     }
 
-    /* Pull quote transition */
     .epigraph {
-      margin: 22px 0;
+      margin: 24px 0;
       padding: 2px 0 2px 18px;
       border-left: 2px solid var(--line-strong);
       font-family: var(--serif);
       font-size: 16.5px;
-      line-height: 1.75;
+      line-height: 1.82;
       color: var(--ink);
       opacity: 0.92;
     }
 
-    /* Callout Card (concentric radius discipline) */
     .callout {
-      margin: 22px 0;
+      margin: 24px 0;
       padding: 18px 20px;
       border-radius: 16px;
       background: var(--card);
@@ -368,16 +361,15 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--muted);
-      margin-bottom: 7px;
+      margin-bottom: 8px;
     }
     .callout p {
       margin: 0;
       font-size: 14.5px;
-      line-height: 1.72;
+      line-height: 1.78;
       color: var(--ink-2);
     }
 
-    /* Compact Metric Strip */
     .stat-strip {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -405,9 +397,8 @@
       line-height: 1.4;
     }
 
-    /* Convergence Diagram Card */
     .diagram-card {
-      margin: 22px 0 24px;
+      margin: 24px 0 26px;
       padding: 18px 18px 14px;
       border-radius: 18px;
       background: var(--card);
@@ -424,7 +415,7 @@
     .diagram-inner svg {
       display: block;
       width: 100%;
-      min-width: 560px;
+      min-width: 580px;
       height: auto;
     }
     .diagram-caption {
@@ -435,10 +426,9 @@
       text-align: center;
     }
 
-    /* Clean Timeline Summary Table */
     .table-wrap {
       overflow-x: auto;
-      margin: 20px 0 26px;
+      margin: 22px 0 26px;
       border: 1px solid var(--line);
       border-radius: 14px;
       background: var(--card);
@@ -454,7 +444,7 @@
       padding: 11px 14px;
       border-bottom: 1px solid var(--line);
       vertical-align: top;
-      line-height: 1.55;
+      line-height: 1.58;
     }
     tr:last-child td { border-bottom: none; }
     th {
@@ -473,7 +463,6 @@
       color: var(--muted);
     }
 
-    /* Principles Grid in Epilogue */
     .mini-principles {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -504,11 +493,10 @@
     .mini-principle p {
       margin: 0;
       font-size: 13.5px;
-      line-height: 1.65;
+      line-height: 1.68;
       color: var(--muted);
     }
 
-    /* End Navigation */
     .end-nav {
       margin-top: 40px;
       padding-top: 28px;
@@ -617,34 +605,34 @@
     <section class="article-hero">
       <div class="eyebrow">DEVLOG &middot; 01 / 2026-12-09 &mdash; 12-31</div>
       <h1 class="article-title">
-        <span data-zh>从一份手搓 demo 到完整个人工作台：二十三天造物记</span>
-        <span data-en>From a Hand-Crafted Demo to a Personal Computing Stack: Twenty-Three Days of Craft</span>
+        <span data-zh>一张书桌，二十三天</span>
+        <span data-en>One Desk, Twenty-Three Days</span>
       </h1>
       <p class="article-subtitle">
-        <span data-zh>回头翻完 23 天、横跨数次账号切换的全部对话记录后，我才发现这些看似独立的项目——6 款 Web 产品、1 个家用路由器 Go 守护进程、1 个零依赖 MCP 服务——从来不是彼此割裂的支线。它们从一份亲手搓出的 <code>demo.html</code> 出发，顺着同一张书桌、同一套网络痛点与同一份美学洁癖生长开来，最终汇成同一套顺手的个人计算系统。</span>
-        <span data-en>Looking back across 23 days and several seamlessly preserved sessions, these six web products, a home-router Go daemon, and a zero-dependency MCP server were never scattered side quests. They grew organically out of a single desk — beginning with a hand-crafted <code>demo.html</code> — and converged into one unified personal computing stack.</span>
+        <span data-zh>十二月初，我只是想把几件每天都会打开的东西做得安静一点：一份能顺手推公式的网页、两台不卡顿的考场模拟器、能安心改字的 PDF 工具、在家里复杂网络里也不断连的互传助手，还有两只轻巧的 Go 小程序。直到年底回头翻聊天记录，才发现这二十三天里长出的七件作品，原来一直摆在同一张书桌上。</span>
+        <span data-en>In early December, I only meant to make a few everyday things quieter: a browser page for pushing equations around, two exam calculators that open straight to the LCD, a PDF desk that never uploads your files, a transfer tool that survives picky home networks, and a pair of lean Go binaries. Only at the end of the month did I realize all seven pieces had been sitting on the same desk all along.</span>
       </p>
       <div class="meta-row">
         <span class="meta-item"><span class="meta-dot"></span><span>2026-12-09 &mdash; 12-31</span></span>
-        <span class="meta-item"><span data-zh>23 天完整脉络</span><span data-en>23-Day Full Arc</span></span>
-        <span class="meta-item"><span data-zh>阅读约 12 分钟</span><span data-en>~12 min read</span></span>
+        <span class="meta-item"><span data-zh>年底随笔</span><span data-en>Year-End Essay</span></span>
+        <span class="meta-item"><span data-zh>阅读约 10 分钟</span><span data-en>~10 min read</span></span>
       </div>
       <div class="stat-strip">
         <div class="stat-box">
           <div class="stat-val"><span data-zh>23 天</span><span data-en>23 Days</span></div>
-          <div class="stat-lbl"><span data-zh>12-09 至 12-31 完整脉络</span><span data-en>Full Dec 9&ndash;31 arc</span></div>
+          <div class="stat-lbl"><span data-zh>从十二月九号到跨年前</span><span data-en>Dec 9 through New Year&rsquo;s Eve</span></div>
         </div>
         <div class="stat-box">
-          <div class="stat-val">6 + 2</div>
-          <div class="stat-lbl"><span data-zh>Web 产品 + Edge &amp; MCP</span><span data-en>Web Apps + Edge &amp; MCP</span></div>
+          <div class="stat-val">7</div>
+          <div class="stat-lbl"><span data-zh>顺手常开的独立作品</span><span data-en>Everyday tools shipped</span></div>
         </div>
         <div class="stat-box">
           <div class="stat-val">6.44 MiB</div>
-          <div class="stat-lbl"><span data-zh>OpenWrt ARM64 零依赖静态包</span><span data-en>Zero-dep ARM64 static binary</span></div>
+          <div class="stat-lbl"><span data-zh>塞进路由器的 Go 静态包</span><span data-en>Router-ready Go daemon</span></div>
         </div>
         <div class="stat-box">
           <div class="stat-val">0</div>
-          <div class="stat-lbl"><span data-zh>AI API 数据库迁移与强制登录</span><span data-en>DB migrations &amp; forced logins</span></div>
+          <div class="stat-lbl"><span data-zh>强制登录墙与冗余账号</span><span data-en>Forced login walls</span></div>
         </div>
       </div>
     </section>
@@ -652,13 +640,13 @@
     <div class="article-layout">
       <aside class="toc-rail" aria-label="Contents">
         <div class="toc-label"><span data-zh>目录</span><span data-en>Chapters</span></div>
-        <a class="toc-link" href="#ch-1"><span class="toc-idx">01</span><span><span data-zh>缘起与 demo.html</span><span data-en>Genesis &amp; demo.html</span></span></a>
-        <a class="toc-link" href="#ch-2"><span class="toc-idx">02</span><span><span data-zh>MaStudio 的生长与回滚</span><span data-en>MaStudio &amp; Rollbacks</span></span></a>
-        <a class="toc-link" href="#ch-3"><span class="toc-idx">03</span><span><span data-zh>书桌上的器皿矩阵</span><span data-en>The Study Desk</span></span></a>
-        <a class="toc-link" href="#ch-4"><span class="toc-idx">04</span><span><span data-zh>Kwikr 与路由器边缘节点</span><span data-en>Kwikr &amp; kwikr-edge</span></span></a>
-        <a class="toc-link" href="#ch-5"><span class="toc-idx">05</span><span><span data-zh>翻页演示与 AI 闭环</span><span data-en>Paper-Fold &amp; AI Loop</span></span></a>
-        <a class="toc-link" href="#ch-6"><span class="toc-idx">06</span><span><span data-zh>MaStudio 精修收口</span><span data-en>MaStudio Polish</span></span></a>
-        <a class="toc-link" href="#ch-7"><span class="toc-idx">07</span><span><span data-zh>汇成一条线</span><span data-en>One Continuous Line</span></span></a>
+        <a class="toc-link" href="#ch-1"><span class="toc-idx">01</span><span><span data-zh>从一只小草稿页开始</span><span data-en>A Small Scratchpad</span></span></a>
+        <a class="toc-link" href="#ch-2"><span class="toc-idx">02</span><span><span data-zh>学会把写好的删掉</span><span data-en>Learning to Subtract</span></span></a>
+        <a class="toc-link" href="#ch-3"><span class="toc-idx">03</span><span><span data-zh>桌角逐渐多出的器皿</span><span data-en>Rounding Out the Desk</span></span></a>
+        <a class="toc-link" href="#ch-4"><span class="toc-idx">04</span><span><span data-zh>设备之间不断线的桥</span><span data-en>A Bridge Between Devices</span></span></a>
+        <a class="toc-link" href="#ch-5"><span class="toc-idx">05</span><span><span data-zh>把网络看得更清楚一点</span><span data-en>Seeing the Network Clearly</span></span></a>
+        <a class="toc-link" href="#ch-6"><span class="toc-idx">06</span><span><span data-zh>折纸翻页与最后一次打磨</span><span data-en>Paper Folds &amp; Final Polish</span></span></a>
+        <a class="toc-link" href="#ch-7"><span class="toc-idx">07</span><span><span data-zh>尾声</span><span data-en>Epilogue</span></span></a>
       </aside>
 
       <article class="prose">
@@ -666,20 +654,20 @@
         <section class="chapter" id="ch-1">
           <div class="chapter-date"><span class="chapter-dot" style="background:var(--accent-amber);"></span><span>2026-12-09 &mdash; 12-12</span></div>
           <h2>
-            <span data-zh>缘起：网络折腾、习题排版与一份手搓 <code>demo.html</code></span>
-            <span data-en>Genesis: HomeLab Networking, Math Typesetting &amp; a Hand-Crafted <code>demo.html</code></span>
+            <span data-zh>从一只小草稿页和一台路由器开始</span>
+            <span data-en>A Small Scratchpad and a Quiet Router</span>
           </h2>
           <p>
-            <span data-zh>故事最早其实并不是从浏览器产品开始的。12 月 9 日，起点是一台跑着 Crostini Linux 的 Chromebook 和一套折腾中的家庭网络：研究双 2.5G 迷你主机、OpenWrt 旁路透明代理与 Tailscale 的分流规则，顺手把 IPv6 双栈 AAAA 调通；第二天，又用 Typst 排了一份 IB AA SL 数学练习纸。那时候还没有什么宏大的产品矩阵，只有两个很朴素的念头——<strong>网络能不能安静可靠地把我的设备连在一起</strong>，以及<strong>数学计算与讲义排版能不能不依赖沉重的桌面套件</strong>。</span>
-            <span data-en>The story did not begin with a web product suite. On December 9, it began with a Chromebook running Crostini Linux and a tinkering HomeLab setup: exploring dual-2.5G mini-PCs, OpenWrt transparent proxy routing alongside Tailscale, and IPv6 AAAA dual-stack tuning. The next day brought Typst-typeset IB AA SL math worksheets. There was no grand roadmap yet — only two quiet wishes: <strong>for my devices to connect without friction</strong>, and <strong>for math computation and writing to feel lighter than bloated desktop suites</strong>.</span>
+            <span data-zh>十二月九号那天，我并没有打算「做一整套产品」。桌上只有一台装了 Linux 容器的 Chromebook，和一台刚折腾完家庭网络的路由器。那天晚上做的事琐碎得很：核对 IPv6 有没有通、把给学生准备的数学练习纸排得清爽一点，顺便抱怨了一句——家里一开复杂的分流规则，局域网传文件的小工具就时不时找不到彼此。</span>
+            <span data-en>On December 9, I had no intention of building a suite of anything. There was only a Chromebook running a Linux container and a home router I had spent the afternoon tidying up. The evening was wonderfully mundane: checking whether IPv6 actually worked, typesetting a clean math worksheet, and muttering that ordinary file-sharing tools kept losing sight of each other whenever home routing got slightly clever.</span>
           </p>
           <p>
-            <span data-zh>真正点燃整条软件线的火星，落在 12 月 12 日。那一天，我把自己亲手搓出来的一份单文件原型 <code>demo.html</code> 交出来继续打磨——它原本只是一个粗糙却直觉极好的数学演算网页，却成了整个 <strong>MaStudio</strong> 乃至整个 psprt 生态的第一块基石。而前两天折腾透明代理、TUN 与 Fake-IP 时埋下的「局域网总被代理搅乱」的痛点，则安静地伏在草丛里，等两周后才破土长成 <strong>Kwikr</strong>。</span>
-            <span data-en>The spark that ignited everything else landed on December 12. That day, I brought forward a hand-crafted single-file prototype — <code>demo.html</code> — to refine further. It started as a rough yet intuitive math scratchpad, and quietly became the first cornerstone of <strong>MaStudio</strong> and the entire psprt ecosystem. Meanwhile, the friction of transparent proxies, TUN, and Fake-IP breaking ordinary LAN tools waited quietly in the background until it erupted two weeks later as <strong>Kwikr</strong>.</span>
+            <span data-zh>三天后，我把一个自己写了很久的单文件网页翻了出来。它最初连名字都没有，就叫 <code>demo.html</code>——功能算不上华丽，只是打开就能写算式、画曲线、记两笔笔记，不装客户端，也不用等云端转圈。后来所有叫得出名字的东西，包括整个 <strong>MaStudio</strong>，其实都是从这个不起眼的文件里一点点长出来的。</span>
+            <span data-en>Three days later, I dug out a single-file web page I had been tinkering with for weeks. It did not even have a proper name yet — just <code>demo.html</code>. Nothing flashy: open it, write an expression, draw a curve, jot a note, no desktop installer, no loading spinner. Everything that later got a name, starting with <strong>MaStudio</strong>, grew out of that one plain file.</span>
           </p>
           <blockquote class="epigraph">
-            <span data-zh>好的个人软件往往不是从 PRD 开始的，而是从一个你明天上课或今晚写稿时就真的想打开的小文件开始的。</span>
-            <span data-en>Good personal software rarely starts from a PRD. It starts from a single small file you genuinely want to open before tomorrow&rsquo;s class or tonight&rsquo;s draft.</span>
+            <span data-zh>最容易做完的工具，通常都不是先写好规划书的那些，而是你明天早上就真的想打开的那一个。</span>
+            <span data-en>The tools that actually get finished are rarely the ones born from grand roadmaps. They are the ones you genuinely want to open tomorrow morning.</span>
           </blockquote>
         </section>
 
@@ -687,54 +675,58 @@
         <section class="chapter" id="ch-2">
           <div class="chapter-date"><span class="chapter-dot" style="background:var(--accent-blue);"></span><span>2026-12-13 &mdash; 12-24</span></div>
           <h2>
-            <span data-zh>生长：<code>demo.html</code> 长成 MaStudio，与几次果断的「回头路」</span>
-            <span data-en>Growth: How <code>demo.html</code> Became MaStudio &mdash; and Knowing When to Roll Back</span>
+            <span data-zh>MaStudio 的生长，以及学会把写好的删掉</span>
+            <span data-en>Growing MaStudio, and Learning to Delete What You Wrote</span>
           </h2>
           <p>
-            <span data-zh>从 12 月 13 日开始，<code>demo.html</code> 进入了几乎每天都在拔节的阶段。符号 CAS 能力一块块补齐：复数与 Argand 平面图、欧拉法常微分方程步长、无穷级数收敛判定、单侧极限与分段函数、类 Mathematica 的 <code>RSolve</code> 递推求解、管道操作符、中英双语自动补全，以及搜索栏内联速算。12 月 17 日至 19 日，它正式告别临时文件名，更名为 <strong><code>mastudio.html</code></strong>，并配上了负责构建与混淆加固的 <code>build_release.js</code>，首次推送到 GitHub。</span>
-            <span data-en>From December 13 onward, <code>demo.html</code> grew almost hour by hour. Symbolic CAS depth filled in steadily: complex numbers and Argand diagrams, Euler ODE step sizing, infinite series convergence, one-sided limits and piecewise functions, Mathematica-style <code>RSolve</code> recurrences, pipe operators, bilingual autocomplete, and calculator-in-search. Between December 17 and 19, the prototype earned its real name — <strong><code>mastudio.html</code></strong> — gained a hardening build pipeline (<code>build_release.js</code>), and shipped its first commits to GitHub.</span>
+            <span data-zh>那之后的一周多里，<code>demo.html</code> 几乎每天都在长新枝叶。复数和坐标平面、微分方程数值解、无穷级数、单侧极限、中英双语的命令提示、还有搜公式顺带出结果的快捷栏，一项项落进了页面里。等到十二月十九号，它终于摆脱了临时文件名，正式叫作 <strong>MaStudio</strong>。</span>
+            <span data-en>Over the following week, <code>demo.html</code> grew almost every evening. Complex numbers and Argand planes, numerical ODE steps, infinite series, one-sided limits, bilingual command hints, and inline answers inside the search bar settled in one by one. By December 19, it shed its scratch filename and became <strong>MaStudio</strong>.</span>
           </p>
           <p>
-            <span data-zh>审美上的分水岭也在这几天出现。早先尝试过偏拟物的回形针与纸张装饰，越看越觉得喧宾夺主，于是转头走向克制精密的现代纸面感；12 月 21 日，在做右上角胶囊工具栏时，我第一次明确立下后来贯穿全部项目的铁律——<strong>严格同心圆角</strong>（外圆角必须等于内圆角加上内边距）。同一天，笔记模式迎来即打即渲的 LaTeX / Markdown（闭合 <code>$</code> 智能停顿），无限画布也加上了多点触控缩放与类 GeoGebra 的可编辑动态几何。</span>
-            <span data-en>The visual compass crystallized in those same days. Early experiments with skeuomorphic paperclips quickly felt distracting, giving way to restrained paper-like precision. On December 21, while refining the top-right pill capsule, one rule took root that would govern every future app: <strong>strict concentric border radii</strong> (outer radius equals inner radius plus padding). That same day brought live-as-you-type LaTeX/Markdown with smart closing-<code>$</code> handling and GeoGebra-inspired dynamic geometry on the infinite canvas.</span>
+            <span data-zh>真正让我记到现在的，却不是某一个新功能，而是中间那两次忍痛「往回删」。</span>
+            <span data-en>What I still remember most clearly, though, is not any feature we added — it is the two times we stopped and took things away.</span>
           </p>
           <div class="callout is-emerald">
-            <div class="callout-title"><span data-zh>两次决定产品气质的「做减法」</span><span data-en>Two Subtractions That Defined the Product</span></div>
+            <div class="callout-title"><span data-zh>两次让它变好用的减法</span><span data-en>Two Subtractions That Saved the Feel</span></div>
             <p>
-              <span data-zh><strong>第一刀（12 月 22 日）：</strong>一轮激进的 <code>v2.0</code> 大改动让界面和交互漏洞百出，我没有在坏地基上继续打补丁，而是果断整版回滚，照着自己手写的 <code>fixed.txt</code> 清单逐条重构，换回了三模（计算台 / 笔记本 / 演草板）统一的全出血磨砂顶栏、极简矢量指针与干净的多滑块脚本逻辑。<br /><strong>第二刀（12 月 23 日 &mdash; 27 日）：</strong>给 MaStudio 接上 Cloudflare Pages Functions 与 D1（<code>mastudio-db</code>）后，账号体系从「邮箱 / OAuth」一路砍成「纯用户名」，最终在 12 月 27 日彻底废除登录注册，只留下一串轻如空气的 <strong>6 位协作码</strong>，并把干净源码单独归档至私有仓库 <code>psprt/src</code>。</span>
-              <span data-en><strong>First cut (Dec 22):</strong> When an over-ambitious <code>v2.0</code> sweep introduced too many regressions, we rolled back cleanly instead of patching rubble, rebuilding strictly from my own <code>fixed.txt</code> spec — yielding unified full-bleed translucent headers across all 3 modes (Calculator / Notebook / Sketchpad) and rock-solid multi-slider scripts.<br /><strong>Second cut (Dec 23&ndash;27):</strong> After wiring Cloudflare Pages Functions and D1 (<code>mastudio-db</code>), auth was pared down from email/OAuth to username-only, and finally (Dec 27) abolished entirely in favor of frictionless <strong>6-char Collab Codes</strong>, while clean sources were separated into private <code>psprt/src</code>.</span>
+              <span data-zh><strong>一次是推倒重写：</strong>某天我一口气改了太多界面，结果小毛病层出不穷，修东边坏西边。与其在松动的地方反复糊墙，不如干脆退回干净的版本，拿一张自己列好的纸质清单，一条一条把顶栏、按钮和滑块重新拼稳。<br /><strong>另一次是拆掉登录墙：</strong>刚接上云端保存时，我们像所有普通网站一样做了注册和账号。越用越觉得多余——打开一张算草纸，何必先输邮箱和密码？最后账号系统被彻底删掉，只留下一串六位字母数字的<strong>协作码</strong>：想同步或分享给别人，报这六位就好。</span>
+              <span data-en><strong>First, a clean rollback:</strong> After an overly ambitious redesign left small glitches everywhere, patching felt worse than starting over. We rolled back to a quiet baseline and rebuilt the header, buttons, and sliders methodically from a plain checklist.<br /><strong>Second, removing the login wall:</strong> When cloud sync first arrived, we added accounts out of habit. It felt wrong almost immediately — why ask for an email and password just to open a sheet of math? We removed logins altogether and left only a <strong>six-character collab code</strong>.</span>
             </p>
           </div>
+          <p>
+            <span data-zh>审美上的规矩也是那几天定下来的：去掉多余的纸夹子和拟物阴影，把外框圆角和里面按钮的圆角严格算成「同心」——外圈圆角刚好等于内圈圆角加上缝隙宽度。人眼说不清哪里不对时，多半就差在这几像素里。</span>
+            <span data-en>Visual habits settled down during those same days: out went decorative paperclips and faux textures, and in came a simple geometric rule — an outer pill&rsquo;s radius should always equal the inner button&rsquo;s radius plus the padding between them. When an interface feels subtly restless, it is often just a few pixels off there.</span>
+          </p>
         </section>
 
         <!-- Chapter 3 -->
         <section class="chapter" id="ch-3">
           <div class="chapter-date"><span class="chapter-dot" style="background:var(--accent-indigo);"></span><span>2026-12-16 &mdash; 12-27</span></div>
           <h2>
-            <span data-zh>延展：围绕同一张书桌铺开的器皿矩阵</span>
-            <span data-en>Expansion: Completing the Study &amp; Research Desk</span>
+            <span data-zh>桌角逐渐多出的四件器皿</span>
+            <span data-en>The Four Quiet Tools That Joined the Desk</span>
           </h2>
           <p>
-            <span data-zh>当 MaStudio 稳稳立住之后，一件很有趣的事发生了：书桌周围的每一个真实动作，都开始呼唤同一种气质的工具。推导完一道题，想拿考场实机按一遍验证；读一份 PDF 论文，想零上传批注和删改；准备 IB、A-Level 或 AP 课题研究，想把数据集、误差棒和 LaTeX / Typst 模板放进同一个干净页面。于是，原本分散的小需求沿着同一套「离线优先、零废话、克制微交互」的语法自然铺展开来。</span>
-            <span data-en>Once MaStudio stood on solid ground, every adjacent moment at the desk began asking for tools written in the same quiet grammar. After deriving an expression, I wanted to double-check it on a genuine exam calculator; when reading a PDF, I wanted zero-upload ink and redaction; when mentoring IB, A-Level, or AP research, I wanted datasets, error bars, and LaTeX/Typst helpers in one calm workspace.</span>
+            <span data-zh>MaStudio 稳下来之后，周围那些零散的小习惯开始顺着同一种手感向外生长。算完一道题，有时想拿考场里熟悉的计算器再按一遍；打开论文 PDF，不想为了改几个错字或划掉一行姓名就把文件上传到陌生服务器；带国际课程的学生做研究课题时，又总要在选题、数据集、误差棒和排版语法之间来回切窗口。</span>
+            <span data-en>Once MaStudio felt calm under my hands, the habits right next to it began asking for the same tone. After finishing a derivation, I wanted to double-check it on a familiar exam calculator. When opening a PDF, I hated uploading a private draft to an unknown server just to redact a name or fix a typo. And when guiding student research, datasets, error bars, and citation formats were always scattered across five tabs.</span>
           </p>
           <ul>
             <li>
-              <span data-zh><strong>双计算器实机模拟器（12 月 16 日 &mdash; 25 日）</strong>：早在 12 月 16 日打磨 <code>demo.html</code> 时，我就在本地调试 Firebird 核心——让启动直接落进计算器屏幕而非配置界面，砍掉误触重启键。圣诞节前后，<strong>TI-Nspire CX CAS</strong>（GPL-3.0）与收录 6 款真实 ROM（ClassWiz II / I / ES PLUS）、统一矢量按键丝印与快照存档的 <strong>CASIO fx</strong> 正式凑成一对。</span>
-              <span data-en><strong>The Hardware Calculator Pair (Dec 16&ndash;25)</strong>: As early as Dec 16, local Firebird prototyping focused on booting directly into the LCD screen, removing accidental restart buttons, and refining mobile safe areas. By Christmas, <strong>TI-Nspire CX CAS</strong> (GPL-3.0) and <strong>CASIO fx</strong> (6 genuine ROMs across ClassWiz II / I / ES PLUS with vector SVG legends) stood side by side.</span>
+              <span data-zh><strong>TI-Nspire CX CAS 与 CASIO fx</strong>：两台打开就直奔屏幕的网页版计算器模拟器。砍掉了容易误触的重启键，重绘了清晰的矢量按键丝印，其中 CASIO fx 一口气收纳了六款常见实机型号，切换起来像从笔袋里换一支笔。</span>
+              <span data-en><strong>TI-Nspire CX CAS &amp; CASIO fx</strong>: Two browser emulators that open straight onto the LCD, with crisp vector key legends and accidental reset buttons out of the way. CASIO fx gathers six classic models in one place, so switching feels like reaching for a different pen.</span>
             </li>
             <li>
-              <span data-zh><strong>InkSheet（12 月 25 日 &mdash; 29 日，<code>v25 &rarr; v36</code>）</strong>：为 PDF 阅读与手写批注而生的零上传工作台。移除鸡肋的页码上下微调箭头，让数字居中对称；在触控板手写体验达不到预期后，整版果断回滚绝不硬塞；补齐单页 / 双页 / 多页网格视图与批注导出；并借鉴 LumosPDF 补全真永久密文遮罩、双 PDF 视觉与文本对比、简洁直观的「每 <code>N</code> 页拆 ZIP」以及 <strong>PDF 原生段落就地改字</strong>——同时守住同心圆角搜索胶囊与「点击非活动区域即关弹窗」的手感。</span>
-              <span data-en><strong>InkSheet (Dec 25&ndash;29, <code>v25 &rarr; v36</code>)</strong>: A zero-upload PDF reader and vector ink studio. We removed clumsy page-jump spinners, rolled back unsatisfying touchpad handwriting cleanly, added Single/Spread/Grid views and review comments, and drew inspiration from LumosPDF for permanent redaction, two-PDF visual/text compare, inline split-ZIP controls, and <strong>in-place PDF paragraph text editing</strong> — always enforcing concentric pills and click-outside-to-close.</span>
+              <span data-zh><strong>InkSheet</strong>：一切都在本地浏览器完成的 PDF 阅读、涂鸦与图片工具。它从最朴素的缩放和划重点起步，慢慢长出单双页视图、永久遮蔽敏感信息、两份 PDF 对照找不同、批量拆包，以及直接点进原文段落改字的能力。中途试过一套手感不够跟手的触控板书写方案，没犹豫，直接删掉了——不好用的功能留着只会让人分心。</span>
+              <span data-en><strong>InkSheet</strong>: A zero-upload PDF reader, vector ink, and image desk. It began with crisp zooming and highlights, then grew spread views, permanent redaction, two-PDF comparison, tidy batch splitting, and in-place paragraph editing. An early touchpad handwriting attempt never felt right, so it went straight out the door.</span>
             </li>
             <li>
-              <span data-zh><strong>ICCore（12 月 27 日）</strong>：从 <code>IBStudio</code> 到 <code>ICStudio</code>，再到域名未被占用的 <strong>ICCore</strong>，把 150 个国际课程选题蓝图、20 + 36 组数据集与开放库、26 篇四阶段双语范例和 6 大交互分析引擎（Python/R 实验台、误差棒绘图、LaTeX/Typst 转换等）收进同一处学术基座。</span>
-              <span data-en><strong>ICCore (Dec 27)</strong>: Evolving from <code>IBStudio</code> to <code>ICStudio</code> and finally <strong>ICCore</strong>, gathering 150 curriculum topic blueprints, 20 + 36 datasets and repositories, 26 bilingual four-stage exemplars, and 6 interactive analysis engines into one local-first research studio.</span>
+              <span data-zh><strong>ICCore</strong>：专门为 IB、A-Level、AP 与 IGCSE 研究课题准备的资料与分析工作台。150 个选题思路、二十六篇双语拆解范例、现成的实验数据集和六只轻巧的计算分析小工具，全都安静地躺在一个可以离线打开的页面里。</span>
+              <span data-en><strong>ICCore</strong>: A calm research studio for IB, A-Level, AP, and IGCSE projects — 150 topic blueprints, 26 bilingual worked examples, ready-to-explore datasets, and six small analysis helpers living inside a single offline-capable page.</span>
             </li>
           </ul>
           <p>
-            <span data-zh>12 月 25 日，我把 <code>psprt.github.io</code> 重构为瑞士杂志风格的展陈主页，并顺手修掉所有项目在 Safari 地址栏图标外圈那圈刺眼的白底矩形，让它们在视觉上真正像同一家作坊出品的器皿。</span>
-            <span data-en>On December 25, <code>psprt.github.io</code> was redesigned into a Swiss-editorial gallery, and every project&rsquo;s address-bar favicon was refined to full-bleed geometry so Safari no longer framed them inside awkward white boxes — visually tying the whole workbench together.</span>
+            <span data-zh>圣诞节那天，我顺手把个人主页也翻新了一遍，把浏览器标签页图标外圈那条突兀的白边修掉。放在一起看时，它们总算像同一个木匠打出来的家具了。</span>
+            <span data-en>On Christmas Day, I refreshed this homepage and trimmed the awkward white borders off the tab icons. Seen together, they finally looked like furniture built by the same carpenter.</span>
           </p>
         </section>
 
@@ -742,146 +734,139 @@
         <section class="chapter" id="ch-4">
           <div class="chapter-date"><span class="chapter-dot" style="background:var(--accent-emerald);"></span><span>2026-12-25 &mdash; 12-29</span></div>
           <h2>
-            <span data-zh>穿针：抗代理 Kwikr 与踏出浏览器的 <code>kwikr-edge</code></span>
-            <span data-en>The Bridge: Proxy-Immune Kwikr &amp; Stepping onto the Home Router with <code>kwikr-edge</code></span>
+            <span data-zh>给设备之间搭一座不断线的桥：Kwikr 与家里的小节点</span>
+            <span data-en>A Bridge That Stops Dropping: Kwikr and the Router Daemon</span>
           </h2>
           <p>
-            <span data-zh>桌面工具越齐整，跨设备流转就越频繁——Chromebook、Mac、iPad 与 iPhone 之间传稿子、投屏讲解、远程画激光笔、开三方视频。12 月 9 日埋下的那个网络痛点此刻终于迎面撞上来：开了透明代理内核 + TUN + Fake-IP 后，常见的局域网互传工具要么找不到彼此，要么在直连与中继之间疯狂横跳。</span>
-            <span data-en>As the desk filled out, work bounced constantly across Chromebook, Mac, iPad, and iPhone — sending drafts, sharing screens, pointing with a laser, hopping onto three-party calls. That December 9 networking pain returned head-on: under a transparent proxy core, TUN, and Fake-IP, ordinary LAN tools either failed to discover peers or thrashed between direct and relay links.</span>
+            <span data-zh>工具多了以后，手边的 Chromebook、Mac、iPad 和手机之间每天都要传稿子、共享屏幕、打简短的视频电话。十二月九号遇到的老毛病又冒了出来：在分流规则复杂的家庭网络里，很多现成的局域网互传工具要么找不到人，要么传到一半断在半空。</span>
+            <span data-en>With more tools came more handoffs between Chromebook, Mac, iPad, and phone — tossing drafts across the room, sharing a screen, hopping onto a quick call. The same December 9 annoyance returned: inside a home network full of routing rules, ordinary peer-to-peer tools either missed each other entirely or dropped mid-transfer.</span>
           </p>
           <p>
-            <span data-zh>于是 <strong>Kwikr</strong> 在 12 月 25 日应运而生。底层是专为对抗复杂代理环境打造的端到端加密协议 <strong>KTP/1</strong>，并特意从 <code>workers.dev</code> 迁到直连更稳的 <code>pages.dev</code>。随后的四天（从本地测试一路迭代至首个正式版 <code>v1.0.0</code>）几乎是一场真机排障马拉松：彻底删掉不稳定的背景虚化源码，攻克 iPad 横屏投屏 90&deg; 旋转与移动端 PiP 卡死，把卡顿折线激光升级为连续顺滑的 Catmull-Rom 曲线并隐藏协助端视角的悬浮窗，用 <code>deviceId</code> 唯一性去重终结中继/直连重影，揪出三人通话中「永远是顶部那格黑屏、拖拽一次就恢复」的 UI 渲染 Bug，全量重绘扁平 SVG 图标，并加入音视频+屏幕打包录制、需对方授权的 LAN 盘写入，以及 <strong>5 分钟</strong>阅后即焚剪贴板。</span>
-            <span data-en><strong>Kwikr</strong> launched on December 25 atop <strong>KTP/1</strong> — an end-to-end encrypted hybrid protocol engineered for messy proxy environments — moving swiftly from <code>workers.dev</code> to <code>pages.dev</code> for reliable direct reach. Four intense days of real-device iteration led to its first official <code>v1.0.0</code> release: stripping flaky background blur cleanly, fixing iPad 90&deg; cast rotation and mobile PiP freezes, upgrading jittery laser segments to continuous Catmull-Rom curves with viewer-hidden Laser PiP, deduplicating flapping peers via <code>deviceId</code>, squashing the notorious 3-party top-tile UI wipe bug, redrawing flat SVG icons, bundling A/V+screen recording, permission-gated LAN Drive writes, and a <strong>5-minute</strong> burn-after-read clipboard.</span>
+            <span data-zh>于是 <strong>Kwikr</strong> 在圣诞夜诞生。它走的是端到端加密通道，把「日常互传」（文件、剪贴板、音视频通话、共享盘、在线 SSH/SFTP）和「远程协助」（顺滑的连续激光笔与远程桌面）拆得清清楚楚。那几天在几台真机上反复折腾：把横屏投屏旋转九十度的毛病按正，让三人通话里偶尔黑掉的那块小画面老老实实恢复，给激光笔换上柔和连贯的弧线轨迹，还加上了一张阅后即焚的剪贴板——发一段临时文字，五分钟后自己消失；后来顺手补上了<strong>直接识别并发送剪贴板里的截图</strong>，再也不用先存到桌面再挑文件了。</span>
+            <span data-en>So <strong>Kwikr</strong> began on Christmas evening over an end-to-end encrypted channel, separating everyday Transfer (files, clipboard, voice/video calls, LAN Drive, SSH/SFTP) from Remote Assist (smooth continuous laser trails and VNC). Days of testing on real hardware ironed out sideways iPad casts, a stubborn black video tile in three-party calls, and choppy pointer lines, and added a burn-after-read clipboard — plus, later on, direct <strong>clipboard screenshot pasting</strong> so you never have to save an image to disk just to send it.</span>
           </p>
           <p>
-            <span data-zh>走到 12 月 29 日，一个念头顺理成章地冒了出来：既然家里本来就有公网 IP、光猫桥接和一台运行 OpenWrt 的 GL-MT5000（<code>MT7987</code>），为什么不把 Kwikr 的中继节点直接请回家？在对路由器完成严格只读体检后，我们用纯标准库 Go 写出了零依赖静态节点 <strong><code>kwikr-edge</code></strong>（<code>CGO_ENABLED=0</code>，<code>linux/arm64</code> 仅 <code>6.44 MiB</code>，<code>linux/amd64</code> 仅 <code>6.84 MiB</code>，与网页端统一以首个正式版 <code>v1.0.0</code> 在 GitHub Release 发布），原生提供私有 KTP/1 中继、24&times;7 端到端加密共享盘/收件箱、防 SSRF 的 <code>/tcp</code> 与 <code>/api/proxy</code> 网关、WOL 局域网唤醒，以及选配内置的纯 Go STUN/TURN UDP 中继。</span>
-            <span data-en>By December 29, the next step felt inevitable: with a public IP, bridged modem, and a GL-MT5000 (<code>MT7987</code>) running OpenWrt at home, why rely solely on public relays? Following a strictly read-only router audit, we built <strong><code>kwikr-edge</code></strong> in pure stdlib Go (<code>CGO_ENABLED=0</code>: <code>6.44 MiB</code> for <code>linux/arm64</code> and <code>6.84 MiB</code> for <code>linux/amd64</code>, aligned with the web app as unified official release <code>v1.0.0</code> on GitHub), bundling a private KTP/1 relay, 24&times;7 E2EE LAN Drive/Inbox, SSRF-hardened <code>/tcp</code> &amp; <code>/api/proxy</code>, Wake-on-LAN, and an opt-in pure-Go STUN/TURN UDP relay.</span>
+            <span data-zh>再过几天，一个念头变得难以拒绝：既然家里有台二十四小时开着的 OpenWrt 路由器，为什么不把自己的私有节点直接放进去？于是我们用纯标准库 Go 写了一个只有 <code>6.44 MiB</code> 的静态小程序 <strong><code>kwikr-edge</code></strong>，丢进路由器里安静地跑着——既能帮设备发现彼此，也能当一块随时在线的加密共享盘，还能顺手唤醒书房里的电脑。</span>
+            <span data-en>A few days later, another idea felt obvious: with an OpenWrt router humming quietly at home 24/7, why not tuck a private node right onto it? We wrote <strong><code>kwikr-edge</code></strong> in pure standard-library Go — a single <code>6.44 MiB</code> static binary that helps devices find one another, keeps an encrypted Drive always awake, and can even wake a sleeping desktop across the hall.</span>
           </p>
           <div class="callout is-amber">
-            <div class="callout-title"><span data-zh>真实跨运行时互操作抓出的竞态 Bug</span><span data-en>A Real Cross-Runtime Race Caught by Interop Testing</span></div>
+            <div class="callout-title"><span data-zh>一次只差零点几秒的握手插曲</span><span data-en>A Handshake That Arrived Too Early</span></div>
             <p>
-              <span data-zh>用 Node 22 直接加载真实浏览器端 <code>kwikr-protocol.js</code> 对接 Go 编译产物时，首轮测试超时未收到共享盘公告——Go 在发出 <code>welcome</code> 后微秒级内紧跟着推送了加密的 <code>ktp-drive-announce</code>，而浏览器端的异步 WebCrypto ECDH 还没算完 <code>aesKey</code>，直接把早到密文丢弃了。在 <code>edgepeer.go</code> 中加上 <code>180ms</code> 异步延迟与会话存活复核后，8/8 项真实 JS &harr; Go 互操作与 8/8 Go <code>-race</code> 测试全部通过。</span>
-              <span data-en>Loading the actual browser <code>kwikr-protocol.js</code> inside Node 22 against the compiled Go binary immediately exposed a microsecond race: Go sent encrypted <code>ktp-drive-announce</code> before async WebCrypto ECDH finished deriving <code>aesKey</code>, silently dropping the frame. Adding a <code>180ms</code> session-checked delay in <code>edgepeer.go</code> turned both suites green: 8/8 JS&harr;Go interop and 8/8 Go <code>-race</code> tests.</span>
+              <span data-zh>第一次让网页端和路由器上的 Go 程序真刀真枪联调时，消息发过去了，页面却始终没显示共享盘。排查了半天才恍然大悟：Go 的反应太快了，刚打完招呼就紧跟着塞了一条加密消息，浏览器那头的密钥计算还没来得及落盘，干脆把早到的密文当成乱码丢掉了。加上一小段耐心的等待与状态确认后，两边才算真正默契地握上了手。</span>
+              <span data-en>During the very first live test between the browser client and the Go daemon, messages went out yet the shared Drive never appeared. The Go binary was simply too fast: it sent an encrypted announcement a moment before the browser finished deriving its session key, so the early frame was quietly dropped. Adding a brief, state-checked pause turned both sides into reliable partners.</span>
             </p>
           </div>
         </section>
 
         <!-- Chapter 5 -->
         <section class="chapter" id="ch-5">
-          <div class="chapter-date"><span class="chapter-dot" style="background:var(--accent-sky);"></span><span>2026-12-28 &mdash; 12-29</span></div>
+          <div class="chapter-date"><span class="chapter-dot" style="background:var(--accent-amber);"></span><span>2026-12-28 &mdash; 12-31</span></div>
           <h2>
-            <span data-zh>合流：回到 MaStudio &mdash; 物理翻页演示与 AI 可写闭环</span>
-            <span data-en>Convergence: Returning to MaStudio &mdash; Paper-Fold Presentation &amp; AI-Writable Loop</span>
+            <span data-zh>把网络看得更清楚一点：Kwik 与 Kwikr 的面板</span>
+            <span data-en>Seeing the Network Clearly: Kwik &amp; Its Control Board</span>
           </h2>
           <p>
-            <span data-zh>绕完这整整一圈，我们在第 20 天重新回到了最初的 <strong>MaStudio</strong>——这一次带着前面几周攒下的全部手感经验。底层先补上了精确的 <code>&pi;/12</code> 根式化简（绕过 nerdamer 符号 Bug）、<code>tan(x)</code> 渐近线断连、X/Y 轴独立缩放与理工科正体 LaTeX；紧接着，在笔记本模式里锻造了<strong>物理翻页演示模式</strong>。为了摆脱假透明卷边的廉价感，我们重写为基于欧几里得二维折纸几何的渲染模型，让单页背面保持哑光不透明、双页背面文字绝不镜像，顺手修好了 iOS Safari 首次滑动只卷边不翻页的打断 Bug，并确保在 <code>80%&ndash;175%</code> 浏览器缩放下顶栏与侧栏依然稳当优雅。</span>
-            <span data-en>On day twenty, the arc circled straight back to <strong>MaStudio</strong> — armed with every lesson earned along the way. First came sharper math foundations: exact <code>&pi;/12</code> radical simplification (bypassing a nerdamer sign bug), crisp <code>tan(x)</code> asymptote breaks, independent X/Y scaling, and upright scientific LaTeX. Then came <strong>Notebook Presentation Mode</strong>, rebuilt around Euclidean 2D paper-fold geometry with opaque matte single-page backs, upright non-mirrored spread backs, a proper fix for iOS Safari&rsquo;s first-swipe abort, and resilient toolbar geometry across <code>80%&ndash;175%</code> browser zoom.</span>
+            <span data-zh>路由器上的 <code>kwikr-edge</code> 稳稳跑起来之后，一个新的好奇心跟着冒了出来：平时我们只知道「通了」或「断了」，却很难在干净的界面里看清连接去了哪里、某条规则为什么命中、或者该怎么给本地运行的 AI 工具划出一块安全的出口边界。</span>
+            <span data-en>Once <code>kwikr-edge</code> was happily running on the router, a new curiosity surfaced. Most days you only know whether a network is &ldquo;up&rdquo; or &ldquo;down&rdquo; — it is surprisingly hard to get a calm view of where connections go, why a rule fired, or how to give local AI tools a tidy egress boundary.</span>
           </p>
           <p>
-            <span data-zh>而真正让整个生态首尾相连的一步，发生在 12 月 29 日晚上。既然 <strong>MaStudio</strong> 早在几天前就已经备好了 Cloudflare D1 <code>collab_rooms</code> 和轻巧的 <strong>6 位协作码</strong>，它其实早已具备让 AI 直接往里创作的地基。于是不做任何数据库迁移、也不重写前端，我们在现有后端之上架起了语义编译层 <strong>API v1.1</strong>，一次打通 <code>notebook</code>、<code>calc</code>、<code>canvas</code>（支持 <code>nodes</code> + <code>edges</code> 自动无重叠布局与 2D/3D 几何）及三模合一的 <code>studio</code>，并同时给出两条互不冲突的入口：</span>
-            <span data-en>The keystone snapped into place on the evening of December 29. Because MaStudio already had Cloudflare D1 <code>collab_rooms</code> and frictionless <strong>6-char Collab Codes</strong>, the soil for AI-native authoring was already fertile. With <strong>zero SQL migrations and zero frontend rewrites</strong>, we layered a semantic compiler (<strong>API v1.1</strong>) spanning <code>notebook</code>, <code>calc</code>, <code>canvas</code> (auto-layout <code>nodes</code> + <code>edges</code> plus 2D/3D geometry), and unified <code>studio</code> — exposed through two parallel, non-conflicting paths:</span>
+            <span data-zh>这就是 <strong>Kwik</strong> 的由来——一台用纯 Go 写就、克制又透明的可编程网络工作台。我们把实时事件流、Prometheus 指标、终端仪表盘 <code>kwik top</code>、热重载配置、自然语言规则、AI 出口沙箱与 MCP 控制接口，连同 <code>KTP/1</code> 私有互联能力一起收进了同一个轻巧的内核里，并同时准备了无界面命令行、桌面端 GUI 和 Android 客户端。</span>
+            <span data-en>That is how <strong>Kwik</strong> took shape: a lean, transparent programmable network workbench written in pure Go. Real-time event streams, Prometheus metrics, the <code>kwik top</code> terminal view, atomic config reloads, natural-language policy rules, an AI egress sandbox with MCP controls, and <code>KTP/1</code> private networking all live in one compact core — available as a pure CLI, a Desktop GUI, and an Android APK.</span>
           </p>
-          <ul>
-            <li>
-              <span data-zh><strong>方案 A（普通网页 AI · 零 Gem 一键导入）</strong>：就在 MaStudio 新建菜单里复制轻量提示词，把任何网页 AI 返回的 Markdown / JSON 盲贴回来即可生成，导入前自动创建本地快照备份，离线也能兜底。</span>
-              <span data-en><strong>Track A (Zero-Gem AI Import for everyday chats)</strong>: Copy a concise prompt straight from MaStudio&rsquo;s menu, paste back any ordinary web AI&rsquo;s Markdown/JSON reply, and get an auto-snapshotted, offline-safe import.</span>
-            </li>
-            <li>
-              <span data-zh><strong>方案 D（Agent 原生 · <code>mastudio-mcp</code>）</strong>：零依赖标准 stdio MCP Server，暴露 7 个强类型工具。当晚实机联调 <code>https://mastudio.pages.dev</code>，一次把包含讲义、滑块计算台与 9 元素蓝图演草板的三模 <code>studio</code> 直接投递进了 <code>CMNFPQ</code> 协作码收件箱，零警告。</span>
-              <span data-en><strong>Track D (Agent-native <code>mastudio-mcp</code>)</strong>: A zero-dependency stdio MCP server exposing 7 typed tools. Live verification against <code>https://mastudio.pages.dev</code> delivered a unified 3-mode studio straight into Collab Code inbox <code>CMNFPQ</code> with zero warnings.</span>
-            </li>
-          </ul>
+          <p>
+            <span data-zh>有趣的是，原本我打算单独再做一套线上管理后台，做到一半才一拍脑袋：手边不是早就有 <strong>Kwikr</strong> 了吗？于是它干脆多了一个干净的「控制面板」标签页，既能实时展开策略组切换、测延迟、翻连接与日志，也不用再多开一个网址。原本写到一半的独立网页也没浪费，设计思路直接喂给了 Kwik 的桌面与移动端界面。</span>
+            <span data-en>Halfway through sketching a separate web dashboard for it, the simpler answer practically waved from across the screen: <strong>Kwikr</strong> was already open right there. Adding a quiet Control Board tab let me expand policy groups, check latencies, and inspect live connections and logs without juggling another site — while the early dashboard ideas fed straight into Kwik&rsquo;s desktop and mobile apps.</span>
+          </p>
         </section>
 
         <!-- Chapter 6 -->
         <section class="chapter" id="ch-6">
-          <div class="chapter-date"><span class="chapter-dot" style="background:var(--accent-blue);"></span><span>2026-12-30 &mdash; 12-31</span></div>
+          <div class="chapter-date"><span class="chapter-dot" style="background:var(--accent-sky);"></span><span>2026-12-28 &mdash; 12-31</span></div>
           <h2>
-            <span data-zh>精修：MaStudio 去冗余、修本质与全面收口</span>
-            <span data-en>Polish: Subtractive Craft &amp; Precision Refinements in MaStudio</span>
+            <span data-zh>回到最初那张纸：折纸翻页、AI 接口与年底清扫</span>
+            <span data-en>Back to the First Page: Paper Folds, AI Loops &amp; Year-End Tidy-Up</span>
           </h2>
           <p>
-            <span data-zh>年底最后两天，我们给 <strong>MaStudio</strong> 做了一场彻底的「去冗余、修本质」收口：删净鸡肋语音源码与重复的「极值」工具栏按钮，砍掉失败的多引擎切换回归单一高精度本地手写引擎，把自然语言解析升级为双语 v2、补齐 501 条函数的随机示例池与全量快捷键，修掉化学 <code>limitingReagent</code> 三参数简写、裸 <code>\ce{}</code>/<code>\pu{}</code> 渲染，并用包络范围锁轴彻底治好了滑块调参时坐标轴跟着乱伸缩的毛病。</span>
-            <span data-en>Over the final two days of the year, <strong>MaStudio</strong> received a thorough subtractive polish: removing unused voice input and the duplicate extrema toolbar button, consolidating handwriting back to one accurate local engine, upgrading bilingual natural-language parsing, completing 501 randomized command example pools and shortcuts, fixing 3-arg <code>limitingReagent</code> and bare <code>\ce{}</code>/<code>\pu{}</code> rendering, and locking slider plot axes via envelope precomputation.</span>
+            <span data-zh>绕完这一大圈，年底最后几天我又回到了最初的 <strong>MaStudio</strong>。这一次它不再只是能算题的草稿纸：笔记本里多了接近真实纸张弯折阴影的<strong>翻页演示模式</strong>（翻到背面文字也不会镜像倒过来，在 iPad 上第一次轻滑就能顺畅翻过去），还借着那串早就在云端的六位协作码，顺手接上了 AI 文档接口与 MCP——无论是把网页 AI 生成的笔记一键贴回来，还是让本地助手直接把图表和推导写进房间，打开页面就能接着改。</span>
+            <span data-en>Coming full circle during the final days of December, I returned to where everything started: <strong>MaStudio</strong>. The notebook gained a calm <strong>paper-fold presentation mode</strong> — matte backs, upright non-mirrored spreads, smooth first-swipe turns on iPad — and those six-character collab rooms turned out to be the cleanest doorway for AI authoring. Paste a Markdown draft from any web AI, or let an MCP assistant write graphs and derivations straight into a room, and it is ready to edit immediately.</span>
           </p>
           <p>
-            <span data-zh>紧接着又做了一轮图标一致性清扫：补齐扁平单色 SVG 的 <code>stepPrev</code>、<code>stepNext</code>、<code>skipStart</code> 等播放与控制图标，彻底替换掉画板代数栏与滑块动画条里最后一批残留的 Unicode 拟物符号，让整套三模工作台在深浅主题和跨操作系统下都保持同一份安静锋利的视觉质感。</span>
-            <span data-en>A final iconography sweep followed, adding flat monochrome SVG <code>stepPrev</code>, <code>stepNext</code>, and <code>skipStart</code> icons and replacing the last stray Unicode/skeuomorphic playback symbols in the canvas algebra bar and slider docks — keeping all three workspace modes visually crisp and uniform across operating systems and themes.</span>
+            <span data-zh>跨年之前的最后一次打磨，依然是在做减法。我删掉了平时几乎不会去点的语音输入和重复按钮，收起了失败的多引擎切换、只保留一套最顺手的本地手写识别；顺手修掉了几个让人哭笑不得的小瑕疵——比如拉动参数滑块想看振幅变化时，曲线稳稳趴在原地、反倒是纵坐标刻度跟着上下乱跳。改完之后，曲线终于像教科书里那样安静地呼吸了。所有残留的拟物播放小符号，也一并换成了线条利落的扁平矢量图标。</span>
+            <span data-en>The very last evening before the new year went to tidying up. Unused voice controls and duplicate toolbar buttons came out; handwriting went back to one dependable local engine; and a handful of small quirks finally behaved — like dragging a slider to watch an amplitude grow, only to find the curve standing still while the y-axis stretched up and down instead. Once fixed, the graph breathed calmly on the page. Even the last stray decorative playback glyphs were redrawn as flat monochrome vectors.</span>
           </p>
         </section>
 
         <!-- Chapter 7 -->
         <section class="chapter" id="ch-7">
-          <div class="chapter-date"><span class="chapter-dot" style="background:var(--ink);"></span><span>EPILOGUE &middot; ONE SYSTEM</span></div>
+          <div class="chapter-date"><span class="chapter-dot" style="background:var(--ink);"></span><span>EPILOGUE</span></div>
           <h2>
-            <span data-zh>尾声：汇成一条线</span>
-            <span data-en>Epilogue: One Continuous Line</span>
+            <span data-zh>尾声</span>
+            <span data-en>Epilogue</span>
           </h2>
           <p>
-            <span data-zh>把这二十三天摊开在纸上再看，脉络其实清澈得很：最初那份手搓 <code>demo.html</code> 决定了「轻量、离线、克制」的底层基因；围绕书桌长出的模拟器、PDF 批注与研究平台补齐了内容器皿；为了在复杂代理网络下自由流转而诞生的 <strong>Kwikr</strong> 一路延伸出 24&times;7 在线的 <code>kwikr-edge</code> 守护进程；而最终的 AI API、MCP 与年底精修收口又回过头来，让灵感可以直接落进那间 6 位协作码打开的工作台。它们不是散落的六个仓，而是<strong>同一套顺手的个人计算系统</strong>。</span>
-            <span data-en>Laid out on one sheet, the twenty-three days read remarkably clearly. The hand-crafted <code>demo.html</code> set the DNA (light, offline-first, quiet craft). The calculators, PDF studio, and curriculum hub rounded out the desk. <strong>Kwikr</strong> stepped past proxy friction with its 24&times;7 <code>kwikr-edge</code> daemon. And MaStudio&rsquo;s AI API, MCP, and year-end polish closed the top loop — letting ideas land straight inside a room unlocked by a 6-char code. Not six scattered repos, but <strong>one coherent personal computing stack</strong>.</span>
+            <span data-zh>二十三天说长不长，说短也不短。回头看这七件东西，它们既没有宏大的商业故事，也不是什么为了赶热点拼出来的作品。不过是一个普通使用者遇到了一连串不顺手的小地方，然后一次又一次坐下来，把它们修到自己每天愿意打开的样子。</span>
+            <span data-en>Twenty-three days pass quietly when you are enjoying the work. Looking across these seven tools, there is no grand pitch behind them — just a series of small frictions noticed during ordinary evenings, patiently smoothed down until each tool felt worth opening the next day.</span>
           </p>
 
-          <!-- Inline Convergence Architecture Diagram (Theme-aware SVG) -->
-          <div class="diagram-card" aria-label="Ecosystem convergence diagram">
+          <div class="diagram-card" aria-label="How the seven projects grew around one desk">
             <div class="diagram-inner">
-              <svg viewBox="0 0 680 192" fill="none" role="img" aria-label="23-day ecosystem convergence flow from demo.html to MaStudio AI API and MCP">
-                <!-- Connector paths -->
-                <path d="M126 96 L158 96" stroke="var(--line-strong)" stroke-width="1.6"/>
-                <path d="M266 96 C284 96 286 42 304 42" stroke="var(--line-strong)" stroke-width="1.5"/>
-                <path d="M266 96 L304 96" stroke="var(--line-strong)" stroke-width="1.5"/>
-                <path d="M266 96 C284 96 286 150 304 150" stroke="var(--line-strong)" stroke-width="1.5"/>
-                <path d="M430 42 C448 42 450 96 468 96" stroke="var(--line-strong)" stroke-width="1.5"/>
-                <path d="M430 96 L468 96" stroke="var(--line-strong)" stroke-width="1.5"/>
-                <path d="M430 150 C448 150 450 96 468 96" stroke="var(--line-strong)" stroke-width="1.5"/>
-                <path d="M558 96 L576 96" stroke="var(--accent-blue)" stroke-width="1.8"/>
+              <svg viewBox="0 0 680 206" fill="none" role="img" aria-label="Flow from demo.html and HomeLab through calculators, InkSheet, ICCore, Kwikr, and Kwik back to MaStudio">
+                <path d="M126 103 L156 103" stroke="var(--line-strong)" stroke-width="1.6"/>
+                <path d="M262 103 C282 103 282 36 304 36" stroke="var(--line-strong)" stroke-width="1.4"/>
+                <path d="M262 103 C282 103 282 81 304 81" stroke="var(--line-strong)" stroke-width="1.4"/>
+                <path d="M262 103 C282 103 282 126 304 126" stroke="var(--line-strong)" stroke-width="1.4"/>
+                <path d="M262 103 C282 103 282 171 304 171" stroke="var(--line-strong)" stroke-width="1.4"/>
+                <path d="M446 36 C468 36 468 103 488 103" stroke="var(--line-strong)" stroke-width="1.4"/>
+                <path d="M446 81 C468 81 468 103 488 103" stroke="var(--line-strong)" stroke-width="1.4"/>
+                <path d="M446 126 C468 126 468 103 488 103" stroke="var(--line-strong)" stroke-width="1.4"/>
+                <path d="M446 171 C468 171 468 103 488 103" stroke="var(--accent-amber)" stroke-opacity="0.7" stroke-width="1.5"/>
+                <path d="M375 148 L375 151" stroke="var(--accent-emerald)" stroke-width="1.4"/>
 
-                <!-- Node 1: Origins -->
-                <rect x="12" y="64" width="114" height="64" rx="12" fill="var(--card)" stroke="var(--accent-amber)" stroke-width="1.5"/>
-                <text x="69" y="84" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="700" fill="var(--muted)">12-09 / 12-12</text>
-                <text x="69" y="102" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="var(--ink)">demo.html</text>
-                <text x="69" y="116" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="var(--muted)">+ HomeLab / Typst</text>
+                <!-- Origins -->
+                <rect x="12" y="70" width="114" height="66" rx="12" fill="var(--card)" stroke="var(--accent-amber)" stroke-width="1.5"/>
+                <text x="69" y="90" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="8.6" font-weight="700" fill="var(--muted)">12-09 / 12-12</text>
+                <text x="69" y="108" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="var(--ink)">demo.html</text>
+                <text x="69" y="122" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.2" fill="var(--muted)">&amp; Home Router</text>
 
-                <!-- Node 2: MaStudio Core -->
-                <rect x="158" y="64" width="108" height="64" rx="12" fill="var(--card)" stroke="var(--accent-blue)" stroke-width="1.5"/>
-                <text x="212" y="84" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="700" fill="var(--muted)">12-13 / 12-24</text>
-                <text x="212" y="102" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="var(--ink)">MaStudio</text>
-                <text x="212" y="116" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="var(--muted)">CAS &middot; 6-Char Collab</text>
+                <!-- MaStudio -->
+                <rect x="156" y="70" width="106" height="66" rx="12" fill="var(--card)" stroke="var(--accent-blue)" stroke-width="1.5"/>
+                <text x="209" y="90" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="8.6" font-weight="700" fill="var(--muted)">12-13 / 12-24</text>
+                <text x="209" y="108" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="var(--ink)">MaStudio</text>
+                <text x="209" y="122" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.2" fill="var(--muted)">CAS &middot; 6-Char Code</text>
 
-                <!-- Middle branch A: Emulators -->
-                <rect x="304" y="18" width="126" height="46" rx="10" fill="var(--card)" stroke="var(--accent-indigo)" stroke-width="1.3"/>
-                <text x="367" y="38" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--ink)">CASIO fx &amp; TI-Nspire</text>
-                <text x="367" y="52" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="8.8" fill="var(--muted)">6 ROMs &middot; Firebird</text>
+                <!-- Branch 1: Calculators -->
+                <rect x="304" y="16" width="142" height="40" rx="10" fill="var(--card)" stroke="var(--accent-sky)" stroke-width="1.3"/>
+                <text x="375" y="34" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.8" font-weight="700" fill="var(--ink)">CASIO fx &amp; TI-Nspire</text>
+                <text x="375" y="47" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="8.2" fill="var(--muted)">Exam Emulators</text>
 
-                <!-- Middle branch B: Docs & Research -->
-                <rect x="304" y="73" width="126" height="46" rx="10" fill="var(--card)" stroke="var(--accent-indigo)" stroke-width="1.3"/>
-                <text x="367" y="93" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--ink)">InkSheet &amp; ICCore</text>
-                <text x="367" y="107" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="8.8" fill="var(--muted)">Zero-Upload &middot; 150 Topics</text>
+                <!-- Branch 2: InkSheet & ICCore -->
+                <rect x="304" y="61" width="142" height="40" rx="10" fill="var(--card)" stroke="var(--accent-indigo)" stroke-width="1.3"/>
+                <text x="375" y="79" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.8" font-weight="700" fill="var(--ink)">InkSheet &amp; ICCore</text>
+                <text x="375" y="92" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="8.2" fill="var(--muted)">PDF &amp; Research</text>
 
-                <!-- Middle branch C: Transport & Edge -->
-                <rect x="304" y="128" width="126" height="46" rx="10" fill="var(--card)" stroke="var(--accent-emerald)" stroke-width="1.3"/>
-                <text x="367" y="148" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--ink)">Kwikr &rarr; kwikr-edge</text>
-                <text x="367" y="162" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="8.8" fill="var(--muted)">KTP/1 &middot; Go STUN/TURN</text>
+                <!-- Branch 3: Kwikr + Edge -->
+                <rect x="304" y="106" width="142" height="40" rx="10" fill="var(--card)" stroke="var(--accent-emerald)" stroke-width="1.3"/>
+                <text x="375" y="124" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.8" font-weight="700" fill="var(--ink)">Kwikr &amp; kwikr-edge</text>
+                <text x="375" y="137" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="8.2" fill="var(--muted)">Transfer &middot; Board</text>
 
-                <!-- Node 4: Craft convergence -->
-                <rect x="468" y="64" width="90" height="64" rx="12" fill="var(--card)" stroke="var(--accent-sky)" stroke-width="1.5"/>
-                <text x="513" y="84" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="700" fill="var(--muted)">12-28 / 31</text>
-                <text x="513" y="102" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="var(--ink)">Paper-Fold &amp;</text>
-                <text x="513" y="116" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="var(--muted)">Flat SVG Polish</text>
+                <!-- Branch 4: Kwik -->
+                <rect x="304" y="151" width="142" height="40" rx="10" fill="var(--card)" stroke="var(--accent-amber)" stroke-width="1.4"/>
+                <text x="375" y="169" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.8" font-weight="700" fill="var(--ink)">Kwik (Pure Go)</text>
+                <text x="375" y="182" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="8.2" fill="var(--muted)">Metrics &middot; Sandbox &middot; KTP/1</text>
 
-                <!-- Node 5: AI Loop -->
-                <rect x="576" y="60" width="92" height="72" rx="12" fill="var(--card)" stroke="var(--accent-blue)" stroke-width="1.8"/>
-                <text x="622" y="81" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="700" fill="var(--accent-blue)">LOOP CLOSED</text>
-                <text x="622" y="100" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="var(--ink)">API v1.1</text>
-                <text x="622" y="115" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="var(--muted)">AI Import &amp; MCP</text>
+                <!-- Year-end return -->
+                <rect x="488" y="66" width="178" height="74" rx="12" fill="var(--card)" stroke="var(--accent-blue)" stroke-width="1.7"/>
+                <text x="577" y="88" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="8.6" font-weight="700" fill="var(--accent-blue)">12-28 / 12-31</text>
+                <text x="577" y="107" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" fill="var(--ink)">One Quiet Workbench</text>
+                <text x="577" y="123" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.2" fill="var(--muted)">Paper Fold &middot; Flat SVG &middot; MCP</text>
 
-                <!-- Subtle loop-back arc -->
-                <path d="M622 132 C622 184 212 184 212 130" stroke="var(--accent-blue)" stroke-opacity="0.38" stroke-width="1.3" stroke-dasharray="4 4"/>
+                <!-- Subtle loop back arc -->
+                <path d="M577 140 C577 200 209 200 209 138" stroke="var(--accent-blue)" stroke-opacity="0.32" stroke-width="1.3" stroke-dasharray="4 4"/>
               </svg>
             </div>
             <div class="diagram-caption">
-              <span data-zh>从一份手搓 <code>demo.html</code> 出发，横向铺开书桌与边缘网络，最终借由 API v1.1 与 MCP 闭环流回 MaStudio。</span>
-              <span data-en>Starting from <code>demo.html</code>, branching across the desk and home edge network, and closing back into MaStudio via API v1.1 &amp; MCP.</span>
+              <span data-zh>从一份草稿页和家用路由器出发，在二十三天里长出七件彼此呼应的小工具。</span>
+              <span data-en>From one scratchpad and a home router to seven quiet tools that share the same desk.</span>
             </div>
           </div>
 
@@ -889,41 +874,41 @@
             <table>
               <thead>
                 <tr>
-                  <th><span data-zh>阶段</span><span data-en>Phase</span></th>
-                  <th><span data-zh>关键项目</span><span data-en>Focus</span></th>
-                  <th><span data-zh>决定性转折</span><span data-en>Turning Point</span></th>
+                  <th><span data-zh>时间</span><span data-en>When</span></th>
+                  <th><span data-zh>落下的东西</span><span data-en>What Happened</span></th>
+                  <th><span data-zh>留下的经验</span><span data-en>What Stayed</span></th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td class="col-date">12-09 &mdash; 12-12</td>
-                  <td>HomeLab / Typst / <code>demo.html</code></td>
-                  <td><span data-zh>手搓数学原型正式起步，埋下抗代理网络伏笔</span><span data-en>Hand-crafted math prototype begins; proxy pain noted</span></td>
+                  <td><span data-zh>家庭网络调优、排版练习纸、<code>demo.html</code></span><span data-en>Home router tuning, worksheets &amp; <code>demo.html</code></span></td>
+                  <td><span data-zh>从明天就要用的小文件开始</span><span data-en>Start with the file you need tomorrow</span></td>
                 </tr>
                 <tr>
                   <td class="col-date">12-13 &mdash; 12-24</td>
-                  <td>MaStudio / <code>psprt/src</code></td>
-                  <td><span data-zh>确立同心圆角、回滚重做 <code>fixed.txt</code>、废除登录改用 6 位协作码</span><span data-en>Concentric radii, clean <code>fixed.txt</code> rebuild, 6-char Collab Codes</span></td>
+                  <td>MaStudio</td>
+                  <td><span data-zh>敢于回滚，拆掉登录墙换成六位协作码</span><span data-en>Roll back cleanly; trade logins for a 6-char code</span></td>
                 </tr>
                 <tr>
                   <td class="col-date">12-16 &mdash; 12-27</td>
-                  <td>TI-Nspire / CASIO fx / InkSheet / ICCore</td>
-                  <td><span data-zh>补齐模拟器、PDF 就地改字与学术平台，重塑 <code>psprt.github.io</code></span><span data-en>Emulators, in-place PDF edits, curriculum hub &amp; homepage gallery</span></td>
+                  <td>CASIO fx / TI-Nspire / InkSheet / ICCore</td>
+                  <td><span data-zh>离线优先，手感不对的功能宁可删掉</span><span data-en>Offline-first; drop anything that feels clumsy</span></td>
                 </tr>
                 <tr>
                   <td class="col-date">12-25 &mdash; 12-29</td>
-                  <td>Kwikr <code>v1.0.0</code> / <code>kwikr-edge</code></td>
-                  <td><span data-zh>攻克真机通话/投屏，落地 <code>6.44 MiB</code> Go + STUN/TURN 路由器节点</span><span data-en>Real-device A/V hardening &amp; 6.44 MiB Go + STUN/TURN edge release</span></td>
+                  <td>Kwikr / <code>kwikr-edge</code></td>
+                  <td><span data-zh>端到端加密互传、截图直发与路由器小节点</span><span data-en>Encrypted transfer, direct screenshots &amp; router daemon</span></td>
                 </tr>
                 <tr>
-                  <td class="col-date">12-28 &mdash; 12-29</td>
-                  <td>MaStudio Paper-Fold / API v1.1 / MCP</td>
-                  <td><span data-zh>物理翻页演示成型，零迁移打通普通 AI 导入与 Agent MCP 闭环</span><span data-en>Paper-fold presentation &amp; zero-migration AI Import + MCP loop</span></td>
+                  <td class="col-date">12-29 &mdash; 12-31</td>
+                  <td>Kwik / Kwikr Board</td>
+                  <td><span data-zh>让连接与规则变得透明，把面板直接收进 Kwikr</span><span data-en>Keep routing observable; fold the board into Kwikr</span></td>
                 </tr>
                 <tr>
-                  <td class="col-date">12-30 &mdash; 12-31</td>
-                  <td>MaStudio Polish</td>
-                  <td><span data-zh>去冗余收口：移除语音与重复按钮，回归单手写引擎，补齐 501 示例、裸 <code>\ce</code>/<code>\pu</code>、锁轴滑块与全量扁平 SVG 图标</span><span data-en>Subtractive polish: single handwriting engine, 501 example pools, bare <code>\ce</code>/<code>\pu</code>, locked slider axes &amp; flat SVG icons</span></td>
+                  <td class="col-date">12-28 &mdash; 12-31</td>
+                  <td><span data-zh>MaStudio 翻页演示、AI 接口与清扫</span><span data-en>MaStudio paper folds, AI loop &amp; polish</span></td>
+                  <td><span data-zh>稳住坐标轴、换平矢量图标、少即是多</span><span data-en>Steady axes, flat vector icons, less is calm</span></td>
                 </tr>
               </tbody>
             </table>
@@ -931,24 +916,24 @@
 
           <div class="mini-principles">
             <div class="mini-principle">
-              <span class="mini-principle-idx">01 &middot; LEAN</span>
-              <h3><span data-zh>离线优先，单文件克制</span><span data-en>Offline-First &amp; Lean</span></h3>
-              <p><span data-zh>能用原生 PWA 和纯标准库 Go <code>6.44 MiB</code> 静态包解决的，绝不引入沉重运行时。</span><span data-en>Wherever native PWAs or a 6.44 MiB stdlib Go binary suffice, skip heavy runtimes.</span></p>
+              <span class="mini-principle-idx">01 &middot; LIGHT</span>
+              <h3><span data-zh>能轻一点，就轻一点</span><span data-en>Keep It Light</span></h3>
+              <p><span data-zh>一个网页或一个几兆的静态程序能办好的事，就不必惊动沉重的安装包和数据库。</span><span data-en>If a single web page or a small static binary handles it, leave the heavy runtime behind.</span></p>
             </div>
             <div class="mini-principle">
-              <span class="mini-principle-idx">02 &middot; SUBTRACT</span>
-              <h3><span data-zh>敢于做减法与回滚</span><span data-en>Fearless Subtraction</span></h3>
-              <p><span data-zh>多余的登录框、飘忽的背景虚化、别扭的触控板手写——删干净比凑合留着强一百倍。</span><span data-en>Forced logins, flaky blur, clumsy handwriting — clean removal always beats broken chrome.</span></p>
+              <span class="mini-principle-idx">02 &middot; HONEST</span>
+              <h3><span data-zh>敢删，才留得住顺手</span><span data-en>Dare to Delete</span></h3>
+              <p><span data-zh>不好用的按钮、多余的登录框、别扭的过渡动画，干脆拿走比勉强留在角落里舒服得多。</span><span data-en>Taking away an awkward control makes the whole desk feel lighter immediately.</span></p>
             </div>
             <div class="mini-principle">
-              <span class="mini-principle-idx">03 &middot; CRAFT</span>
-              <h3><span data-zh>对毫米级细节偏执</span><span data-en>Millimeter Craft</span></h3>
-              <p><span data-zh>同心圆角、数字中文留白、iOS 首滑翻页、无白边地址栏图标、无镜像纸背，好用全在细节里。</span><span data-en>Concentric radii, CJK-number spacing, iOS first-swipe turns, full-bleed icons, upright paper backs.</span></p>
+              <span class="mini-principle-idx">03 &middot; QUIET</span>
+              <h3><span data-zh>把注意力还给内容</span><span data-en>Stay Out of the Way</span></h3>
+              <p><span data-zh>同心的圆角、不乱跳的坐标轴、翻到背面不会镜像的纸页——好细节往往让人忘记工具本身。</span><span data-en>Concentric pills, calm axes, upright paper backs — good craft disappears behind the work.</span></p>
             </div>
             <div class="mini-principle">
-              <span class="mini-principle-idx">04 &middot; VERIFY</span>
-              <h3><span data-zh>真实边界下见真章</span><span data-en>Real-Boundary Testing</span></h3>
-              <p><span data-zh>用真浏览器 JS 对接编译 Go、用真 MCP 打线上环境、用真机 Safari 验手势，才能揪出隐形竞态。</span><span data-en>Browser JS against Go, live MCP against prod, real Safari gestures — that&rsquo;s where real bugs hide.</span></p>
+              <span class="mini-principle-idx">04 &middot; REAL</span>
+              <h3><span data-zh>回到真实设备里检验</span><span data-en>Test on Real Devices</span></h3>
+              <p><span data-zh>很多藏得最深的问题，只有真的拿 iPad 划一下、拿路由器连一次，才会自己走出来。</span><span data-en>The truest bugs only introduce themselves once you swipe on a real screen or dial a real router.</span></p>
             </div>
           </div>
 
