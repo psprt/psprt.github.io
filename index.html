@@ -872,8 +872,8 @@
             </div>
             <h3 class="work-title"><svg class="work-brand-icon" viewBox="0 0 128 128" fill="none" aria-hidden="true"><rect width="128" height="128" fill="#12151C"/><path d="M32 64h64" stroke="rgba(255,255,255,0.22)" stroke-width="3" stroke-dasharray="4 6"/><path d="M26 78L54 50M54 50H36M54 50v18" stroke="#F2F4F8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M102 50L74 78M74 78h18M74 78V60" stroke="#38BDF8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="64" cy="64" r="6" fill="#10B981"/></svg>Kwikr</h3>
             <p class="work-desc">
-              <span data-zh>端到端加密的跨平台互联工作台（互传 / 共享盘 / 云盘 / SSH / 协助 / 边缘 / 面板七大视图）：支持局域网与私有空间文件互传、剪贴板<strong>图片与文字</strong>直发（支持 <code>Ctrl/⌘+V</code> 截图预览与阅后即焚）、多方音视频通话与实时录制、权限可控共享盘、WebDAV/S3 云盘、在线 SSH/SFTP、远程协助连续激光指引与 VNC 桌面，内建实时<strong>控制面板</strong>，并配套零依赖 Go 边缘节点 <strong><code>kwikr-edge</code></strong>。</span>
-              <span data-en>An end-to-end encrypted cross-platform workspace across seven tabs (Transfer, LAN Drive, Cloud, SSH, Assist, Edge, and Board): LAN/Space files, direct clipboard <strong>image &amp; text</strong> sending (<code>Ctrl/⌘+V</code> paste preview &amp; burn-after-read), self-healing multi-party calls with recording, permission-gated LAN Drive writes, WebDAV/S3, WebSSH + SFTP, Remote Assist with continuous Catmull-Rom laser trails &amp; VNC, a built-in <strong>Control Board</strong>, and the zero-dependency Go edge daemon <strong><code>kwikr-edge</code></strong>.</span>
+              <span data-zh>端到端加密的跨平台互联工作台（互传 / 共享盘 / 云盘 / SSH / 协助 / 边缘 / 面板七大视图）：支持局域网与私有空间文件互传、剪贴板<strong>图片、文字与多格式文件</strong>直发（支持 <code>Ctrl/⌘+V</code> 粘贴与阅后即焚）、实时 RTT 探测、多方音视频通话与录制、权限可控共享盘、WebDAV/S3 云盘、在线 SSH/SFTP、远程协助连续激光指引与 VNC 桌面，内建实时<strong>控制面板</strong>与离线 <strong><code>Kwik Board</code></strong>，配套零依赖 Go 边缘节点 <strong><code>kwikr-edge v1.1.0</code></strong>（Grants / Funnel / Shell）。</span>
+              <span data-en>An end-to-end encrypted cross-platform workspace across seven tabs (Transfer, LAN Drive, Cloud, SSH, Assist, Edge, and Board): LAN/Space files, direct clipboard <strong>image, text &amp; file</strong> sending (<code>Ctrl/⌘+V</code> &amp; burn-after-read), live RTT probing, self-healing multi-party calls with recording, permission-gated LAN Drive writes, WebDAV/S3, WebSSH + SFTP, Remote Assist with continuous Catmull-Rom laser trails &amp; VNC, a built-in <strong>Control Board</strong> &amp; standalone <strong><code>Kwik Board</code></strong>, and the zero-dependency Go edge daemon <strong><code>kwikr-edge v1.1.0</code></strong> (Grants / Funnel / Shell).</span>
             </p>
             <div class="chip-row">
               <span class="chip">KTP/1 E2EE</span>
@@ -900,7 +900,7 @@
               <text x="64" y="25.5" font-family="ui-monospace,Consolas,monospace" font-size="9.5" fill="var(--muted)">Kwikr — KTP/1 · E2EE</text>
               <rect x="308" y="13.5" width="94" height="17" rx="8.5" fill="rgba(16,185,129,0.14)" stroke="rgba(16,185,129,0.35)" stroke-width="0.9"/>
               <circle cx="319" cy="22" r="2.6" fill="var(--accent-emerald)"/>
-              <text x="326.5" y="25" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600" fill="var(--accent-emerald)">v1.0.0 · E2EE</text>
+              <text x="326.5" y="25" font-family="ui-monospace,Consolas,monospace" font-size="8" font-weight="600" fill="var(--accent-emerald)">v1.1.0 · E2EE</text>
               <line x1="6" y1="36" x2="414" y2="36" stroke="var(--line)" stroke-width="1"/>
 
               <!-- Subtle network grid backdrop -->
@@ -976,8 +976,8 @@
             </div>
             <h3 class="work-title"><svg class="work-brand-icon" viewBox="0 0 128 128" fill="none" aria-hidden="true"><rect width="128" height="128" fill="#12151C"/><path d="M64 22L100 43V85L64 106L28 85V43L64 22Z" stroke="rgba(242,244,248,0.24)" stroke-width="3.5" stroke-linejoin="round"/><path d="M64 22L100 43V64" stroke="#38BDF8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M64 106L28 85V64" stroke="#F2F4F8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 76L84 52" stroke="#F2F4F8" stroke-width="7" stroke-linecap="round"/><circle cx="64" cy="64" r="10" fill="#10B981" stroke="#12151C" stroke-width="3.5"/></svg>Kwik</h3>
             <p class="work-desc">
-              <span data-zh>面向自托管环境与 AI 工作流的纯 Go 可编程网络工作台：内建实时可观测接口（SSE 事件流、Prometheus 指标与 <code>kwik top</code> / <code>kwik bench</code>）、运行时多出站模式切换、Linux 零拷贝 <code>REDIRECT/TPROXY</code> 与自适应 <code>nftables/iptables</code> 路由排除（兼容 OpenWrt 21）、RFC 7323 高吞吐双栈 TUN、AI Agent 出口沙箱与 MCP 控制面，以及 <strong><code>KTP/1</code></strong> 私有互联，提供无界面 CLI、桌面 GUI、分架构 Android APK 与 7 架构 OpenWrt 安装包。</span>
-              <span data-en>A self-hosted pure-Go programmable network workbench: live telemetry (SSE, Prometheus, <code>kwik top</code> &amp; <code>kwik bench</code>), runtime outbound modes, Linux zero-copy <code>REDIRECT/TPROXY</code> with adaptive <code>nftables/iptables</code> auto-firewall (incl. OpenWrt 21), RFC 7323 dual-stack TUN, AI Agent egress sandbox with MCP control plane, and <strong><code>KTP/1</code></strong> private networking — shipping as CLI, Desktop GUI, ABI-split Android APKs, and 7-arch OpenWrt packages.</span>
+              <span data-zh>面向自托管环境与 AI 工作流的纯 Go 可编程网络工作台：支持单模板多端 <code>profiles</code> 与原子 <code>cache_file</code>、内建同源 <strong><code>Kwik Board</code></strong>（<code>/ui/</code>）与实时遥测（SSE / Prometheus / <code>kwik doctor</code>）、HTTP/HTTPS 检查改写（MITM、Gzip/Brotli、<code>RewriteDiff</code>）与逐连接子请求追踪（<strong><code>ConnTrace</code></strong>）、DNS v3、双栈 TUN 与 <code>fe80::/10</code> 安全防火墙、AI Agent 出口沙箱与 9 工具 MCP，以及 <strong><code>KTP/1</code></strong> 私有互联，提供 CLI、桌面 GUI、分架构 Android APK 与 7 架构 OpenWrt 包。</span>
+              <span data-en>A self-hosted pure-Go programmable network workbench: single-template <code>profiles</code> &amp; atomic <code>cache_file</code>, embedded same-origin <strong><code>Kwik Board</code></strong> (<code>/ui/</code>) &amp; live telemetry (SSE, Prometheus, <code>kwik doctor</code>), HTTP/HTTPS inspection &amp; rewrite (MITM, Gzip/Brotli, <code>RewriteDiff</code>) with <strong><code>ConnTrace</code></strong> sub-request tracing, DNS v3, dual-stack TUN &amp; <code>fe80::/10</code>-safe firewalling, AI Agent egress sandbox with 9-tool MCP, and <strong><code>KTP/1</code></strong> private networking across CLI, Desktop GUI, ABI-split Android APKs, and 7-arch OpenWrt packages.</span>
             </p>
             <div class="chip-row">
               <span class="chip">Pure Go</span>
@@ -1019,7 +1019,7 @@
               <path d="M32 132 L54 126 L76 129 L98 106 L120 112 L142 92 L164 98 L186 80 L208 88 L230 74" stroke="var(--accent-amber)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               <path d="M32 139 L64 136 L96 130 L128 133 L160 122 L192 124 L230 116" stroke="var(--accent-emerald)" stroke-width="1.5" stroke-dasharray="3.5 3" stroke-linecap="round"/>
               <circle cx="230" cy="74" r="3.2" fill="var(--accent-amber)"/>
-              <text x="32" y="153" font-family="ui-monospace,Consolas,monospace" font-size="7.2" fill="var(--muted)">reload: atomic · dns: static + dual-stack</text>
+              <text x="32" y="153" font-family="ui-monospace,Consolas,monospace" font-size="7.2" fill="var(--muted)">reload: atomic · mitm · trace · dns v3</text>
 
               <!-- Right: Rule / MCP Sandbox stack -->
               <rect x="254" y="48" width="146" height="52" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
