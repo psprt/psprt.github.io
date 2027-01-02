@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>从原型到个人工程栈：二十三天技术复盘 — psprt</title>
-  <meta name="description" content="2026 年 12 月 9 日至 31 日的技术复盘：围绕真实问题约束与架构取舍，完整记录 MaStudio、两款计算器模拟器、InkSheet、ICCore、Kwikr 与 kwikr-edge 路由器节点以及纯 Go 网络工作台 Kwik 的设计与演进过程。" />
+  <title>从单文件原型到离线教学与文档工作台（第 1 期） — psprt</title>
+  <meta name="description" content="第一期开发日志：记录 MaStudio、CASIO fx 与 TI-Nspire CX CAS 计算器模拟器、InkSheet 与 ICCore 的架构取舍、回滚重建、欧几里得折纸渲染与零迁移 AI API v1.1。" />
   <meta name="theme-color" id="meta-theme-color" content="#F7F6F2" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <script>
@@ -606,17 +606,17 @@
     <section class="article-hero">
       <div class="eyebrow">DEVLOG &middot; 01 / 2026-12-09 &mdash; 12-31</div>
       <h1 class="article-title">
-        <span data-zh>从原型到个人工程栈：二十三天技术复盘</span>
-        <span data-en>From Prototype to Personal Engineering Stack: A 23-Day Technical Retrospective</span>
+        <span data-zh>从单文件原型到离线教学与文档工作台</span>
+        <span data-en>From Single-File Prototype to Offline Teaching &amp; Document Workbench</span>
       </h1>
       <p class="article-subtitle">
-        <span data-zh>本文按工程演进的时间线，复盘 2026 年 12 月 9 日至 31 日完成的七个独立工具。每个项目都源于明确的使用约束：家庭路由环境下局域网工具失效、传统教学与文档软件过重、以及本地 AI 工作流缺少可控边界。比起功能清单，这里更关心的是每一次架构取舍、回滚决策与边界故障背后的推演逻辑。</span>
-        <span data-en>A chronological engineering retrospective of seven standalone tools built between December 9 and 31, 2026. Every component emerged from a concrete constraint: LAN tools breaking inside policy-routed home networks, bloated desktop software for teaching and PDF workflows, and the lack of observable boundaries for local AI workflows. Rather than listing features, this document traces the design reasoning, deliberate rollbacks, and protocol-level bugs behind them.</span>
+        <span data-zh>第一期开发日志聚焦数学、计算器与文档工具线：复盘 2026 年 12 月 9 日至 31 日期间 <strong>MaStudio</strong>、两款计算器模拟器（<strong>CASIO fx</strong> / <strong>TI-Nspire CX CAS</strong>）、<strong>InkSheet</strong> 与 <strong>ICCore</strong> 的架构取舍、主动回滚与工程收口。网络工具线（<strong>Kwikr</strong> 与 <strong>Kwik</strong>）已独立拆分为 <a href="./2027-01-kwikr-kwik-devlog.html">第 2 期开发日志</a>。</span>
+        <span data-en>Issue 01 focuses on the mathematics, calculator, and document stack built between December 9 and 31, 2026: <strong>MaStudio</strong>, two calculator emulators (<strong>CASIO fx</strong> / <strong>TI-Nspire CX CAS</strong>), <strong>InkSheet</strong>, and <strong>ICCore</strong>. The networking stack (<strong>Kwikr</strong> and <strong>Kwik</strong>) is split into <a href="./2027-01-kwikr-kwik-devlog.html">Issue 02</a>.</span>
       </p>
       <div class="meta-row">
         <span class="meta-item"><span class="meta-dot"></span><span>2026-12-09 &mdash; 12-31</span></span>
-        <span class="meta-item"><span data-zh>架构与演进复盘</span><span data-en>Architecture Retrospective</span></span>
-        <span class="meta-item"><span data-zh>阅读约 14 分钟</span><span data-en>~14 min read</span></span>
+        <span class="meta-item"><span data-zh>第 1 期 · 数学与文档</span><span data-en>Issue 01 · Math &amp; Docs</span></span>
+        <span class="meta-item"><span data-zh>阅读约 10 分钟</span><span data-en>~10 min read</span></span>
       </div>
       <div class="stat-strip">
         <div class="stat-box">
@@ -624,12 +624,12 @@
           <div class="stat-lbl"><span data-zh>12-09 至 12-31 完整周期</span><span data-en>Dec 9&ndash;31 cycle</span></div>
         </div>
         <div class="stat-box">
-          <div class="stat-val">7</div>
-          <div class="stat-lbl"><span data-zh>独立可运行的工具</span><span data-en>Standalone tools shipped</span></div>
+          <div class="stat-val">5</div>
+          <div class="stat-lbl"><span data-zh>离线优先教学与文档工具</span><span data-en>Offline-first tools shipped</span></div>
         </div>
         <div class="stat-box">
-          <div class="stat-val">6.44 MiB</div>
-          <div class="stat-lbl"><span data-zh>ARM64 路由器零依赖守护进程</span><span data-en>Zero-dep ARM64 edge binary</span></div>
+          <div class="stat-val">API v1.1</div>
+          <div class="stat-lbl"><span data-zh>零迁移三模 AI 写入接口</span><span data-en>Zero-migration AI authoring</span></div>
         </div>
         <div class="stat-box">
           <div class="stat-val">0</div>
@@ -644,10 +644,8 @@
         <a class="toc-link" href="#ch-1"><span class="toc-idx">01</span><span><span data-zh>问题起点与基础约束</span><span data-en>Origins &amp; Constraints</span></span></a>
         <a class="toc-link" href="#ch-2"><span class="toc-idx">02</span><span><span data-zh>MaStudio：几何约束与两次减法</span><span data-en>MaStudio &amp; Two Subtractions</span></span></a>
         <a class="toc-link" href="#ch-3"><span class="toc-idx">03</span><span><span data-zh>教学计算、文档与学术基座</span><span data-en>Calculators, InkSheet &amp; ICCore</span></span></a>
-        <a class="toc-link" href="#ch-4"><span data-idx">04</span><span><span data-zh>Kwikr 与路由器边缘节点</span><span data-en>Kwikr &amp; kwikr-edge</span></span></a>
-        <a class="toc-link" href="#ch-5"><span class="toc-idx">05</span><span><span data-zh>Kwik 与控制面板收敛</span><span data-en>Kwik &amp; Control Board</span></span></a>
-        <a class="toc-link" href="#ch-6"><span class="toc-idx">06</span><span><span data-zh>折纸建模、AI 接口与工程收口</span><span data-en>Paper-Fold, AI API &amp; Polish</span></span></a>
-        <a class="toc-link" href="#ch-7"><span class="toc-idx">07</span><span><span data-zh>结构总览与工程原则</span><span data-en>Overview &amp; Principles</span></span></a>
+        <a class="toc-link" href="#ch-6"><span class="toc-idx">04</span><span><span data-zh>折纸建模、AI 接口与工程收口</span><span data-en>Paper-Fold, AI API &amp; Polish</span></span></a>
+        <a class="toc-link" href="#ch-7"><span class="toc-idx">05</span><span><span data-zh>结构总览与工程原则</span><span data-en>Overview &amp; Principles</span></span></a>
       </aside>
 
       <article class="prose">
@@ -727,55 +725,7 @@
           </p>
         </section>
 
-        <!-- Chapter 4 -->
-        <section class="chapter" id="ch-4">
-          <div class="chapter-date"><span class="chapter-dot" style="background:var(--accent-emerald);"></span><span>2026-12-25 &mdash; 12-29</span></div>
-          <h2>
-            <span data-zh>Kwikr 与路由器边缘节点：把可靠性锚定在自有边界内</span>
-            <span data-en>Kwikr &amp; <code>kwikr-edge</code>: Anchoring Reliability Inside Self-Owned Infrastructure</span>
-          </h2>
-          <p>
-            <span data-zh>当桌面与移动设备之间的文件流转、屏幕投射与远程协助愈发频繁时，第一章提到的网络约束再次显现。<strong>Kwikr</strong> 因此在 <code>KTP/1</code> 端到端加密协议之上确立了清晰的双平面结构：将「日常互传」（文件/文件夹、5 分钟阅后即焚剪贴板、<strong>剪贴板图片/截图直接识别发送</strong>、多方音视频通话与录制、权限可控共享盘、WebDAV/S3 云盘、WebSSH + SFTP）与「远程协助」（连续 Catmull-Rom 激光轨迹、协助端自动隐藏的悬浮窗与 VNC 桌面）解耦。在真实设备测试中，陆续修正了 iPad 横屏投屏 90&deg; 旋转偏差、中继与直连并存时的节点重影（以唯一设备标识去重），以及多人通话布局重绘时的首格黑屏问题。</span>
-            <span data-en>As transfers, screen casts, and remote guidance bounced across devices, the home-network constraints from Chapter 1 resurfaced. <strong>Kwikr</strong> was designed atop the end-to-end encrypted <code>KTP/1</code> protocol with a clean split between daily Transfer (files, 5-minute burn-after-read text, <strong>direct clipboard image/screenshot sending</strong>, multi-party A/V calls with recording, permission-gated LAN Drive, WebDAV/S3, WebSSH + SFTP) and Remote Assist (continuous Catmull-Rom laser trails, viewer-hidden floating PiP, VNC). Hardware testing resolved 90&deg; iPad cast rotation, duplicate peer entries during relay/direct transitions, and a multi-party call layout bug.</span>
-          </p>
-          <p>
-            <span data-zh>更关键的一步发生在基础设施层。既然家庭出口本身具备 <strong>公网 IP</strong> 与常年运行的 OpenWrt ARM64 路由器，把发现、中继与常驻加密共享盘全部托管在第三方公有云上既无必要也损失带宽。在对路由器完成严格只读状态检查后，我们用纯标准库 Go 编译了零依赖静态守护进程 <strong><code>kwikr-edge</code></strong>（<code>CGO_ENABLED=0</code>，<code>linux/arm64</code> 体积仅 <code>6.44 MiB</code>），原生集成私有 <code>KTP/1</code> 中继、24&times;7 加密共享盘与收件箱、防 SSRF 的 TCP/HTTP 网关、局域网唤醒（WOL），以及选配内置的纯 Go STUN/TURN UDP 服务。</span>
-            <span data-en>The structural shift happened below the browser. Because the home gateway already possessed a <strong>public IP</strong> and an always-on OpenWrt ARM64 router, routing discovery and persistent storage through third-party relays wasted both latency and privacy. After a read-only router audit, we built <strong><code>kwikr-edge</code></strong> in pure standard-library Go (<code>CGO_ENABLED=0</code>, <code>6.44 MiB</code> static binary on <code>linux/arm64</code>), embedding a private <code>KTP/1</code> relay, 24&times;7 encrypted Drive/Inbox, SSRF-hardened forwarding endpoints, Wake-on-LAN, and an opt-in pure-Go STUN/TURN UDP relay.</span>
-          </p>
-          <div class="callout is-amber">
-            <div class="callout-title"><span data-zh>一次典型的跨运行时异步竞态故障</span><span data-en>A Cross-Runtime Handshake Race Worth Remembering</span></div>
-            <p>
-              <span data-zh>在首次使用真实浏览器协议模块直连编译后的 Go 守护进程进行联调时，连接握手成功，但加密共享盘始终未能显现。抓包与日志定位出一段微秒级时序错位：Go 端在发出明文欢迎帧后立刻推送了加密的共享盘公告帧，而浏览器端基于 WebCrypto 的异步 ECDH 密钥协商尚未完成写入，密文因缺少会话密钥被静默丢弃。通过在服务端增加带会话存活复核的短暂延迟，两端在真实跨运行时测试与 Go 竞态检测下全部稳定通过。这再次提醒我们：<strong>协议单测无法替代真实异步运行时的边界联调</strong>。</span>
-              <span data-en>During the first live interop test pairing the real browser protocol module against the compiled Go binary, the handshake succeeded yet the encrypted Drive never surfaced. Tracing exposed a microsecond ordering race: Go dispatched the encrypted Drive announcement immediately after the plaintext welcome frame, before the browser&rsquo;s asynchronous WebCrypto ECDH exchange finished installing its AES session key — causing the early frame to be silently dropped. Adding a brief, session-checked pacing interval resolved both interop and Go race-detector suites. <strong>Unit tests rarely catch real async runtime boundaries.</strong></span>
-            </p>
-          </div>
-        </section>
-
-        <!-- Chapter 5 -->
-        <section class="chapter" id="ch-5">
-          <div class="chapter-date"><span class="chapter-dot" style="background:var(--accent-amber);"></span><span>2026-12-29 &mdash; 12-31</span></div>
-          <h2>
-            <span data-zh>Kwik 与控制面板收敛：从「能连通」到「可观测、可治理」</span>
-            <span data-en>Kwik &amp; the Control Board: From Connectivity to Observability</span>
-          </h2>
-          <p>
-            <span data-zh>边缘节点上线后，新的工程需求浮出水面：日常排查网络时，仅知道链路是否可达远远不够——还需要实时观察连接归属、命中规则的原因、吞吐曲线，以及如何为本地运行的 AI Agent 划定明确的出口沙箱（默认拦截回环地址、私有网段与云元数据地址，并保留审计记录）。</span>
-            <span data-en>Once the edge daemon stayed online continuously, a sharper requirement emerged. Binary reachability checks are rarely enough for real diagnostics: you want live connection lineage, rule-match explanations, throughput telemetry, and explicit egress sandboxing for local AI agents (blocking loopback, RFC 1918 private ranges, and cloud metadata IPs with structured audit logs).</span>
-          </p>
-          <p>
-            <span data-zh><strong>Kwik</strong> 正是为这组需求构建的纯 Go 可编程网络工作台（<code>CGO_ENABLED=0</code>，MIT 协议）：核心内建实时连接与请求追踪、SSE 事件流、Prometheus 指标接口、终端监控 <code>kwik top</code>、原子热重载（配置变更时平滑替换路由器实例）、双语自然语言规则编译器、AI Agent 出口沙箱与 MCP 控制面，同时内置基于 <code>KTP/1</code> 的私有远程互联能力。发布形态上刻意保持了CLI、桌面端 GUI、分架构 Android APK 与全架构 OpenWrt 安装包并存，让 headless 路由与图形端各取所需。</span>
-            <span data-en><strong>Kwik</strong> addresses those requirements as a pure-Go programmable network workbench (<code>CGO_ENABLED=0</code>, MIT): live connection and request tracking, SSE event streaming, Prometheus metrics, the <code>kwik top</code> terminal view, atomic zero-drop config reload, a bilingual natural-language rule compiler, an AI agent egress sandbox with MCP controls, and embedded <code>KTP/1</code> private networking. Distributions intentionally stay decoupled across pure CLI, Desktop GUI, ABI-split Android APKs, and multi-arch OpenWrt packages.</span>
-          </p>
-          <div class="callout is-indigo">
-            <div class="callout-title"><span data-zh>为何将控制面板合并进 Kwikr</span><span data-en>Why the Control Board Folded Into Kwikr</span></div>
-            <p>
-              <span data-zh>最初曾为 Kwik 独立编写一套静态网页控制面板，但在联调阶段很快发现：如果只为观测界面再维护一个独立部署站点，无论认证存储还是移动适配都会带来重复工作。既然 <strong>Kwikr</strong> 本身已经是日常高频打开的跨平台端，在其中增加「控制面板」标签页更为自然——它能够无感探测后端类型与版本号，解析策略组延迟与连接状态，并动态读取后端返回的自定义出站模式列表（而非写死预设按钮）。原先独立面板的界面模块则被复用到 Kwik 桌面端与 Android 内嵌视图中，没有浪费一行设计。</span>
-              <span data-en>A standalone static web dashboard was built first, but live testing exposed unnecessary duplication: maintaining another hosted origin solely for observability meant repeating mobile polish, theme sync, and storage plumbing. Because <strong>Kwikr</strong> was already open daily across desktop and mobile, integrating a unified Control Board tab proved far cleaner — silently detecting backend identity, rendering policy groups with live delay tests, and dynamically discovering custom outbound modes from the controller API. The original static UI fed straight into Kwik&rsquo;s desktop and Android embedded views.</span>
-            </p>
-          </div>
-        </section>
-
-        <!-- Chapter 6 -->
+        <!-- Chapter 4 (moved to Issue 02: Kwikr & Kwik) -->
         <section class="chapter" id="ch-6">
           <div class="chapter-date"><span class="chapter-dot" style="background:var(--accent-sky);"></span><span>2026-12-28 &mdash; 12-31</span></div>
           <h2>
@@ -887,14 +837,9 @@
                   <td><span data-zh>面向国际教育日常演算与课堂演示；坚持零上传与本地运算</span><span data-en>Built for international curriculum study &amp; teaching; local-first privacy</span></td>
                 </tr>
                 <tr>
-                  <td class="col-date">12-25 &mdash; 12-29</td>
-                  <td>Kwikr / <code>kwikr-edge</code></td>
-                  <td><span data-zh>公网 IP 路由器自托管 <code>6.44 MiB</code> Go 节点，修复 WebCrypto 异步竞态</span><span data-en>Self-hosted 6.44 MiB Go daemon on router; fixed WebCrypto race</span></td>
-                </tr>
-                <tr>
-                  <td class="col-date">12-29 &mdash; 12-31</td>
-                  <td>Kwik / Kwikr Board</td>
-                  <td><span data-zh>补齐可观测与 AI 出口沙箱；面板并入 Kwikr 并支持动态出站模式</span><span data-en>Added observability &amp; AI sandbox; folded dynamic Control Board into Kwikr</span></td>
+                  <td class="col-date">12-25 &mdash; 01-02</td>
+                  <td>Kwikr / Kwik</td>
+                  <td><span data-zh>已独立拆分为 <a href="./2027-01-kwikr-kwik-devlog.html">第 2 期开发日志</a> 详述</span><span data-en>Expanded in <a href="./2027-01-kwikr-kwik-devlog.html">Issue 02 Devlog</a></span></td>
                 </tr>
                 <tr>
                   <td class="col-date">12-28 &mdash; 12-31</td>
@@ -930,7 +875,7 @@
 
           <div class="end-nav">
             <a class="btn btn-ghost" href="../#works">&larr; <span data-zh>浏览全部作品</span><span data-en>View All Works</span></a>
-            <a class="btn btn-primary" href="https://github.com/psprt" target="_blank" rel="noopener noreferrer">GitHub @psprt</a>
+            <a class="btn btn-primary" href="./2027-01-kwikr-kwik-devlog.html"><span data-zh>下一期：02 / Kwikr 与 Kwik 开发记录</span><span data-en>Issue 02: Kwikr &amp; Kwik</span> &rarr;</a>
           </div>
         </section>
       </article>

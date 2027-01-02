@@ -1483,63 +1483,109 @@
             <span data-zh>开发日志</span><span data-en>Engineering Journal</span>
           </h2>
         </div>
-        <div class="section-count">01 Entry</div>
+        <div class="section-count">02 Entries</div>
       </div>
 
-      <a class="blog-card" href="./blog/2026-12-devlog.html">
-        <div class="work-content">
-          <div class="blog-meta">
-            <span style="display:inline-flex;align-items:center;gap:6px;">
-              <span class="work-dot" style="background:var(--accent-blue);"></span>
-              <span>2026-12-09 &mdash; 12-31</span>
-            </span>
-            <span>&middot;</span>
-            <span><span data-zh>阅读约 12 分钟</span><span data-en>~12 min read</span></span>
+      <div style="display:flex;flex-direction:column;gap:18px;">
+        <a class="blog-card" href="./blog/2027-01-kwikr-kwik-devlog.html">
+          <div class="work-content">
+            <div class="blog-meta">
+              <span style="display:inline-flex;align-items:center;gap:6px;">
+                <span class="work-dot" style="background:var(--accent-emerald);"></span>
+                <span>02 &middot; 2026-12-25 &mdash; 2027-01-02</span>
+              </span>
+              <span>&middot;</span>
+              <span><span data-zh>阅读约 10 分钟</span><span data-en>~10 min read</span></span>
+            </div>
+            <h3 class="blog-title">
+              <span data-zh>从零依赖边缘节点到可观测网络工作台：Kwikr 与 Kwik 开发记录</span>
+              <span data-en>From Zero-Dep Edge Daemon to Observable Network Workbench: Kwikr &amp; Kwik</span>
+            </h3>
+            <p class="blog-excerpt">
+              <span data-zh>第二期专注网络工程栈：复盘 <strong>Kwikr</strong> 与纯 Go 边缘节点 <code>kwikr-edge v1.1.0</code>（<code>KTP/1</code>、Grants/Funnel/Shell、WebCrypto 竞态、RTT 探测与 Mixed Content 处理），以及 <strong>Kwik</strong> <code>v0.6.1-alpha.5</code>（单模板 <code>profiles</code>、DNS v3 与双栈 Fake-IP、MITM <code>RewriteDiff</code> + <code>ConnTrace</code>、AI 沙箱与 9 工具 MCP）。</span>
+              <span data-en>Issue 02 focuses exclusively on the networking stack: <strong>Kwikr</strong> + <code>kwikr-edge v1.1.0</code> (<code>KTP/1</code>, Grants/Funnel/Shell, WebCrypto race, RTT probing, and Mixed Content fixes) and <strong>Kwik</strong> <code>v0.6.1-alpha.5</code> (single-template <code>profiles</code>, DNS v3 + dual-stack Fake-IP, MITM <code>RewriteDiff</code> + <code>ConnTrace</code>, AI Sandbox &amp; 9-tool MCP).</span>
+            </p>
+            <div class="chip-row">
+              <span class="chip">Kwikr &middot; kwikr-edge v1.1.0</span>
+              <span class="chip">Kwik v0.6.1-alpha.5</span>
+              <span class="chip">ConnTrace &middot; MCP</span>
+            </div>
+            <div class="work-actions" style="margin-top:4px;">
+              <span class="btn btn-primary">
+                <span data-zh>阅读第 2 期</span><span data-en>Read Issue 02</span>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+              </span>
+            </div>
           </div>
-          <h3 class="blog-title">
-            <span data-zh>从原型到个人工程栈：二十三天技术复盘</span>
-            <span data-en>From Prototype to Personal Engineering Stack: A 23-Day Technical Retrospective</span>
-          </h3>
-          <p class="blog-excerpt">
-            <span data-zh>复盘 12 月 9 日至 31 日的架构演进与工程取舍：从单文件数学原型与家用 OpenWrt 路由调优出发，逐层拆解 MaStudio 的回滚重构与零迁移 AI 接口、面向国际教育日常练习与教学演示的两款计算器模拟器、InkSheet 与 ICCore 的本地化设计、Kwikr 与纯 Go 边缘节点的跨运行时竞态排障，以及 Kwik 可观测网络工作台的收敛过程。</span>
-            <span data-en>An architectural retrospective from Dec 9 to Dec 31: tracing the real constraints and trade-offs connecting a single-file math prototype, home OpenWrt routing with a public IP, MaStudio&rsquo;s clean rebuild and zero-migration AI API, two calculator emulators built for international curriculum study and classroom instruction, InkSheet, ICCore, Kwikr + <code>kwikr-edge</code>, and the pure-Go network workbench Kwik.</span>
-          </p>
-          <div class="chip-row">
-            <span class="chip">MaStudio &middot; API v1.1</span>
-            <span class="chip">InkSheet &middot; ICCore</span>
-            <span class="chip">Kwikr &middot; kwikr-edge</span>
-            <span class="chip">Kwik &middot; MCP</span>
+          <div class="blog-visual" aria-hidden="true">
+            <svg viewBox="0 0 280 184" fill="none" lang="en">
+              <path d="M34 32 L34 152" stroke="var(--line-strong)" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="34" cy="36" r="5" fill="var(--accent-sky)"/>
+              <text x="52" y="33" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700" fill="var(--ink)">12-25 / 12-29</text>
+              <text x="52" y="46" font-family="system-ui,sans-serif" font-size="10.5" fill="var(--muted)">KTP/1 &amp; kwikr-edge (6.44 MiB)</text>
+              <circle cx="34" cy="74" r="5" fill="var(--accent-emerald)"/>
+              <text x="52" y="71" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700" fill="var(--ink)">12-31 / 01-01</text>
+              <text x="52" y="84" font-family="system-ui,sans-serif" font-size="10.5" fill="var(--muted)">Grants, Funnel, Shell &amp; dir-v1</text>
+              <circle cx="34" cy="112" r="5" fill="var(--accent-amber)"/>
+              <text x="52" y="109" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700" fill="var(--ink)">01-01 / 01-02</text>
+              <text x="52" y="122" font-family="system-ui,sans-serif" font-size="10.5" fill="var(--muted)">Kwik v0.6.1-alpha.5 &amp; /ui/</text>
+              <circle cx="34" cy="150" r="5" fill="var(--accent-indigo)"/>
+              <text x="52" y="147" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700" fill="var(--ink)">01-02</text>
+              <text x="52" y="160" font-family="system-ui,sans-serif" font-size="10.5" fill="var(--muted)">Fake-IPv6 &amp; mobile docs</text>
+            </svg>
           </div>
-          <div class="work-actions" style="margin-top:4px;">
-            <span class="btn btn-primary">
-              <span data-zh>阅读全文</span><span data-en>Read Entry</span>
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-            </span>
-          </div>
-        </div>
+        </a>
 
-        <div class="blog-visual" aria-hidden="true">
-          <svg viewBox="0 0 280 184" fill="none" lang="en">
-            <path d="M34 24 C42 41 26 41 34 58 C42 75 26 75 34 92 C42 109 26 109 34 126 C42 143 26 143 34 160" stroke="var(--line-strong)" stroke-width="1.8" stroke-linecap="round"/>
-            <path d="M254 160 C272 160 272 58 254 58" stroke="var(--accent-blue)" stroke-opacity="0.32" stroke-width="1.2" stroke-dasharray="3 3"/>
-            <circle cx="34" cy="24" r="5" fill="var(--accent-amber)"/>
-            <text x="52" y="21" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700" fill="var(--ink)">12-09 / 12-12</text>
-            <text x="52" y="34" font-family="system-ui,sans-serif" font-size="10.5" fill="var(--muted)">A quiet router &amp; demo.html</text>
-            <circle cx="34" cy="58" r="5" fill="var(--accent-blue)"/>
-            <text x="52" y="55" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700" fill="var(--ink)">12-13 / 12-24</text>
-            <text x="52" y="68" font-family="system-ui,sans-serif" font-size="10.5" fill="var(--muted)">MaStudio &amp; learning to subtract</text>
-            <circle cx="34" cy="92" r="5" fill="var(--accent-indigo)"/>
-            <text x="52" y="89" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700" fill="var(--ink)">12-16 / 12-27</text>
-            <text x="52" y="102" font-family="system-ui,sans-serif" font-size="10.5" fill="var(--muted)">Calculators, InkSheet &amp; ICCore</text>
-            <circle cx="34" cy="126" r="5" fill="var(--accent-emerald)"/>
-            <text x="52" y="123" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700" fill="var(--ink)">12-25 / 12-30</text>
-            <text x="52" y="136" font-family="system-ui,sans-serif" font-size="10.5" fill="var(--muted)">Kwikr, kwikr-edge &amp; Kwik</text>
-            <circle cx="34" cy="160" r="5" fill="var(--accent-sky)"/>
-            <text x="52" y="157" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700" fill="var(--ink)">12-28 / 12-31</text>
-            <text x="52" y="170" font-family="system-ui,sans-serif" font-size="10.5" fill="var(--muted)">Paper folds, Board &amp; AI loop</text>
-          </svg>
-        </div>
-      </a>
+        <a class="blog-card" href="./blog/2026-12-devlog.html">
+          <div class="work-content">
+            <div class="blog-meta">
+              <span style="display:inline-flex;align-items:center;gap:6px;">
+                <span class="work-dot" style="background:var(--accent-blue);"></span>
+                <span>01 &middot; 2026-12-09 &mdash; 12-31</span>
+              </span>
+              <span>&middot;</span>
+              <span><span data-zh>阅读约 10 分钟</span><span data-en>~10 min read</span></span>
+            </div>
+            <h3 class="blog-title">
+              <span data-zh>从单文件原型到离线教学与文档工作台</span>
+              <span data-en>From Single-File Prototype to Offline Teaching &amp; Document Workbench</span>
+            </h3>
+            <p class="blog-excerpt">
+              <span data-zh>第一期聚焦数学、计算器与文档工具线：复盘 <strong>MaStudio</strong> 的回滚重建与零迁移 AI 接口、面向国际教育日常练习与教学演示的两款计算器模拟器，以及 <strong>InkSheet</strong> 与 <strong>ICCore</strong> 的本地优先设计。</span>
+              <span data-en>Issue 01 focuses on the math, calculator, and document stack: <strong>MaStudio</strong>&rsquo;s clean rebuild and zero-migration AI API, two calculator emulators for international curriculum study and teaching, and local-first design in <strong>InkSheet</strong> &amp; <strong>ICCore</strong>.</span>
+            </p>
+            <div class="chip-row">
+              <span class="chip">MaStudio &middot; API v1.1</span>
+              <span class="chip">CASIO fx &middot; TI-Nspire</span>
+              <span class="chip">InkSheet &middot; ICCore</span>
+            </div>
+            <div class="work-actions" style="margin-top:4px;">
+              <span class="btn btn-primary">
+                <span data-zh>阅读第 1 期</span><span data-en>Read Issue 01</span>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+              </span>
+            </div>
+          </div>
+
+          <div class="blog-visual" aria-hidden="true">
+            <svg viewBox="0 0 280 184" fill="none" lang="en">
+              <path d="M34 24 C42 41 26 41 34 58 C42 75 26 75 34 92 C42 109 26 109 34 126 C42 143 26 143 34 160" stroke="var(--line-strong)" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="34" cy="24" r="5" fill="var(--accent-amber)"/>
+              <text x="52" y="21" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700" fill="var(--ink)">12-09 / 12-12</text>
+              <text x="52" y="34" font-family="system-ui,sans-serif" font-size="10.5" fill="var(--muted)">Typst &amp; demo.html</text>
+              <circle cx="34" cy="68" r="5" fill="var(--accent-blue)"/>
+              <text x="52" y="65" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700" fill="var(--ink)">12-13 / 12-24</text>
+              <text x="52" y="78" font-family="system-ui,sans-serif" font-size="10.5" fill="var(--muted)">MaStudio &amp; learning to subtract</text>
+              <circle cx="34" cy="112" r="5" fill="var(--accent-indigo)"/>
+              <text x="52" y="109" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700" fill="var(--ink)">12-16 / 12-27</text>
+              <text x="52" y="122" font-family="system-ui,sans-serif" font-size="10.5" fill="var(--muted)">Calculators, InkSheet &amp; ICCore</text>
+              <circle cx="34" cy="156" r="5" fill="var(--accent-sky)"/>
+              <text x="52" y="153" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700" fill="var(--ink)">12-28 / 12-31</text>
+              <text x="52" y="166" font-family="system-ui,sans-serif" font-size="10.5" fill="var(--muted)">Paper folds, API v1.1 &amp; MCP</text>
+            </svg>
+          </div>
+        </a>
+      </div>
     </section>
 
     <!-- Design Principles -->

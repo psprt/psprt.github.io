@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-lang="zh">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>从零依赖边缘节点到可观测网络工作台：Kwikr 与 Kwik 开发记录 — psprt</title>
+  <meta name="description" content="第二期开发日志：记录 Kwikr 与 kwikr-edge v1.1.0（KTP/1、Grants/Funnel/Shell、WebCrypto 竞态、RTT 探测与 Mixed Content 处理）以及纯 Go 可编程网络工作台 Kwik v0.6.1-alpha.5 的架构演进。" />
+  <meta name="theme-color" id="meta-theme-color" content="#F7F6F2" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('psprt_theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        var mtc = document.getElementById('meta-theme-color');
+        if (mtc) mtc.setAttribute('content', dark ? '#0B0D12' : '#F7F6F2');
+
+        var lang = localStorage.getItem('psprt_lang');
+        if (lang === 'en' || lang === 'zh') {
+          document.documentElement.setAttribute('data-lang', lang);
+          document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #F7F6F2;
+      --bg-nav: rgba(247, 246, 242, 0.82);
+      --card: #FFFFFF;
+      --surface: #EFECE6;
+      --surface-2: #E7E3DB;
+      --ink: #15171C;
+      --ink-2: #3A3F4B;
+      --muted: #626876;
+      --line: rgba(21, 23, 28, 0.09);
+      --line-strong: rgba(21, 23, 28, 0.16);
+      --grid-line: rgba(21, 23, 28, 0.045);
+      --btn-bg: #15171C;
+      --btn-fg: #F7F6F2;
+      --chip-bg: rgba(21, 23, 28, 0.048);
+      --shadow-card: 0 1px 2px rgba(21, 23, 28, 0.04), 0 12px 32px -12px rgba(21, 23, 28, 0.07);
+      --accent-blue: #2563EB;
+      --accent-emerald: #059669;
+      --accent-amber: #D97706;
+      --accent-indigo: #6366F1;
+      --accent-sky: #0284C7;
+      --serif: Georgia, "Times New Roman", "Songti SC", "Noto Serif SC", serif;
+      --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    }
+    html[data-theme="dark"] {
+      --bg: #0B0D12;
+      --bg-nav: rgba(11, 13, 18, 0.82);
+      --card: #12151C;
+      --surface: #171B24;
+      --surface-2: #1E2330;
+      --ink: #F2F4F8;
+      --ink-2: #CFD5E1;
+      --muted: #8E96A6;
+      --line: rgba(255, 255, 255, 0.085);
+      --line-strong: rgba(255, 255, 255, 0.16);
+      --grid-line: rgba(255, 255, 255, 0.032);
+      --btn-bg: #F2F4F8;
+      --btn-fg: #0B0D12;
+      --chip-bg: rgba(255, 255, 255, 0.06);
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 16px 36px -16px rgba(0, 0, 0, 0.65);
+      --accent-blue: #60A5FA;
+      --accent-emerald: #10B981;
+      --accent-amber: #FBBF24;
+      --accent-indigo: #818CF8;
+      --accent-sky: #38BDF8;
+    }
+    html[data-lang="zh"] [data-en] { display: none !important; }
+    html[data-lang="en"] [data-zh] { display: none !important; }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.76;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+
+    .read-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: var(--accent-blue);
+      z-index: 80;
+      pointer-events: none;
+      transition: width 0.06s linear;
+    }
+
+    .bg-grid {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 460px;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 85% 80% at 50% 10%, #000 18%, transparent 78%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 10%, #000 18%, transparent 78%);
+      z-index: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-nav);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      padding-top: env(safe-area-inset-top);
+    }
+    .nav-inner {
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+    }
+    .brand-mark { width: 26px; height: 26px; border-radius: 7px; display: block; flex-shrink: 0; }
+    .nav-actions { display: flex; align-items: center; gap: 6px; }
+    .nav-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.15s, background-color 0.15s;
+    }
+    .nav-link:hover { color: var(--ink); background: var(--chip-bg); }
+    .icon-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink-2);
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .icon-btn:hover { background: var(--chip-bg); border-color: var(--line-strong); color: var(--ink); }
+    .icon-btn.sq { width: 32px; padding: 0; }
+    .icon-btn svg { width: 15px; height: 15px; display: block; }
+    html[data-theme="light"] .ico-sun { display: none; }
+    html[data-theme="dark"] .ico-moon { display: none; }
+
+    .article-hero {
+      padding: 58px 0 42px;
+      border-bottom: 1px solid var(--line);
+      max-width: 820px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .article-title {
+      margin: 0 0 18px;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .article-subtitle {
+      margin: 0 0 26px;
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 68ch;
+    }
+    .meta-row {
+      display: flex;
+      align-items: center;
+      gap: 10px 20px;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .meta-item { display: inline-flex; align-items: center; gap: 6px; }
+    .meta-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-emerald); }
+
+    .article-layout {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      gap: 52px;
+      padding: 46px 0 72px;
+      align-items: start;
+    }
+    .toc-rail {
+      position: sticky;
+      top: 84px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .toc-label {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      padding-left: 12px;
+    }
+    .toc-link {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 6px 12px;
+      border-left: 2px solid var(--line);
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--muted);
+      transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+      border-radius: 0 8px 8px 0;
+    }
+    .toc-link:hover { color: var(--ink); background: var(--chip-bg); }
+    .toc-link.active {
+      color: var(--ink);
+      font-weight: 600;
+      border-left-color: var(--accent-blue);
+    }
+    .toc-idx { font-family: var(--mono); font-size: 10.5px; opacity: 0.65; flex-shrink: 0; }
+
+    .prose {
+      max-width: 68ch;
+      min-width: 0;
+    }
+    .chapter {
+      padding: 0 0 46px;
+      margin-bottom: 46px;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 84px;
+    }
+    .chapter:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .chapter-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .chapter-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .chapter h2 {
+      margin: 0 0 18px;
+      font-size: 23.5px;
+      line-height: 1.32;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+    }
+    .chapter p {
+      margin: 0 0 16px;
+      font-size: 15.2px;
+      line-height: 1.86;
+      color: var(--ink-2);
+    }
+    .chapter ul {
+      margin: 12px 0 18px;
+      padding-left: 20px;
+      color: var(--ink-2);
+      font-size: 14.8px;
+      line-height: 1.82;
+    }
+    .chapter li { margin-bottom: 10px; }
+    .chapter li strong { color: var(--ink); font-weight: 650; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.85em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--chip-bg);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .epigraph {
+      margin: 24px 0;
+      padding: 2px 0 2px 18px;
+      border-left: 2px solid var(--line-strong);
+      font-family: var(--serif);
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--ink);
+      opacity: 0.92;
+    }
+
+    .callout {
+      margin: 22px 0;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent-blue);
+      box-shadow: var(--shadow-card);
+    }
+    .callout.is-emerald { border-left-color: var(--accent-emerald); }
+    .callout.is-amber { border-left-color: var(--accent-amber); }
+    .callout.is-indigo { border-left-color: var(--accent-indigo); }
+    .callout-title {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .callout p {
+      margin: 0;
+      font-size: 14.3px;
+      line-height: 1.76;
+      color: var(--ink-2);
+    }
+
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 24px 0 8px;
+    }
+    .stat-box {
+      padding: 15px 16px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--line);
+    }
+    .stat-val {
+      font-family: var(--mono);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .stat-lbl {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .diagram-card {
+      margin: 24px 0 26px;
+      padding: 18px 18px 14px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-card);
+    }
+    .diagram-inner {
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 12px 10px 8px;
+      overflow-x: auto;
+    }
+    .diagram-inner svg {
+      display: block;
+      width: 100%;
+      min-width: 580px;
+      height: auto;
+    }
+    .diagram-caption {
+      margin-top: 10px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 22px 0 26px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--card);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 560px;
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      line-height: 1.56;
+    }
+    tr:last-child td { border-bottom: none; }
+    th {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--surface);
+    }
+    td.col-date {
+      font-family: var(--mono);
+      font-size: 12px;
+      white-space: nowrap;
+      color: var(--muted);
+    }
+
+    .mini-principles {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 22px 0 8px;
+    }
+    .mini-principle {
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--line);
+    }
+    .mini-principle-idx {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+    .mini-principle h3 {
+      margin: 0 0 6px;
+      font-size: 14.8px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .mini-principle p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.68;
+      color: var(--muted);
+    }
+
+    .end-nav {
+      margin-top: 40px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 38px;
+      padding: 0 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s, transform 0.12s;
+    }
+    .btn-primary { background: var(--btn-bg); color: var(--btn-fg); border: 1px solid transparent; }
+    .btn-ghost { background: var(--card); color: var(--ink); border: 1px solid var(--line-strong); }
+    .btn:hover { opacity: 0.92; }
+
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0 max(36px, calc(env(safe-area-inset-bottom) + 24px));
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 900px) {
+      .article-layout {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 32px 0 56px;
+      }
+      .toc-rail {
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--line);
+      }
+      .toc-label { width: 100%; padding-left: 0; margin-bottom: 4px; }
+      .toc-link {
+        border-left: none;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 4px 11px;
+        font-size: 12px;
+        background: var(--card);
+      }
+      .toc-link.active { border-color: var(--accent-blue); color: var(--accent-blue); }
+      .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .mini-principles { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .container { padding: 0 18px; }
+      .article-hero { padding: 38px 0 28px; }
+      .chapter h2 { font-size: 21px; }
+      .chapter p { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="read-progress" id="read-progress" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="var(--btn-bg)"/>
+          <path d="M12 32h40M32 12v40" stroke="var(--btn-fg)" stroke-opacity="0.22" stroke-width="1.4" stroke-dasharray="2.5 3.5"/>
+          <path d="M14 40C20 40 22 18 32 18s12 28 18 28" stroke="var(--btn-fg)" stroke-width="3.2" stroke-linecap="round"/>
+          <circle cx="32" cy="18" r="3.4" fill="#3B82F6"/>
+        </svg>
+        <span>psprt</span>
+      </a>
+      <nav class="nav-actions" aria-label="Article navigation">
+        <a class="nav-link" href="../">&larr; <span data-zh>返回主页</span><span data-en>Home</span></a>
+        <button class="icon-btn" id="btn-lang" type="button" aria-label="Toggle language">
+          <span data-zh>EN</span><span data-en>中文</span>
+        </button>
+        <button class="icon-btn sq" id="btn-theme" type="button" aria-label="Toggle theme">
+          <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="article-hero">
+      <div class="eyebrow">DEVLOG &middot; 02 / 2026-12-25 &mdash; 2027-01-02</div>
+      <h1 class="article-title">
+        <span data-zh>从零依赖边缘节点到可观测网络工作台：Kwikr 与 Kwik 开发记录</span>
+        <span data-en>From Zero-Dep Edge Daemon to Observable Network Workbench: Kwikr &amp; Kwik</span>
+      </h1>
+      <p class="article-subtitle">
+        <span data-zh>第二期开发日志专注网络工程栈的两条主线：端到端加密跨平台工作台 <strong>Kwikr</strong>（含纯 Go 边缘节点 <code>kwikr-edge v1.1.0</code>）与纯 Go 可编程网络工作台 <strong>Kwik</strong>（<code>v0.6.1-alpha.5</code>）。文章记录家庭双栈网络下的真实边界约束、跨运行时异步竞态、浏览器混合内容拦截，以及从「能连通」走向「可观测、可检查、可治理」的完整演进。</span>
+        <span data-en>Issue 02 focuses exclusively on the networking stack: the end-to-end encrypted cross-platform workspace <strong>Kwikr</strong> (with its zero-dependency Go daemon <code>kwikr-edge v1.1.0</code>) and the pure-Go programmable network workbench <strong>Kwik</strong> (<code>v0.6.1-alpha.5</code>). It traces real dual-stack constraints, cross-runtime async races, browser mixed-content limits, and the shift from basic connectivity to observability and inspection.</span>
+      </p>
+      <div class="meta-row">
+        <span class="meta-item"><span class="meta-dot" style="background:var(--accent-emerald);"></span><span>2026-12-25 &mdash; 2027-01-02</span></span>
+        <span class="meta-item"><span data-zh>Kwikr &amp; Kwik 专题</span><span data-en>Kwikr &amp; Kwik Deep Dive</span></span>
+        <span class="meta-item"><span data-zh>阅读约 10 分钟</span><span data-en>~10 min read</span></span>
+      </div>
+      <div class="stat-strip">
+        <div class="stat-box">
+          <div class="stat-val">6.44 MiB</div>
+          <div class="stat-lbl"><span data-zh>kwikr-edge ARM64 静态体积</span><span data-en>kwikr-edge ARM64 static size</span></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">14</div>
+          <div class="stat-lbl"><span data-zh>互操作出站协议适配器</span><span data-en>Interoperable outbound adapters</span></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">23 / 23</div>
+          <div class="stat-lbl"><span data-zh>Go 竞态检测通过包数</span><span data-en>Go packages passing -race</span></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">9 Tools</div>
+          <div class="stat-lbl"><span data-zh>原生 MCP 控制面工具</span><span data-en>Built-in MCP control tools</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="article-layout">
+      <aside class="toc-rail" aria-label="Contents">
+        <div class="toc-label"><span data-zh>目录</span><span data-en>Chapters</span></div>
+        <a class="toc-link" href="#ch-1"><span class="toc-idx">01</span><span><span data-zh>网络拓扑约束与 KTP/1</span><span data-en>Constraints &amp; KTP/1</span></span></a>
+        <a class="toc-link" href="#ch-2"><span class="toc-idx">02</span><span><span data-zh>Kwikr 与 kwikr-edge v1.1.0</span><span data-en>Kwikr &amp; kwikr-edge v1.1.0</span></span></a>
+        <a class="toc-link" href="#ch-3"><span class="toc-idx">03</span><span><span data-zh>控制面板收敛与 Mixed Content</span><span data-en>Kwik Board &amp; Mixed Content</span></span></a>
+        <a class="toc-link" href="#ch-4"><span class="toc-idx">04</span><span><span data-zh>Kwik v0.6.1-alpha.5 架构</span><span data-en>Kwik v0.6.1-alpha.5 Core</span></span></a>
+        <a class="toc-link" href="#ch-5"><span class="toc-idx">05</span><span><span data-zh>里程碑总览与工程原则</span><span data-en>Milestones &amp; Principles</span></span></a>
+      </aside>
+
+      <article class="prose">
+        <section class="chapter" id="ch-1">
+          <div class="chapter-date"><span class="chapter-dot" style="background:var(--accent-sky);"></span><span>2026-12-25 &mdash; 12-26</span></div>
+          <h2>
+            <span data-zh>问题起点：双栈家庭拓扑与为何需要 KTP/1</span>
+            <span data-en>Origins: Dual-Stack Home Topology &amp; Why KTP/1 Exists</span>
+          </h2>
+          <p>
+            <span data-zh>日常设备横跨 Chromebook Crostini Linux、macOS、iOS 与 Android，而家庭出口采用光猫桥接 + <strong>公网 IP</strong> + OpenWrt ARM64 路由器并开启双栈 IPv6 与策略路由。传统依赖局域网 mDNS 广播或平坦子网假设的互传工具，在 Fake-IP 与透明分流环境下极易出现发现失败、房间分裂或在直连/中继间震荡。</span>
+            <span data-en>Across Chromebook Crostini Linux, macOS, iOS, and Android sitting behind a bridged modem, a <strong>public IP</strong>, and an OpenWrt ARM64 router with dual-stack IPv6 and policy routing, conventional LAN tools that rely on broadcast discovery or flat subnets routinely split discovery rooms or oscillate between direct and relayed paths under Fake-IP.</span>
+          </p>
+          <p>
+            <span data-zh>因此 <strong>KTP/1</strong> 从设计第一天就确立了三条底线：按 IPv4/IPv6 <code>/64</code> 统一房间分组以免疫分流分裂；全帧采用临时 P-256 ECDH + HKDF-SHA-256 + AES-256-GCM（28 字节帧头作为 AAD、确定性计数器 Nonce）；以及面向机器间隧道的 <code>dir-v1</code> 双向独立密钥与凭据盐绑定。</span>
+            <span data-en>From day one, <strong>KTP/1</strong> enforced three invariants: unified IPv4/IPv6 <code>/64</code> room grouping immune to policy-routing splits; ephemeral P-256 ECDH + HKDF-SHA-256 + AES-256-GCM with the full 28-byte header authenticated as AAD and deterministic counter nonces; and <code>dir-v1</code> directional keys bound to the credential salt for machine-to-machine tunnels.</span>
+          </p>
+        </section>
+
+        <section class="chapter" id="ch-2">
+          <div class="chapter-date"><span class="chapter-dot" style="background:var(--accent-emerald);"></span><span>2026-12-26 &mdash; 2027-01-01</span></div>
+          <h2>
+            <span data-zh>Kwikr 与 kwikr-edge v1.1.0：端到端工作台与零依赖边缘节点</span>
+            <span data-en>Kwikr &amp; <code>kwikr-edge v1.1.0</code>: E2EE Workspace &amp; Zero-Dep Edge Daemon</span>
+          </h2>
+          <p>
+            <span data-zh><strong>Kwikr</strong> 将高频协作功能收拢于七大视图（互传 / 共享盘 / 云盘 / SSH / 协助 / 边缘 / 面板）：支持文件夹整包 ZIP、断点续传、剪贴板<strong>文字/图片/多格式文档（PDF、文档等）</strong>直发、5 分钟阅后即焚消息、多方音视频通话与录制、权限可控共享盘、WebDAV/S3 云盘、纯 WebCrypto SSH2 + SFTP v3，以及带连续 Catmull-Rom 激光轨迹与 VNC 的远程协助。</span>
+            <span data-en><strong>Kwikr</strong> organizes daily workflows into seven views (Transfer, LAN Drive, Cloud, SSH, Assist, Edge, Board): folder ZIP transfer, chunk-level resume, direct clipboard <strong>text, image, and multi-file (PDF, docs)</strong> paste, 5-minute burn-after-read messages, multi-party calls with recording, permission-gated Drive writes, WebDAV/S3, pure-WebCrypto SSH2 + SFTP v3, and Remote Assist with continuous Catmull-Rom laser trails and VNC.</span>
+          </p>
+          <p>
+            <span data-zh>在基础设施层，纯标准库 Go 编写的 <strong><code>kwikr-edge v1.1.0</code></strong>（<code>CGO_ENABLED=0</code>，<code>linux/arm64</code> 静态仅 <code>6.44 MiB</code>）把 KTP/1 扩展下放为通用原语：<strong>KTP Grants</strong>（细粒度过期 ACL 与脱敏 <code>/api/grants</code>）、<strong>KTP Funnel</strong>（剥离前缀与鉴权头的反向代理）、<strong>KTP Shell</strong>（命名目标 E2EE SSH/TCP 隧道）、<strong>KTP Egress</strong>（TCP + UoT + <code>KTP Direct</code> UDP 升级），以及默认关闭、支持 DDNS 自动刷新的纯 Go STUN/TURN 服务。</span>
+            <span data-en>Below the browser, the pure stdlib Go daemon <strong><code>kwikr-edge v1.1.0</code></strong> (<code>CGO_ENABLED=0</code>, <code>6.44 MiB</code> static <code>linux/arm64</code>) exposes KTP/1 extensions directly as shared primitives: <strong>KTP Grants</strong> (scoped expiring ACLs + masked <code>/api/grants</code>), <strong>KTP Funnel</strong> (prefix- and token-stripping reverse proxy), <strong>KTP Shell</strong> (named-target E2EE SSH/TCP relay), <strong>KTP Egress</strong> (TCP + UoT + <code>KTP Direct</code> UDP upgrade), and an opt-in pure-Go STUN/TURN server with DDNS IP refresh.</span>
+          </p>
+          <div class="callout is-amber">
+            <div class="callout-title"><span data-zh>实测定位的两个关键协议缺陷</span><span data-en>Two Real Protocol Bugs Caught on Hardware</span></div>
+            <p>
+              <span data-zh><strong>1. WebCrypto 异步竞态：</strong>Go 端在发送明文欢迎帧后立刻推送加密共享盘公告，浏览器端 WebCrypto 异步 ECDH 尚未写入会话密钥导致首帧被静默丢弃。增加带会话存活校验的短暂节奏间隔后彻底消除。<br /><strong>2. RTT 探测节流盲区：</strong>连接建立后 <code>ensureAlive()</code> 在 8 秒收包窗口内直接跳过探测，导致刚连上或手动点心跳时 RTT 不更新。改为建连立即首探、手动心跳传 <code>ensureAlive(true)</code> 强制探测并对 <code>pong</code> 时间戳做数值安全校验。</span>
+              <span data-en><strong>1. WebCrypto handshake race:</strong> Go sent the encrypted Drive announcement right after the plaintext welcome before the browser&rsquo;s async WebCrypto ECDH installed its session key. Adding a session-checked pacing interval eliminated the silent drop.<br /><strong>2. RTT throttling blind spot:</strong> <code>ensureAlive()</code> skipped probes whenever traffic arrived within 8 seconds, freezing initial and manual RTT readings. Fixed by firing an immediate open probe, adding <code>ensureAlive(true)</code> for manual pings, and safely validating <code>pong</code> timestamps.</span>
+            </p>
+          </div>
+        </section>
+
+        <section class="chapter" id="ch-3">
+          <div class="chapter-date"><span class="chapter-dot" style="background:var(--accent-indigo);"></span><span>2026-12-31 &mdash; 2027-01-02</span></div>
+          <h2>
+            <span data-zh>控制面板收敛：解决 HTTPS &rarr; HTTP 混合内容拦截</span>
+            <span data-en>Kwik Board Convergence &amp; HTTPS &rarr; HTTP Mixed Content</span>
+          </h2>
+          <p>
+            <span data-zh>将控制面板合并进 Kwikr 后，很快遇到真实浏览器的安全边界：在 <code>https://kwikr.pages.dev</code> 下直连局域网 <code>http://</code> 控制器会触发 <strong>Active Mixed Content</strong>——Chrome 会将地址栏降级标红为「不安全」，而 iOS Safari / WebKit 则在内核层硬拦截，任何前端 JS 都无法绕过。</span>
+            <span data-en>Folding the Control Board into Kwikr immediately hit browser security boundaries: calling a LAN <code>http://</code> controller from <code>https://kwikr.pages.dev</code> triggers <strong>Active Mixed Content</strong> — Chrome marks the address bar Not Secure, and iOS Safari / WebKit hard-blocks the request with no JavaScript workaround.</span>
+          </p>
+          <p>
+            <span data-zh>最终采用极简双轨解法：一方面在 Kwikr 内置精简的 <strong><code>Kwik Board</code></strong> 离线单页（<code>/board</code>，支持非数字主机名、双语 <code>Secret（可选）</code>、快捷键 <code>Enter</code> / <code>Ctrl/⌘+K</code> / <code>/</code> / <code>Esc</code>），并移除 HTTPS 页面下自动降级 <code>https:// &rarr; http://</code> 的回退探测；另一方面直接将同一份 <code>Kwik Board</code> 通过 <code>//go:embed</code> 内嵌至 Kwik 内核的同源 <strong><code>/ui/</code></strong> 路径，手机或桌面浏览器直接访问 <code>http://&lt;router&gt;:10811/ui/</code> 即可零拦截使用。</span>
+            <span data-en>The clean two-track fix ships the same lightweight <strong><code>Kwik Board</code></strong> both at <code>/board</code> (supporting bare hostnames, bilingual <code>Secret (optional)</code>, keyboard shortcuts <code>Enter</code> / <code>Ctrl/⌘+K</code> / <code>/</code> / <code>Esc</code>, and disabling HTTPS&rarr;HTTP downgrade probes) and embedded directly inside Kwik via <code>//go:embed</code> at same-origin <strong><code>/ui/</code></strong> so iOS and desktop browsers connect cleanly to <code>http://&lt;router&gt;:10811/ui/</code> with zero Mixed Content.</span>
+          </p>
+        </section>
+
+        <section class="chapter" id="ch-4">
+          <div class="chapter-date"><span class="chapter-dot" style="background:var(--accent-amber);"></span><span>2026-12-29 &mdash; 2027-01-02</span></div>
+          <h2>
+            <span data-zh>Kwik v0.6.1-alpha.5：单模板、检查改写、双栈 DNS 与 OpenWrt 加固</span>
+            <span data-en>Kwik <code>v0.6.1-alpha.5</code>: Profiles, MITM Diffs, Dual-Stack DNS &amp; OpenWrt</span>
+          </h2>
+          <p>
+            <span data-zh><strong>Kwik</strong> 坚持纯 Go 零 CGo 静态编译与克制优雅的 JSONC 语法，围绕「可观测、可检查、可治理」完成了九个里程碑的收敛：</span>
+            <span data-en><strong>Kwik</strong> stays pure-Go, zero-CGo, and disciplined in JSONC syntax, converging across nine milestones around observability, inspection, and safe egress governance:</span>
+          </p>
+          <ul>
+            <li><span data-zh><strong>配置与状态洁癖：</strong><code>profiles</code> 单模板多端覆写（<code>--profile</code> / <code>--set</code>）、保留注释的 <code>kwik fmt</code>、JSON Schema、原子 <code>cache_file</code>（OpenWrt 可指向 <code>/tmp/kwik-cache.json</code> 零闪存磨损），以及批量 <code>{tag}</code> 规则集展开。</span><span data-en><strong>Config &amp; state discipline:</strong> Single-template <code>profiles</code> (<code>--profile</code> / <code>--set</code>), comment-preserving <code>kwik fmt</code>, JSON Schema, atomic <code>cache_file</code> (use <code>/tmp</code> on OpenWrt), and batch <code>{tag}</code> rule-sets.</span></li>
+            <li><span data-zh><strong>全链路检查与 AI 沙箱：</strong>纯 Go HTTP/HTTPS MITM 检查器（Gzip / Deflate / Brotli 解压重写、<code>reject-tinygif</code>、结构化 <code>RewriteDiff</code>、运行时 <code>/mitm/rules</code> CRUD）与 <strong><code>ConnTrace</code></strong> 主子连接事件链；隔离 AI Agent 出口沙箱（<code>:10815</code>，支持临时域名授权与限流）与 <strong>9 工具 MCP 服务</strong>。</span><span data-en><strong>Deep inspection &amp; AI sandbox:</strong> Pure-Go HTTP/HTTPS MITM (Gzip/Deflate/Brotli, <code>reject-tinygif</code>, <code>RewriteDiff</code>, live <code>/mitm/rules</code> CRUD) paired with <strong><code>ConnTrace</code></strong> sub-request timelines, plus an isolated AI Agent Sandbox (<code>:10815</code>) and a <strong>9-tool MCP server</strong>.</span></li>
+            <li><span data-zh><strong>双栈 DNS v3 与策略路由：</strong>支持 <code>udp/tcp/tls/https/quic</code> 上游与 <code>detour</code>、<code>optimistic</code> 缓存、<code>auto_aaaa_reject</code>、双栈 Fake-IP（IPv4 + IPv6 反查与持久化已打通）；<code>smart</code>（EWMA TTFB + 粘性）与 <code>load-balance</code> 策略组；OpenWrt <code>ip6tables</code>/<code>nftables</code> 显式放行源/目的 <code>fe80::/10</code> 链路本地流量，并配套 <code>low_memory</code> 与 <code>kwik-ram.sh</code>。</span><span data-en><strong>Dual-stack DNS v3 &amp; routing:</strong> Encrypted upstreams with <code>detour</code>, <code>optimistic</code> cache, <code>auto_aaaa_reject</code>, end-to-end dual-stack Fake-IP (IPv4 + IPv6 reverse lookup &amp; persistence), <code>smart</code> (EWMA TTFB) &amp; <code>load-balance</code> groups, <code>fe80::/10</code> link-local exclusion in <code>ip6tables</code>/<code>nftables</code>, <code>low_memory</code>, and <code>kwik-ram.sh</code>.</span></li>
+          </ul>
+        </section>
+
+        <section class="chapter" id="ch-5">
+          <div class="chapter-date"><span class="chapter-dot" style="background:var(--ink);"></span><span>EPILOGUE &middot; MILESTONES</span></div>
+          <h2>
+            <span data-zh>里程碑总览与下一阶段</span>
+            <span data-en>Milestones &amp; What Comes Next</span>
+          </h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th><span data-zh>阶段</span><span data-en>Phase</span></th>
+                  <th><span data-zh>版本 / 模块</span><span data-en>Version / Module</span></th>
+                  <th><span data-zh>核心突破</span><span data-en>Key Outcome</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="col-date">12-25 &mdash; 12-29</td>
+                  <td>Kwikr / <code>kwikr-edge</code></td>
+                  <td><span data-zh><code>KTP/1</code> 双平面、<code>6.44 MiB</code> Go 边缘节点、修复 WebCrypto 竞态</span><span data-en><code>KTP/1</code> dual plane, 6.44 MiB Go daemon, WebCrypto race fix</span></td>
+                </tr>
+                <tr>
+                  <td class="col-date">12-31 &mdash; 01-01</td>
+                  <td><code>kwikr-edge v1.1.0</code></td>
+                  <td><span data-zh>下放 <code>KTP Grants</code> / <code>Funnel</code> / <code>Shell</code>、<code>dir-v1</code> 双向密钥</span><span data-en><code>KTP Grants</code>, <code>Funnel</code>, <code>Shell</code>, and <code>dir-v1</code> directional keys</span></td>
+                </tr>
+                <tr>
+                  <td class="col-date">01-01 &mdash; 01-02</td>
+                  <td>Kwik <code>v0.6.1-alpha.5</code></td>
+                  <td><span data-zh>14 种互操作适配器、DNS v3、MITM Diff + <code>ConnTrace</code>、同源 <code>/ui/</code></span><span data-en>14 adapters, DNS v3, MITM Diff + <code>ConnTrace</code>, same-origin <code>/ui/</code></span></td>
+                </tr>
+                <tr>
+                  <td class="col-date">01-02</td>
+                  <td>Kwik Docs / Board</td>
+                  <td><span data-zh>双栈 Fake-IPv6 全链路闭环、移除默认 9090、全站移动端精排</span><span data-en>End-to-end Fake-IPv6 wiring, clean Kwik ports, mobile docs overhaul</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout is-emerald">
+            <div class="callout-title"><span data-zh>保持克制的自省</span><span data-en>An Honest Alpha Assessment</span></div>
+            <p>
+              <span data-zh>目前无头 CLI 的架构完整度与可观测/检查能力已经达到可上 OpenWrt 实机压测的水准，但距离数年浸泡的成熟内核仍有现实差距：新接入的多种互操作协议需要跨服务端长期浸泡，用户态 TUN 吞吐与弱网恢复还需真实基准打磨，Android / Desktop GUI 的视觉层次与 <code>ConnTrace</code> 抽屉视图将是下一阶段的精修重点。</span>
+              <span data-en>The headless CLI is ready for real OpenWrt soak testing with differentiated inspection and observability, though newer transport adapters still need multi-server soak time, userspace TUN throughput merits further benchmarking, and Android/Desktop GUI polish plus a visual <code>ConnTrace</code> drawer lead the next cycle.</span>
+            </p>
+          </div>
+          <div class="end-nav">
+            <a class="btn btn-ghost" href="./2026-12-devlog.html">&larr; <span data-zh>上一期：01 / 数学与文档工具栈</span><span data-en>Issue 01: Math &amp; Doc Stack</span></a>
+            <a class="btn btn-primary" href="https://github.com/psprt/Kwik" target="_blank" rel="noopener noreferrer">Kwik on GitHub</a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>psprt &middot; <span data-zh>开发日志 · 第 2 期</span><span data-en>Engineering Journal · Issue 02</span></span>
+      <a href="../"><span data-zh>返回主页</span><span data-en>Back to Home</span></a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+      var root = document.documentElement;
+      var mtc = document.getElementById('meta-theme-color');
+      var bar = document.getElementById('read-progress');
+
+      document.getElementById('btn-theme').addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        if (mtc) mtc.setAttribute('content', next === 'dark' ? '#0B0D12' : '#F7F6F2');
+        try { localStorage.setItem('psprt_theme', next); } catch (_) {}
+      });
+      document.getElementById('btn-lang').addEventListener('click', function () {
+        var next = root.getAttribute('data-lang') === 'en' ? 'zh' : 'en';
+        root.setAttribute('data-lang', next);
+        root.lang = next === 'zh' ? 'zh-CN' : 'en';
+        try { localStorage.setItem('psprt_lang', next); } catch (_) {}
+      });
+
+      function onScroll() {
+        var doc = document.documentElement;
+        var max = Math.max(1, doc.scrollHeight - doc.clientHeight);
+        if (bar) bar.style.width = Math.min(100, Math.max(0, (doc.scrollTop / max) * 100)).toFixed(2) + '%';
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      var links = Array.prototype.slice.call(document.querySelectorAll('.toc-link'));
+      var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+      if ('IntersectionObserver' in window && sections.length) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var id = '#' + entry.target.id;
+            links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === id); });
+          });
+        }, { rootMargin: '-22% 0px -65% 0px', threshold: 0 });
+        sections.forEach(function (s) { io.observe(s); });
+      }
+      if (links[0]) links[0].classList.add('active');
+    })();
+  </script>
+</body>
+</html>

@@ -14,4 +14,5 @@ Personal homepage for **psprt** — offline-first mathematical workbenches, docu
 
 ## Engineering Journal
 
-- **[从原型到个人工程栈：二十三天技术复盘 / From Prototype to Personal Engineering Stack: A 23-Day Technical Retrospective (2026-12-09 — 12-31)](https://psprt.github.io/blog/2026-12-devlog.html)** — A technical retrospective documenting the constraints, architectural trade-offs, and debugging lessons behind seven offline-first tools: MaStudio, two calculator emulators for international curriculum students and classroom teaching, InkSheet, ICCore, Kwikr + `kwikr-edge` (with Control Board), and the pure-Go network workbench Kwik.
+- **[Issue 02 · 从零依赖边缘节点到可观测网络工作台：Kwikr 与 Kwik 开发记录 (2026-12-25 — 2027-01-02)](https://psprt.github.io/blog/2027-01-kwikr-kwik-devlog.html)** — Deep dive into Kwikr + `kwikr-edge v1.1.0` (`KTP/1`, Grants/Funnel/Shell, WebCrypto race, RTT probing, Mixed Content handling) and Kwik `v0.6.1-alpha.5` (profiles, DNS v3 + dual-stack Fake-IP, MITM `RewriteDiff` + `ConnTrace`, AI Sandbox & 9-tool MCP).
+- **[Issue 01 · 从单文件原型到离线教学与文档工作台 (2026-12-09 — 12-31)](https://psprt.github.io/blog/2026-12-devlog.html)** — MaStudio (clean rebuild, Collab Codes, Euclidean paper folds & zero-migration AI API v1.1), CASIO fx & TI-Nspire CX CAS emulators, InkSheet, and ICCore.
