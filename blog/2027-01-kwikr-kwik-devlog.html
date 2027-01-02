@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>从零依赖边缘节点到可观测网络工作台：Kwikr 与 Kwik 开发记录 — psprt</title>
-  <meta name="description" content="第二期开发日志：记录 Kwikr 与 kwikr-edge v1.1.0（KTP/1、Grants/Funnel/Shell、WebCrypto 竞态、RTT 探测与 Mixed Content 处理）以及纯 Go 可编程网络工作台 Kwik v1.0.0-beta.1 Beta 版（9 平台 CLI 与 7 架构 OpenWrt、MT7987 ARM64 实机验证、双栈 TUN 零残留回收与抗量子 AI Agent 工作台）的架构演进。" />
+  <meta name="description" content="第二期开发日志：记录 Kwikr 与 kwikr-edge v1.1.0（KTP/1、Grants/Funnel/Shell、WebCrypto 竞态、RTT 探测与 Mixed Content 处理）以及纯 Go 可编程网络工作台 Kwik v1.0.0-beta.2 Beta 版（9 平台 CLI 与 7 架构 OpenWrt、MT7987 ARM64 实机验证、双栈 TUN 零残留回收与抗量子 AI Agent 工作台）的架构演进。" />
   <meta name="theme-color" id="meta-theme-color" content="#F7F6F2" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <script>
@@ -610,8 +610,8 @@
         <span data-en>From Zero-Dep Edge Daemon to Observable Network Workbench: Kwikr &amp; Kwik</span>
       </h1>
       <p class="article-subtitle">
-        <span data-zh>第二期开发日志专注网络工程栈的两条主线：端到端加密跨平台工作台 <strong>Kwikr</strong>（含纯 Go 边缘节点 <code>kwikr-edge v1.1.0</code>）与纯 Go 可编程网络工作台 <strong>Kwik</strong>（<code>v1.0.0-beta.1</code> Beta 预发布：9 平台 CLI 与 7 架构 OpenWrt，不含 GUI）。文章记录家庭双栈网络与 MT7987 ARM64 OpenWrt 实机验证、跨运行时异步竞态、浏览器混合内容拦截，以及从「能连通」走向「抗量子、可观测、可治理的 AI Agent 工作台」的完整演进。</span>
-        <span data-en>Issue 02 focuses exclusively on the networking stack: the end-to-end encrypted cross-platform workspace <strong>Kwikr</strong> (with its zero-dependency Go daemon <code>kwikr-edge v1.1.0</code>) and the pure-Go programmable network workbench <strong>Kwik</strong> (<code>v1.0.0-beta.1</code> Beta: 9-target CLI &amp; 7-arch OpenWrt, no GUI). It traces real dual-stack constraints, MT7987 ARM64 OpenWrt hardware verification, cross-runtime async races, browser mixed-content limits, and the shift from basic connectivity to a post-quantum, observable AI Agent Workbench.</span>
+        <span data-zh>第二期开发日志专注网络工程栈的两条主线：端到端加密跨平台工作台 <strong>Kwikr</strong>（含纯 Go 边缘节点 <code>kwikr-edge v1.1.0</code>）与纯 Go 可编程网络工作台 <strong>Kwik</strong>（<code>v1.0.0-beta.2</code> Beta 预发布：9 平台 CLI 与 7 架构 OpenWrt，不含 GUI）。文章记录家庭双栈网络与 MT7987 ARM64 OpenWrt 实机验证、跨运行时异步竞态、浏览器混合内容拦截，以及从「能连通」走向「抗量子、可观测、可治理的 AI Agent 工作台」的完整演进。</span>
+        <span data-en>Issue 02 focuses exclusively on the networking stack: the end-to-end encrypted cross-platform workspace <strong>Kwikr</strong> (with its zero-dependency Go daemon <code>kwikr-edge v1.1.0</code>) and the pure-Go programmable network workbench <strong>Kwik</strong> (<code>v1.0.0-beta.2</code> Beta: 9-target CLI &amp; 7-arch OpenWrt, no GUI). It traces real dual-stack constraints, MT7987 ARM64 OpenWrt hardware verification, cross-runtime async races, browser mixed-content limits, and the shift from basic connectivity to a post-quantum, observable AI Agent Workbench.</span>
       </p>
       <div class="meta-row">
         <span class="meta-item"><span class="meta-dot" style="background:var(--accent-emerald);"></span><span>2026-12-25 &mdash; 2027-01-02</span></span>
@@ -646,7 +646,7 @@
         <a class="toc-link" href="#ch-3"><span class="toc-idx">03</span><span><span data-zh>控制面板收敛与 Mixed Content</span><span data-en>Kwik Board &amp; Mixed Content</span></span></a>
         <a class="toc-link" href="#ch-4"><span class="toc-idx">04</span><span><span data-zh>Kwik 核心与检查改写</span><span data-en>Kwik Core &amp; Inspection</span></span></a>
         <a class="toc-link" href="#ch-5"><span class="toc-idx">05</span><span><span data-zh>抗量子演进与 AI Agent 工作台</span><span data-en>PQ KPP/1 &amp; AI Workbench</span></span></a>
-        <a class="toc-link" href="#ch-6"><span class="toc-idx">06</span><span><span data-zh>v1.0.0-beta.1 实机验证与里程碑</span><span data-en>v1.0.0-beta.1 Verification &amp; Milestones</span></span></a>
+        <a class="toc-link" href="#ch-6"><span class="toc-idx">06</span><span><span data-zh>v1.0.0-beta.2 实机验证与里程碑</span><span data-en>v1.0.0-beta.2 Verification &amp; Milestones</span></span></a>
       </aside>
 
       <article class="prose">
@@ -740,14 +740,14 @@
         </section>
 
         <section class="chapter" id="ch-6">
-          <div class="chapter-date"><span class="chapter-dot" style="background:var(--ink);"></span><span>EPILOGUE &middot; v1.0.0-beta.1</span></div>
+          <div class="chapter-date"><span class="chapter-dot" style="background:var(--ink);"></span><span>EPILOGUE &middot; v1.0.0-beta.2</span></div>
           <h2>
-            <span data-zh>v1.0.0-beta.1 Beta 版：实机验证、6 项修复与里程碑</span>
-            <span data-en>v1.0.0-beta.1 Beta: Hardware Verification, 6 Fixes &amp; Milestones</span>
+            <span data-zh>v1.0.0-beta.2 Beta 版：实机验证、6 项修复与里程碑</span>
+            <span data-en>v1.0.0-beta.2 Beta: Hardware Verification, 6 Fixes &amp; Milestones</span>
           </h2>
           <p>
-            <span data-zh>在 Beryl 7（MT7987 <code>aarch64</code>，OpenWrt 21.02，Linux <code>5.4.281</code>）与 Linux <code>x86_64</code> 双端完成零污染全功能实机验证后，Kwik 先行推出 <strong><code>v1.0.0-beta.1</code> Beta 预发布</strong>（涵盖 9 平台无头 CLI：Linux 5 架构 / macOS 2 架构 / Windows 2 架构，以及 7 架构 OpenWrt <code>.ipk</code> / <code>.tar.gz</code>，不含 GUI；待 24 小时 OpenWrt 持续压测与 macOS / Windows 真机复核全部完成后再发布 <code>v1.0.0</code> 正式版）。实测累计定位并修复 6 个关键问题：OpenWrt 21 <code>nftables</code> &rarr; 双栈 <code>iptables</code>/<code>ip6tables</code> 自动回退、TUN <code>ip rule</code> 与路由表零残留回收、<code>REDIRECT</code>/<code>TPROXY</code> Host/SNI 嗅探、QUIC/UDP 与外层 TCP/uTLS/REALITY <code>SO_MARK</code> 透传、REALITY <code>random</code> 指纹 X25519 KeyShare 兼容，以及 <code>/ui/</code> 鉴权豁免与 AI 沙箱 <code>403</code>/<code>0x02</code> 响应。</span>
-            <span data-en>After zero-pollution verification on both Beryl 7 (MT7987 <code>aarch64</code>, OpenWrt 21.02, kernel <code>5.4.281</code>) and Linux <code>x86_64</code>, Kwik ships as <strong><code>v1.0.0-beta.1</code> Beta pre-release</strong> (9 headless CLI targets across Linux/macOS/Windows plus 7-arch OpenWrt <code>.ipk</code>/<code>.tar.gz</code>, no GUI; <code>v1.0.0</code> GA awaits 24h OpenWrt soak testing and live macOS/Windows verification). Real-hardware testing caught and fixed 6 defects: OpenWrt 21 <code>nftables</code> &rarr; dual-stack <code>iptables</code>/<code>ip6tables</code> auto-fallback, zero-residue TUN policy-route teardown, <code>REDIRECT</code>/<code>TPROXY</code> Host/SNI sniffing, <code>SO_MARK</code> propagation across QUIC/UDP and outer TCP/uTLS/REALITY streams, REALITY <code>random</code> fingerprint X25519 KeyShare compatibility, plus <code>/ui/</code> auth exemption and AI Sandbox <code>403</code>/<code>0x02</code> denial codes.</span>
+            <span data-zh>在 Beryl 7（MT7987 <code>aarch64</code>，OpenWrt 21.02，Linux <code>5.4.281</code>）与 Linux <code>x86_64</code> 双端完成零污染全功能实机验证后，Kwik 先行推出 <strong><code>v1.0.0-beta.2</code> Beta 预发布</strong>（涵盖 9 平台无头 CLI：Linux 5 架构 / macOS 2 架构 / Windows 2 架构，以及 7 架构 OpenWrt <code>.ipk</code> / <code>.tar.gz</code>，不含 GUI；待 24 小时 OpenWrt 持续压测与 macOS / Windows 真机复核全部完成后再发布 <code>v1.0.0</code> 正式版）。实测累计定位并修复 6 个关键问题：OpenWrt 21 <code>nftables</code> &rarr; 双栈 <code>iptables</code>/<code>ip6tables</code> 自动回退、TUN <code>ip rule</code> 与路由表零残留回收、<code>REDIRECT</code>/<code>TPROXY</code> Host/SNI 嗅探、QUIC/UDP 与外层 TCP/uTLS/REALITY <code>SO_MARK</code> 透传、REALITY <code>random</code> 指纹 X25519 KeyShare 兼容，以及 <code>/ui/</code> 鉴权豁免与 AI 沙箱 <code>403</code>/<code>0x02</code> 响应。</span>
+            <span data-en>After zero-pollution verification on both Beryl 7 (MT7987 <code>aarch64</code>, OpenWrt 21.02, kernel <code>5.4.281</code>) and Linux <code>x86_64</code>, Kwik ships as <strong><code>v1.0.0-beta.2</code> Beta pre-release</strong> (9 headless CLI targets across Linux/macOS/Windows plus 7-arch OpenWrt <code>.ipk</code>/<code>.tar.gz</code>, no GUI; <code>v1.0.0</code> GA awaits 24h OpenWrt soak testing and live macOS/Windows verification). Real-hardware testing caught and fixed 6 defects: OpenWrt 21 <code>nftables</code> &rarr; dual-stack <code>iptables</code>/<code>ip6tables</code> auto-fallback, zero-residue TUN policy-route teardown, <code>REDIRECT</code>/<code>TPROXY</code> Host/SNI sniffing, <code>SO_MARK</code> propagation across QUIC/UDP and outer TCP/uTLS/REALITY streams, REALITY <code>random</code> fingerprint X25519 KeyShare compatibility, plus <code>/ui/</code> auth exemption and AI Sandbox <code>403</code>/<code>0x02</code> denial codes.</span>
           </p>
           <p>
             <span data-zh>压测实测数据（MT7987 ARM64，加载 6 份 <code>.srs</code>/<code>.list</code> 共 <code>71,767</code> 条域名与 <code>6,211</code> 条 IP）：<code>tcp-splice</code> 吞吐 <strong><code>653.4 MiB/s</code>（<code>5.48 Gbps</code>）</strong>，用户态 TUN <strong><code>116.2 MiB/s</code>（<code>0.97 Gbps</code>）</strong>，<code>low_memory=true</code> 常驻内存仅 <strong><code>13.2 MiB</code></strong>（默认 <code>14.0 &rarr; 18.5 MiB</code>）。同步补齐了 Linux / macOS / Windows 三端双栈 TUN <code>inet6_address</code> 与拆分默认路由自动回收，完整文档已部署至 <a href="https://kwik.psprt.workers.dev/" target="_blank" rel="noopener noreferrer">kwik.psprt.workers.dev</a>。</span>
@@ -785,7 +785,7 @@
                 </tr>
                 <tr>
                   <td class="col-date">01-02</td>
-                  <td>Kwik <code>v1.0.0-beta.1</code></td>
+                  <td>Kwik <code>v1.0.0-beta.2</code></td>
                   <td><span data-zh>MT7987 ARM64 实机验证与 6 项修复、Linux/macOS/Windows 双栈 TUN <code>inet6_address</code>、9 平台 CLI 与 7 架构 OpenWrt Beta 预发布（不含 GUI）</span><span data-en>MT7987 ARM64 verification &amp; 6 fixes, dual-stack TUN <code>inet6_address</code> on Linux/macOS/Windows, 9-target CLI &amp; 7-arch OpenWrt Beta pre-release (no GUI)</span></td>
                 </tr>
               </tbody>
