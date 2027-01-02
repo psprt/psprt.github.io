@@ -610,8 +610,8 @@
         <span data-en>From Zero-Dep Edge Daemon to Observable Network Workbench: Kwikr &amp; Kwik</span>
       </h1>
       <p class="article-subtitle">
-        <span data-zh>第二期开发日志专注网络工程栈的两条主线：端到端加密跨平台工作台 <strong>Kwikr</strong>（含纯 Go 边缘节点 <code>kwikr-edge v1.1.0</code>）与纯 Go 可编程网络工作台 <strong>Kwik</strong>（<code>v0.6.1-alpha.5</code>）。文章记录家庭双栈网络下的真实边界约束、跨运行时异步竞态、浏览器混合内容拦截，以及从「能连通」走向「可观测、可检查、可治理」的完整演进。</span>
-        <span data-en>Issue 02 focuses exclusively on the networking stack: the end-to-end encrypted cross-platform workspace <strong>Kwikr</strong> (with its zero-dependency Go daemon <code>kwikr-edge v1.1.0</code>) and the pure-Go programmable network workbench <strong>Kwik</strong> (<code>v0.6.1-alpha.5</code>). It traces real dual-stack constraints, cross-runtime async races, browser mixed-content limits, and the shift from basic connectivity to observability and inspection.</span>
+        <span data-zh>第二期开发日志专注网络工程栈的两条主线：端到端加密跨平台工作台 <strong>Kwikr</strong>（含纯 Go 边缘节点 <code>kwikr-edge v1.1.0</code>）与纯 Go 可编程网络工作台 <strong>Kwik</strong>（<code>v0.7.0</code>）。文章记录家庭双栈网络下的真实边界约束、跨运行时异步竞态、浏览器混合内容拦截，以及从「能连通」走向「抗量子、可观测、可治理的 AI Agent 工作台」的完整演进。</span>
+        <span data-en>Issue 02 focuses exclusively on the networking stack: the end-to-end encrypted cross-platform workspace <strong>Kwikr</strong> (with its zero-dependency Go daemon <code>kwikr-edge v1.1.0</code>) and the pure-Go programmable network workbench <strong>Kwik</strong> (<code>v0.7.0</code>). It traces real dual-stack constraints, cross-runtime async races, browser mixed-content limits, and the shift from basic connectivity to a post-quantum, observable AI Agent Workbench.</span>
       </p>
       <div class="meta-row">
         <span class="meta-item"><span class="meta-dot" style="background:var(--accent-emerald);"></span><span>2026-12-25 &mdash; 2027-01-02</span></span>
@@ -624,15 +624,15 @@
           <div class="stat-lbl"><span data-zh>kwikr-edge ARM64 静态体积</span><span data-en>kwikr-edge ARM64 static size</span></div>
         </div>
         <div class="stat-box">
-          <div class="stat-val">14</div>
+          <div class="stat-val">14+</div>
           <div class="stat-lbl"><span data-zh>互操作出站协议适配器</span><span data-en>Interoperable outbound adapters</span></div>
         </div>
         <div class="stat-box">
-          <div class="stat-val">23 / 23</div>
+          <div class="stat-val">27 / 27</div>
           <div class="stat-lbl"><span data-zh>Go 竞态检测通过包数</span><span data-en>Go packages passing -race</span></div>
         </div>
         <div class="stat-box">
-          <div class="stat-val">9 Tools</div>
+          <div class="stat-val">10 Tools</div>
           <div class="stat-lbl"><span data-zh>原生 MCP 控制面工具</span><span data-en>Built-in MCP control tools</span></div>
         </div>
       </div>
@@ -645,7 +645,8 @@
         <a class="toc-link" href="#ch-2"><span class="toc-idx">02</span><span><span data-zh>Kwikr 与 kwikr-edge v1.1.0</span><span data-en>Kwikr &amp; kwikr-edge v1.1.0</span></span></a>
         <a class="toc-link" href="#ch-3"><span class="toc-idx">03</span><span><span data-zh>控制面板收敛与 Mixed Content</span><span data-en>Kwik Board &amp; Mixed Content</span></span></a>
         <a class="toc-link" href="#ch-4"><span class="toc-idx">04</span><span><span data-zh>Kwik v0.6.1-alpha.5 架构</span><span data-en>Kwik v0.6.1-alpha.5 Core</span></span></a>
-        <a class="toc-link" href="#ch-5"><span class="toc-idx">05</span><span><span data-zh>里程碑总览与工程原则</span><span data-en>Milestones &amp; Principles</span></span></a>
+        <a class="toc-link" href="#ch-5"><span class="toc-idx">05</span><span><span data-zh>抗量子演进与 AI Agent 工作台</span><span data-en>PQ KPP/1 &amp; AI Workbench</span></span></a>
+        <a class="toc-link" href="#ch-6"><span class="toc-idx">06</span><span><span data-zh>里程碑总览与工程原则</span><span data-en>Milestones &amp; Principles</span></span></a>
       </aside>
 
       <article class="prose">
@@ -722,6 +723,23 @@
         </section>
 
         <section class="chapter" id="ch-5">
+          <div class="chapter-date"><span class="chapter-dot" style="background:var(--accent-blue);"></span><span>2027-01-02</span></div>
+          <h2>
+            <span data-zh>抗量子加固、XHTTP 与 AI-Era Agent 工作台</span>
+            <span data-en>Post-Quantum KPP/1, XHTTP &amp; AI-Era Agent Workbench</span>
+          </h2>
+          <p>
+            <span data-zh>在核心稳定后，<code>2027-01-02</code> 完成了一轮面向未来五年的协议与可观测性升级，同时全部 <code>27 / 27</code> 个 Go 包通过 <code>-race</code> 竞态检测：</span>
+            <span data-en>Building on the stabilized core, <code>2027-01-02</code> landed forward-looking protocol and observability upgrades with all <code>27 / 27</code> Go packages passing <code>-race</code>:</span>
+          </p>
+          <ul>
+            <li><span data-zh><strong>双栈 Fake-IPv6 全链路与新传输层：</strong>打通 <code>198.18.0.0/15</code> + <code>fc00::/18</code> 双栈 Fake-IP 在 <code>pkg/tun</code>、<code>dialTCPMeta</code> 与 <code>cache_file</code> 的反查持久化；新增纯 Go <code>HTTPUpgrade</code>、<code>gRPC</code>（<code>GunService/Tun</code>）与 <strong><code>XHTTP</code></strong>（SplitHTTP，支持 <code>stream-one</code>/<code>stream-up</code>/<code>packet-up</code>、<code>X-Padding</code> 与 H2 连接池复用）。</span><span data-en><strong>End-to-end dual-stack Fake-IPv6 &amp; new transports:</strong> Wired <code>198.18.0.0/15</code> + <code>fc00::/18</code> reverse lookup across <code>pkg/tun</code>, <code>dialTCPMeta</code>, and <code>cache_file</code>; added pure-Go <code>HTTPUpgrade</code>, <code>gRPC</code> (<code>GunService/Tun</code>), and <strong><code>XHTTP</code></strong> (SplitHTTP with <code>stream-one</code>/<code>stream-up</code>/<code>packet-up</code>, <code>X-Padding</code>, and pooled H2 multiplexing).</span></li>
+            <li><span data-zh><strong>混合抗量子 <code>KPP/1</code>：</strong>基于 Go 标准库 <code>crypto/mlkem</code> 落地 <strong><code>X25519 + ML-KEM-768 + PSK</code></strong> 混合密钥交换（向后兼容旧版 <code>0x00</code> 握手），并强化 <code>pkg/sniff</code> 与 REALITY 对多记录大尺寸 PQ <code>X25519MLKEM768</code> ClientHello 的解析能力。</span><span data-en><strong>Hybrid post-quantum <code>KPP/1</code>:</strong> Implemented <strong><code>X25519 + ML-KEM-768 + PSK</code></strong> using stdlib <code>crypto/mlkem</code> (backward-compatible with legacy <code>0x00</code>), and hardened <code>pkg/sniff</code> and REALITY for multi-record PQ <code>X25519MLKEM768</code> ClientHellos.</span></li>
+            <li><span data-zh><strong>AI-Era Agent 工作台与 10 工具 MCP：</strong>集成纯 Go <strong>Egress DLP</strong>（在 Cassette 查找与录制前先行扫描脱敏/拦截）、<strong>Semantic LLM Observer</strong>（兼容 OpenAI/Anthropic/Gemini/Ollama 的 JSON/SSE 解析、TTFT、tok/s、USD 成本与 <code>429</code>/<code>529</code> 故障转移）、<strong>Cassette 确定性录制回放</strong>、<strong>HITL 实时审批队列</strong>（私网与 SSRF IP 仍无条件拦截）、App-Aware Smart Routing、远程 <code>/ktp-mcp</code>、意图驱动配置演进 <code>kwik evolve</code>（含备份/干跑/回滚），以及第 10 个 MCP 工具 <code>kwik_llm_stats</code>。</span><span data-en><strong>AI-Era Agent Workbench &amp; 10-tool MCP:</strong> Added pure-Go <strong>Egress DLP</strong> (scans/redacts prior to Cassette lookup/recording), <strong>Semantic LLM Observer</strong> (OpenAI/Anthropic/Gemini/Ollama JSON/SSE parsing, TTFT, tok/s, USD cost, and <code>429</code>/<code>529</code> failover), deterministic <strong>Cassette record &amp; replay</strong>, <strong>HITL real-time approval queue</strong> (private/SSRF IPs remain unconditionally blocked), App-Aware Smart Routing, remote <code>/ktp-mcp</code>, intent-driven <code>kwik evolve</code> (backup/dry-run/rollback), and 10th MCP tool <code>kwik_llm_stats</code>.</span></li>
+          </ul>
+        </section>
+
+        <section class="chapter" id="ch-6">
           <div class="chapter-date"><span class="chapter-dot" style="background:var(--ink);"></span><span>EPILOGUE &middot; MILESTONES</span></div>
           <h2>
             <span data-zh>里程碑总览与下一阶段</span>
@@ -750,12 +768,12 @@
                 <tr>
                   <td class="col-date">01-01 &mdash; 01-02</td>
                   <td>Kwik <code>v0.6.1-alpha.5</code></td>
-                  <td><span data-zh>14 种互操作适配器、DNS v3、MITM Diff + <code>ConnTrace</code>、同源 <code>/ui/</code></span><span data-en>14 adapters, DNS v3, MITM Diff + <code>ConnTrace</code>, same-origin <code>/ui/</code></span></td>
+                  <td><span data-zh>14+ 互操作适配器、DNS v3、MITM Diff + <code>ConnTrace</code>、同源 <code>/ui/</code></span><span data-en>14+ adapters, DNS v3, MITM Diff + <code>ConnTrace</code>, same-origin <code>/ui/</code></span></td>
                 </tr>
                 <tr>
                   <td class="col-date">01-02</td>
-                  <td>Kwik Docs / Board</td>
-                  <td><span data-zh>双栈 Fake-IPv6 全链路闭环、移除默认 9090、全站移动端精排</span><span data-en>End-to-end Fake-IPv6 wiring, clean Kwik ports, mobile docs overhaul</span></td>
+                  <td>Kwik <code>v0.7.0</code> / Board</td>
+                  <td><span data-zh>双栈 Fake-IPv6 全链路、<code>XHTTP</code>、混合抗量子 <code>KPP/1</code>、AI Agent 工作台、10 工具 MCP、<code>ConnTrace</code> 抽屉与 <code>RewriteDiff</code> 视图</span><span data-en>End-to-end Fake-IPv6, <code>XHTTP</code>, hybrid PQ <code>KPP/1</code>, AI Agent Workbench, 10-tool MCP, <code>ConnTrace</code> drawer &amp; <code>RewriteDiff</code> view</span></td>
                 </tr>
               </tbody>
             </table>
@@ -763,8 +781,8 @@
           <div class="callout is-emerald">
             <div class="callout-title"><span data-zh>保持克制的自省</span><span data-en>An Honest Alpha Assessment</span></div>
             <p>
-              <span data-zh>目前无头 CLI 的架构完整度与可观测/检查能力已经达到可上 OpenWrt 实机压测的水准，但距离数年浸泡的成熟内核仍有现实差距：新接入的多种互操作协议需要跨服务端长期浸泡，用户态 TUN 吞吐与弱网恢复还需真实基准打磨，Android / Desktop GUI 的视觉层次与 <code>ConnTrace</code> 抽屉视图将是下一阶段的精修重点。</span>
-              <span data-en>The headless CLI is ready for real OpenWrt soak testing with differentiated inspection and observability, though newer transport adapters still need multi-server soak time, userspace TUN throughput merits further benchmarking, and Android/Desktop GUI polish plus a visual <code>ConnTrace</code> drawer lead the next cycle.</span>
+              <span data-zh>目前无头 CLI 的架构完整度、抗量子握手与 AI 可观测/检查能力已达到可上 OpenWrt 实机压测的水准（<code>27/27</code> 包通过 <code>-race</code>，在线与 <code>/ui/</code> 面板已接入 <code>ConnTrace</code> 抽屉与 <code>RewriteDiff</code> 高亮对比）；下一步重心是 OpenWrt 实机长周期弱网/IPv6 Passthrough 压测以及 Android / Desktop GUI 的视觉精修。</span>
+              <span data-en>The headless CLI — with hybrid PQ <code>KPP/1</code>, <code>ConnTrace</code> drawer, <code>RewriteDiff</code> view, and AI Agent Workbench — is ready for OpenWrt soak testing (<code>27/27</code> packages passing <code>-race</code>); the next cycle focuses on real-hardware weak-network/IPv6 Passthrough soak tests and Android/Desktop GUI polish.</span>
             </p>
           </div>
           <div class="end-nav">

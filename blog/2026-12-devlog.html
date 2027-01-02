@@ -741,8 +741,8 @@
             <span data-en>Second, <strong>AI Document API v1.1 and MCP</strong> closed the loop. The stateless 6-character collab rooms introduced in Chapter 2 became a clean authoring boundary: with <strong>zero schema migrations and zero frontend rewrites</strong>, a server-side semantic compiler unlocked Calculator, Notebook, auto-laid-out Canvas, and unified Studio modes — accessible via both zero-setup prompt import (with automatic pre-import snapshots) and standard MCP tool calls.</span>
           </p>
           <p>
-            <span data-zh>最后是一轮彻底的精修与减法：清理低使用率的语音输入代码与重复工具栏按钮，取消效果不稳定的多引擎切换、回归单一高精度本地手写识别；修复化学方程式裸渲染与三参数边界计算；针对「拖动参数滑块时函数曲线不动、反而是纵坐标刻度伸缩」的交互缺陷，改为在绘图前预计算参数包络范围以锁定坐标轴；并将画板与动画控件里残留的拟物字符统一重绘为扁平单色 SVG 图标。</span>
-            <span data-en>Finally, a subtractive precision pass removed unused voice code and duplicate buttons, consolidated handwriting back to one reliable local engine, fixed bare chemistry equation rendering, replaced unstable auto-scaling during slider sweeps with precomputed parameter-envelope axis locking (so the curve visibly transforms instead of the y-axis stretching), and redrew the last legacy playback symbols as flat monochrome SVGs.</span>
+            <span data-zh>最后是一轮彻底的精修与减法：清理低使用率的语音输入代码与重复工具栏按钮，取消效果不稳定的多引擎切换、回归单一高精度本地手写识别；修复化学方程式裸渲染与三参数边界计算；针对「拖动参数滑块时函数曲线不动、反而是纵坐标刻度伸缩」的交互缺陷，改为在绘图前预计算参数包络范围以锁定坐标轴；将画板与动画控件里残留的拟物字符统一重绘为扁平单色 SVG 图标；并在 <code>2027-01-02</code> 补充笔记本模式 Markdown/LaTeX 合并导入与 381 项跨学科函数全量审计加固（统一小数位与参数校验规范，兼容中文参数、全角标点与百分号/货币输入）。</span>
+            <span data-en>Finally, a subtractive precision pass removed unused voice code and duplicate buttons, consolidated handwriting back to one reliable local engine, fixed bare chemistry equation rendering, replaced unstable auto-scaling during slider sweeps with precomputed parameter-envelope axis locking (so the curve visibly transforms instead of the y-axis stretching), redrew the last legacy playback symbols as flat monochrome SVGs, and on <code>2027-01-02</code> added unified Markdown/LaTeX notebook import alongside a 381-function multi-discipline audit &amp; hardening pass (unified fixed-decimal formatting, validation, Chinese parameters, and percent/currency inputs).</span>
           </p>
         </section>
 
@@ -845,6 +845,11 @@
                   <td class="col-date">12-28 &mdash; 12-31</td>
                   <td>MaStudio API v1.1 / MCP</td>
                   <td><span data-zh>零数据库迁移开放 AI 写入；欧几里得折纸与包络锁轴精修</span><span data-en>Zero-migration AI authoring; Euclidean paper-fold &amp; envelope-locked axes</span></td>
+                </tr>
+                <tr>
+                  <td class="col-date">01-02</td>
+                  <td>MaStudio Notebook / Hardening</td>
+                  <td><span data-zh>笔记本 Markdown/LaTeX 合并导入；381 函数全量审计与规范加固</span><span data-en>Unified Markdown/LaTeX import; 381-function audit &amp; validation hardening</span></td>
                 </tr>
               </tbody>
             </table>
